@@ -1,20 +1,20 @@
 <!-- 제목 : feat(Jira 코드/issue 코드): 기능 내용 -->
 ### Part
-- [] Front-end
-- [] Back-end
-- [] Data
-- [] AI
-- [] Hardware
-- [] CI/CD
-- [] Other
+- [ ] Front-end
+- [ ] Back-end
+- [ ] Data
+- [ ] AI
+- [ ] Hardware
+- [ ] CI/CD
+- [X] Other
 
 ### PR 타입(하나 이상의 PR 타입을 선택해주세요)
-- [] Feat : 새로운 기능 추가
-- [] Bug : 버그 발견
-- [] Fix : 버그 수정
-- [] Docs : 문서 수정
-- [] Style : 코드 포맷팅, 세미콜론 누락, 코드 변경이 없는 경우
-- [] Refactor : 코드 리펙토링
+- [X] Feat : 새로운 기능 추가
+- [ ] Bug : 버그 발견
+- [ ] Fix : 버그 수정
+- [ ] Docs : 문서 수정
+- [ ]  Style : 코드 포맷팅, 세미콜론 누락, 코드 변경이 없는 경우
+- [ ] Refactor : 코드 리펙토링
 
 ### 반영 브랜치
 ex) feature-login -> develop
