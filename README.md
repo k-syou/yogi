@@ -2,6 +2,8 @@
 
 ## 1. ERD 설계 및 데이터 모델링
 
+![alt text](InfluxDB+S3.png)
+![alt text](PostgreSQL.png)
 - 유실물 보관 시스템 전체 기능을 분석하여 **회원(User), 분실물(Item), 신분증(ID Card), 슬롯(Slot), 수령 이력(Retrieval Log)** 등 주요 엔터티와 그 관계를 도식화하였습니다.
 - **ERD(개체-관계 다이어그램)**를 draw.io 및 erdcloud.io로 작성해 팀원들과 실시간 공유 및 피드백을 주고받았습니다.
 - 각 테이블의 필드/데이터 타입/제약조건(FK, UNIQUE, DEFAULT 등)을 문서화하여 코드, 문서, 회의자료 모두에서 일관된 데이터 구조를 적용할 수 있도록 했습니다.
@@ -24,6 +26,8 @@
 - AWS 기반 배포를 염두에 두고 **전체 시스템 아키텍처(EC2, RDS, S3, CloudFront 등)** 구성안 작성
 - 정적 웹(Flutter Web)은 S3+CloudFront, 백엔드(FastAPI)는 EC2+ALB, 데이터베이스(PostgreSQL)는 RDS, AI/센서 데이터(InfluxDB, S3)는 별도 관리 등 역할별 클라우드 리소스 설계 및 배치도 제작
 - 로컬→클라우드 이전/확장 시 고려사항(도메인, 보안, DB연동, 인증 등) 문서화
+
+![alt text](<화면 캡처 2025-07-16 155030.png>)
 
 ## 5. YOLO 파인튜닝/데이터 파이프라인 프로토타입 구축
 
