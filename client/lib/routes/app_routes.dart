@@ -1,5 +1,5 @@
 import 'package:client/pages/about_page.dart';
-import 'package:client/pages/home_page.dart';
+import 'package:client/pages/figma_mcp_test/home_page.dart';
 import 'package:client/pages/profile_page.dart';
 import 'package:flutter/material.dart';
 
