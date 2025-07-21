@@ -1,20 +1,16 @@
 import 'package:client/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class CircleIcon extends StatelessWidget {
-  final IconData icon;
+class CircleBox extends StatelessWidget {
+  final Widget child;
   final double? size;
   final Color? backgroundColor;
-  final Color? iconColor;
-  final double? iconSize;
   final Border? border;
 
-  const CircleIcon({
+  const CircleBox({
     super.key,
-    required this.icon,
+    required this.child,
     this.size,
-    this.iconColor,
-    this.iconSize,
     this.border,
     this.backgroundColor,
   });
@@ -26,14 +22,10 @@ class CircleIcon extends StatelessWidget {
       height: size ?? 40,
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.primary_1,
-        borderRadius: BorderRadius.circular(size == null ? size! / 2 : 40 / 2),
+        borderRadius: BorderRadius.circular(size != null ? size! / 2 : 40 / 2),
         border: border ?? Border.all(color: AppColors.black, width: 2),
       ),
-      child: Icon(
-        icon,
-        color: iconColor ?? AppColors.black,
-        size: iconSize ?? 20,
-      ),
+      child: Center(child: child),
     );
   }
 }

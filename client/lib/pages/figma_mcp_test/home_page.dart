@@ -1,18 +1,13 @@
-import 'package:client/atoms/buttons/main_icon_button.dart';
-import 'package:client/atoms/buttons/main_text_button.dart';
-import 'package:client/atoms/icons/circle_icon.dart';
+import 'package:client/atoms/cards/image_card.dart';
 import 'package:client/core/constants/app_colors.dart';
+import 'package:client/organisms/home/home_register_item_button.dart';
+import 'package:client/organisms/home/home_snack_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:iconify_flutter/iconify_flutter.dart';
+import 'package:iconify_flutter/icons/mdi.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
-
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  // int _selectedBottomNavIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -25,22 +20,19 @@ class _HomePageState extends State<HomePage> {
               padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
               child: Container(decoration: BoxDecoration()),
             ),
-            CircleIcon(
-              icon: Icons.alarm,
-              size: 40,
-              backgroundColor: AppColors.secondary_2,
-              iconColor: AppColors.black,
-              iconSize: 20,
-              border: Border.all(color: AppColors.black, width: 2),
+            ImageCard(
+              imageUrl: "https://picsum.photos/200/300",
+              width: 250,
+              height: 250,
+              borderRadius: 30,
+              border: Border.all(color: AppColors.black, width: 1),
+              backgroundColor: AppColors.primary_1,
             ),
-            MainIconButton(
-              icon: Icons.arrow_forward,
-              iconSize: 20,
-              height: 42,
-              width: 42,
-              borderRadius: 10,
+            HomeSnackBar(
+              content: "분실한 물건을 찾은거 같아요!!",
+              icon: Iconify(Mdi.bell_outline, color: AppColors.black, size: 24),
             ),
-            MainTextButton(text: "테스트", padding: EdgeInsets.all(3)),
+            HomeRegisterItemButton(),
           ],
         ),
       ),

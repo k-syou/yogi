@@ -3,46 +3,55 @@ import 'package:flutter/material.dart';
 
 class AppTextStyle {
   static TextStyle bold_24(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 24,
     fontWeight: FontWeight.w700,
     color: color ?? AppColors.black,
   );
   static TextStyle bold_20(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 20,
     fontWeight: FontWeight.w700,
     color: color ?? AppColors.black,
   );
   static TextStyle bold_16(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 16,
     fontWeight: FontWeight.w700,
     color: color ?? AppColors.black,
   );
   static TextStyle bold_14(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 14,
     fontWeight: FontWeight.w700,
     color: color ?? AppColors.black,
   );
   static TextStyle medium_20(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 20,
     fontWeight: FontWeight.w500,
     color: color ?? AppColors.black,
   );
   static TextStyle regular_16(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 16,
     fontWeight: FontWeight.w400,
     color: color ?? AppColors.black,
   );
   static TextStyle regular_14(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 14,
     fontWeight: FontWeight.w400,
     color: color ?? AppColors.black,
   );
   static TextStyle regular_12(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 12,
     fontWeight: FontWeight.w400,
     color: color ?? AppColors.black,
   );
   static TextStyle regular_10(Color? color) => TextStyle(
+    fontFamily: "Pretendard",
     fontSize: 10,
     fontWeight: FontWeight.w400,
     color: color ?? AppColors.black,

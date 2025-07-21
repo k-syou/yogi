@@ -1,29 +1,23 @@
 import 'package:client/core/constants/app_colors.dart';
-import 'package:client/core/constants/app_text_style.dart';
 import 'package:flutter/material.dart';
 
-class MainTextButton extends StatelessWidget {
-  final String text;
-  final Color? textColor;
-  final double? textSize;
+class MainButton extends StatelessWidget {
+  final Widget child;
   final Border? border;
   final double? borderRadius;
   final Color? backgroundColor;
   final VoidCallback? onPressed;
-  final TextStyle? textStyle;
-  final EdgeInsets? padding;
-
-  const MainTextButton({
+  final double? width;
+  final double? height;
+  const MainButton({
     super.key,
-    required this.text,
-    this.textColor,
-    this.textSize,
+    required this.child,
     this.border,
     this.borderRadius,
     this.backgroundColor,
     this.onPressed,
-    this.textStyle,
-    this.padding,
+    this.width,
+    this.height,
   });
 
   @override
@@ -31,13 +25,14 @@ class MainTextButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        padding: padding ?? EdgeInsets.zero,
+        width: width ?? 40,
+        height: height ?? 40,
         decoration: BoxDecoration(
           color: backgroundColor ?? AppColors.primary_1,
           borderRadius: BorderRadius.circular(borderRadius ?? 20),
           border: border ?? Border.all(color: AppColors.black, width: 1),
         ),
-        child: Text(text, style: textStyle ?? AppTextStyle.bold_14(textColor)),
+        child: child,
       ),
     );
   }
