@@ -6,6 +6,7 @@ class CircleBox extends StatelessWidget {
   final double? size;
   final Color? backgroundColor;
   final Border? border;
+  final Clip? clipBehavior;
 
   const CircleBox({
     super.key,
@@ -13,6 +14,7 @@ class CircleBox extends StatelessWidget {
     this.size,
     this.border,
     this.backgroundColor,
+    this.clipBehavior,
   });
 
   @override
@@ -23,8 +25,9 @@ class CircleBox extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.primary_1,
         borderRadius: BorderRadius.circular(size != null ? size! / 2 : 40 / 2),
-        border: border ?? Border.all(color: AppColors.black, width: 2),
+        border: border ?? Border.all(style: BorderStyle.none),
       ),
+      clipBehavior: clipBehavior ?? Clip.none,
       child: Center(child: child),
     );
   }

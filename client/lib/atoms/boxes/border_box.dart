@@ -10,6 +10,7 @@ class BorderBox extends StatelessWidget {
   final double? width;
   final double? height;
   final Alignment? alignment;
+  final Gradient? gradient;
 
   const BorderBox({
     super.key,
@@ -21,6 +22,7 @@ class BorderBox extends StatelessWidget {
     this.width,
     this.height,
     this.alignment,
+    this.gradient,
   });
 
   @override
@@ -31,7 +33,8 @@ class BorderBox extends StatelessWidget {
       height: height,
       padding: padding ?? EdgeInsets.zero,
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.primary_1,
+        color: backgroundColor,
+        gradient: gradient,
         borderRadius: BorderRadius.circular(borderRadius ?? 10),
         border: border,
       ),

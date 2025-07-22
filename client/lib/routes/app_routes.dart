@@ -1,6 +1,7 @@
 import 'package:client/pages/about_page.dart';
-import 'package:client/pages/figma_mcp_test/home_page.dart';
+import 'package:client/pages/home_page.dart';
 import 'package:client/pages/profile_page.dart';
+// import 'package:client/templates/home_templates.dart';
 import 'package:flutter/material.dart';
 
 class AppRoute {
@@ -20,6 +21,7 @@ class AppRoutes {
   static final List<AppRoute> routes = [
     AppRoute(
       path: '/',
+      // builder: (context) => const HomePage(),
       builder: (context) => const HomePage(),
       requireAuth: false,
     ),

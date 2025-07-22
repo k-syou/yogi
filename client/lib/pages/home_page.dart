@@ -1,3 +1,5 @@
+import 'package:client/models/home/home_item_card_model.dart';
+import 'package:client/templates/home_templates.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
@@ -5,40 +7,28 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('홈'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text('홈 페이지입니다!', style: TextStyle(fontSize: 24)),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pushNamed(context, '/about');
-              },
-              child: const Text('About 페이지로 이동'),
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pushNamed(context, '/profile');
-              },
-              child: const Text('Profile 페이지로 이동'),
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pushNamed(context, '/routing-examples');
-              },
-              child: const Text('라우팅 예제 보기'),
-            ),
-          ],
+    return HomeTemplates(
+      cardData: [
+        HomeItemCardModel(
+          imageUrl: "assets/images/iphone_image.png",
+          date: "2025-02-25",
+          category: "iphone",
         ),
-      ),
+        HomeItemCardModel(
+          imageUrl: "https://picsum.photos/200/300",
+          date: "2025-01-01",
+          category: "카테고리",
+        ),
+        HomeItemCardModel(
+          imageUrl: "https://picsum.photos/200/300",
+          date: "2025-01-01",
+          category: "카테고리",
+        ),
+      ],
+      snackBarContent: "분실한 물건을 찾은거 같아요!!",
+      mainContent: "싸피님, 안녕하세요!\n물건을 잃어버리셨나요?",
+      registerItemButtonTitle: "분실물 등록하기",
+      registerItemButtonSubTitle: "consectetur.",
     );
   }
 }

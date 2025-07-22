@@ -1,3 +1,4 @@
+import 'package:client/core/constants/app_colors.dart';
 import 'package:client/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +14,7 @@ class App extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter 라우팅 예제',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        // colorScheme: ColorScheme.fromSeed(seedColor: AppColors.white),
         useMaterial3: true,
       ),
       // onGenerateRoute 사용 (더 유연한 라우팅)

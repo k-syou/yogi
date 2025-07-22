@@ -13,7 +13,7 @@ class MainButton extends StatelessWidget {
     super.key,
     required this.child,
     this.border,
-    this.borderRadius,
+    this.borderRadius = 20,
     this.backgroundColor,
     this.onPressed,
     this.width,
@@ -25,12 +25,12 @@ class MainButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        width: width ?? 40,
-        height: height ?? 40,
+        width: width,
+        height: height,
         decoration: BoxDecoration(
           color: backgroundColor ?? AppColors.primary_1,
-          borderRadius: BorderRadius.circular(borderRadius ?? 20),
-          border: border ?? Border.all(color: AppColors.black, width: 1),
+          borderRadius: BorderRadius.circular(borderRadius ?? 0),
+          border: border,
         ),
         child: child,
       ),

@@ -20,7 +20,7 @@ class HomeSnackBar extends StatelessWidget {
         children: [
           CircleBox(backgroundColor: AppColors.secondary_2, child: icon),
           SizedBox(width: 16),
-          Text(content, style: AppTextStyle.bold_14(null)),
+          Text(content, style: AppTextStyle.bold_14()),
         ],
       ),
     );

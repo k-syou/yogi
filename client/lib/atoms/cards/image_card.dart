@@ -3,40 +3,56 @@ import 'package:flutter/material.dart';
 
 class ImageCard extends StatelessWidget {
   final Widget? child;
-  final String? imageUrl;
+  final ImageProvider? imageProvider;
   final double? width;
   final double? height;
   final double? borderRadius;
   final Color? backgroundColor;
   final Border? border;
+  final VoidCallback? onTap;
   const ImageCard({
     super.key,
     this.child,
-    this.imageUrl,
+    this.imageProvider,
     this.width,
     this.height,
     this.borderRadius,
     this.backgroundColor,
     this.border,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width ?? 100,
-      height: height ?? 100,
-      decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.primary_1,
-        borderRadius: BorderRadius.circular(borderRadius ?? 10),
-        border: border,
-        image: imageUrl != null
-            ? DecorationImage(
-                image: NetworkImage(imageUrl!),
-                fit: BoxFit.cover, // 이미지 비율 유지
-              )
-            : null,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        clipBehavior: Clip.hardEdge,
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: borderRadius != null
+              ? BorderRadius.circular(borderRadius!)
+              : BorderRadius.zero,
+          border: border,
+          image: imageProvider != null
+              ? DecorationImage(
+                  image: imageProvider!,
+                  fit: BoxFit.cover, // 이미지 비율 유지
+                )
+              : null,
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.black,
+              blurRadius: 0,
+              offset: Offset(0, 3),
+              blurStyle: BlurStyle.normal,
+            ),
+          ],
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
 }
