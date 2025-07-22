@@ -32,6 +32,7 @@ dependencies:
   iconify_flutter: ^0.0.7
   http: ^1.4.0
   dio: ^5.8.0+1
+  flutter_card_swiper: ^7.0.2
   flutter:
     sdk: flutter
 
