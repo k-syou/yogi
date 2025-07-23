@@ -7,7 +7,7 @@ from app.database.init_db import initDb
 from app.admin import router as adminRouter
 app = FastAPI()
 
-# DB 초기화
+# DB 초기화.
 initDb()
 
 # 라우터 등록
