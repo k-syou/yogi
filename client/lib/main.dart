@@ -1,8 +1,11 @@
-import 'package:client/core/constants/app_colors.dart';
+// import 'package:client/core/constants/app_colors.dart';
+import 'package:client/core/services/autocomplete_service.dart';
 import 'package:client/routes/app_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
-void main() {
+void main() async {
+  await AutocompleteService.instance.initialize();
   runApp(const App());
 }
 
@@ -17,6 +20,17 @@ class App extends StatelessWidget {
         // colorScheme: ColorScheme.fromSeed(seedColor: AppColors.white),
         useMaterial3: true,
       ),
+      // 한국어 로케일 설정
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('ko', 'KR'), // 한국어
+        Locale('en', 'US'), // 영어
+      ],
+      locale: const Locale('ko', 'KR'), // 기본 언어를 한국어로 설정
       // onGenerateRoute 사용 (더 유연한 라우팅)
       onGenerateRoute: (settings) {
         final route = AppRoutes.routes.firstWhere(

@@ -1,4 +1,4 @@
-import 'package:client/core/constants/app_colors.dart';
+// import 'package:client/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class ImageCard extends StatelessWidget {
@@ -60,16 +60,7 @@ class ImageCard extends StatelessWidget {
                   fit: BoxFit.cover, // 이미지 비율 유지
                 )
               : null,
-          boxShadow:
-              boxShadow ??
-              [
-                BoxShadow(
-                  color: AppColors.black,
-                  blurRadius: 0,
-                  offset: Offset(0, 3),
-                  blurStyle: BlurStyle.normal,
-                ),
-              ],
+          boxShadow: boxShadow,
         ),
         child: child,
       ),

@@ -13,6 +13,8 @@ class HomeItemCardList extends StatefulWidget {
 
 class _HomeItemCardListState extends State<HomeItemCardList> {
   List<HomeItemCard> cards = [];
+  int currentIndex = 0;
+
   void initCards() {
     if (widget.cardData.isEmpty) return;
     for (var card in widget.cardData) {
@@ -40,19 +42,26 @@ class _HomeItemCardListState extends State<HomeItemCardList> {
       child: Align(
         alignment: Alignment.centerRight,
         child: SizedBox(
-          width: 250,
-          height: 250,
+          width: 300,
+          height: 230,
           child: CardSwiper(
-            maxAngle: 30,
+            scale: .85,
+            maxAngle: 60,
             allowedSwipeDirection: AllowedSwipeDirection.only(
               down: false,
               up: false,
               right: true,
-              left: false,
+              left: true,
             ),
             numberOfCardsDisplayed: 3,
-            backCardOffset: Offset(-40, 0),
+            backCardOffset: Offset(-30, 10),
             padding: EdgeInsets.zero,
+            onSwipe: (previousIndex, currIndex, direction) {
+              setState(() {
+                currentIndex = currIndex ?? 0;
+              });
+              return true;
+            },
             cardBuilder:
                 (
                   context,
