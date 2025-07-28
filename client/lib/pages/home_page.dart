@@ -39,12 +39,12 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xfff2f4f5),
+      backgroundColor: AppColors.gray_2,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(185),
         child: Container(
           height: 185,
-          color: Colors.amberAccent, // 상단까지 색상 적용
+          color: AppColors.primary_1, // 상단까지 색상 적용
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SafeArea(
             bottom: false, // 하단 패딩은 필요 없으니 false
@@ -115,6 +115,12 @@ class HomePage extends StatelessWidget {
                   Transform.translate(
                     offset: Offset(0, 24),
                     child: MainInput(
+                      isEnabled: false,
+                      onTap: () {
+                        // 현재 포커스 해제
+                        FocusScope.of(context).unfocus();
+                        Navigator.pushNamed(context, "/search");
+                      },
                       boxShadow: [
                         BoxShadow(
                           color: withOpacityValue(AppColors.black, 0.08),
@@ -129,6 +135,10 @@ class HomePage extends StatelessWidget {
                         borderSide: BorderSide(style: BorderStyle.none),
                       ),
                       enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: BorderSide(style: BorderStyle.none),
+                      ),
+                      disabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: BorderSide(style: BorderStyle.none),
                       ),

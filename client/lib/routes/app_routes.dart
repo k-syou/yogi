@@ -1,8 +1,8 @@
-import 'package:client/pages/about_page.dart';
 import 'package:client/pages/home_page.dart';
-import 'package:client/pages/profile_page.dart';
 import 'package:client/pages/item_list_page.dart';
+import 'package:client/pages/search_category_page.dart';
 import 'package:client/pages/test/autocomplete_test_page.dart';
+import 'package:client/pages/search_page.dart';
 // import 'package:client/templates/home_templates.dart';
 import 'package:flutter/material.dart';
 
@@ -24,7 +24,21 @@ class AppRoutes {
     AppRoute(
       path: '/',
       builder: (context) => const HomePage(),
-      // builder: (context) => const SearchPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/search',
+      builder: (context) => const SearchPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/item-list',
+      builder: (context) => const ItemListPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/search-category',
+      builder: (context) => const SearchCategoryPage(),
       requireAuth: false,
     ),
     AppRoute(

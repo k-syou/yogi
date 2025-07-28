@@ -33,6 +33,9 @@ class MainButton extends StatelessWidget {
   /// 버튼이 비활성화 상태인지 여부를 지정합니다.
   final bool isEnabled;
 
+  /// 버튼 내부의 패딩을 지정합니다.
+  final EdgeInsetsGeometry? padding;
+
   const MainButton({
     super.key,
     required this.child,
@@ -45,6 +48,7 @@ class MainButton extends StatelessWidget {
     this.splashColor,
     this.highlightColor,
     this.isEnabled = true,
+    this.padding,
   });
 
   @override
@@ -66,8 +70,11 @@ class MainButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(borderRadius ?? 0),
             border: border,
           ),
-          child: Center(
-            child: Opacity(opacity: isEnabled ? 1.0 : 0.5, child: child),
+          child: Padding(
+            padding: padding ?? EdgeInsets.zero,
+            child: Center(
+              child: Opacity(opacity: isEnabled ? 1.0 : 0.5, child: child),
+            ),
           ),
         ),
       ),

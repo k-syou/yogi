@@ -34,7 +34,7 @@ class HomeCategoryList extends StatelessWidget {
                       child: Iconify(
                         Ion.wallet,
                         size: 35,
-                        color: AppColors.secondary_1,
+                        color: AppColors.black,
                       ),
                     ),
                   ),

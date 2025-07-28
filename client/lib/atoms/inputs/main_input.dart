@@ -58,6 +58,14 @@ class MainInput extends StatelessWidget {
   /// 입력창의 그림자 효과를 지정합니다.
   final List<BoxShadow>? boxShadow;
 
+  /// 입력창이 클릭될 때 호출되는 콜백 함수입니다.
+  final VoidCallback? onTap;
+
+  /// 입력 완료 시 호출되는 콜백 함수입니다.
+  final ValueChanged<String>? onSubmitted;
+
+  final bool isEnabled;
+
   const MainInput({
     super.key,
     this.width,
@@ -82,6 +90,9 @@ class MainInput extends StatelessWidget {
     this.textStyle,
     this.hintStyle,
     this.boxShadow = const [],
+    this.onTap,
+    this.onSubmitted,
+    this.isEnabled = true,
   });
 
   @override
@@ -89,9 +100,12 @@ class MainInput extends StatelessWidget {
     Widget textField = TextField(
       controller: controller,
       onChanged: onChanged,
+      onTap: onTap,
+      onSubmitted: onSubmitted,
       obscureText: obscureText,
       keyboardType: keyboardType,
       style: textStyle,
+      enabled: isEnabled,
       decoration: InputDecoration(
         border: border,
         enabledBorder: enabledBorder,
@@ -109,11 +123,18 @@ class MainInput extends StatelessWidget {
       ),
     );
 
-    return Container(
+    Widget container = Container(
       decoration: BoxDecoration(boxShadow: boxShadow),
       width: width ?? double.infinity,
       height: height,
       child: textField,
     );
+
+    // onTap이 제공된 경우 GestureDetector로 감싸기
+    if (onTap != null) {
+      return GestureDetector(onTap: onTap, child: container);
+    }
+
+    return container;
   }
 }
