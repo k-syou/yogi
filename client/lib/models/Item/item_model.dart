@@ -1,3 +1,17 @@
+class ItemCategoryModel {
+  final String id;
+  final String name;
+  final ItemCategoryModel? parent;
+  final List<ItemCategoryModel> children;
+
+  ItemCategoryModel({
+    required this.id,
+    required this.name,
+    this.parent,
+    this.children = const [],
+  });
+}
+
 class ItemModel {
   final String id;
   final String name;
@@ -6,9 +20,7 @@ class ItemModel {
   final String location;
   final String updatedAt;
   final String status;
-  final String category1;
-  final String? category2;
-  final String? category3;
+  final ItemCategoryModel category;
 
   ItemModel({
     required this.id,
@@ -18,8 +30,6 @@ class ItemModel {
     required this.location,
     required this.updatedAt,
     required this.status,
-    required this.category1,
-    this.category2,
-    this.category3,
+    required this.category,
   });
 }
