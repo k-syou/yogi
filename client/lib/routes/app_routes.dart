@@ -1,5 +1,6 @@
 import 'package:client/pages/home_page.dart';
 import 'package:client/pages/item_list_page.dart';
+import 'package:client/pages/item_detail_page.dart';
 import 'package:client/pages/search_category_page.dart';
 import 'package:client/pages/test/autocomplete_test_page.dart';
 import 'package:client/pages/search_page.dart';
@@ -34,6 +35,11 @@ class AppRoutes {
     AppRoute(
       path: '/item-list',
       builder: (context) => const ItemListPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/item-detail',
+      builder: (context) => const ItemDetailPage(),
       requireAuth: false,
     ),
     AppRoute(

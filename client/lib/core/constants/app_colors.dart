@@ -12,6 +12,7 @@ class AppColors {
 
   static const Color gray_1 = Color(0xFFA0A0A0);
   static const Color gray_2 = Color(0xFFF2F4F5);
+  static const Color gray_3 = Color(0xFFF9F9F9);
 
   static const Color error = Color(0xFFFF3F3F);
 }

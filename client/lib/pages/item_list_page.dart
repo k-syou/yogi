@@ -114,6 +114,7 @@ class ItemListPage extends StatelessWidget {
         onItemTap: (id) {
           // 아이템 상세 페이지로 이동
           print('아이템 상세 페이지로 이동: $id');
+          Navigator.pushNamed(context, "/item-detail");
         },
       ),
       bottomSection: Container(
