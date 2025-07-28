@@ -1,6 +1,6 @@
 import 'package:client/atoms/boxes/selectable_icon_box.dart';
 import 'package:client/atoms/boxes/divider_line.dart';
-import 'package:client/atoms/tags/main_tag.dart';
+// import 'package:client/atoms/tags/main_tag.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
 import 'package:client/molecules/category_section.dart';
