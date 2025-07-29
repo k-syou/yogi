@@ -7,8 +7,9 @@ import 'package:client/molecules/category_section.dart';
 import 'package:client/molecules/filter_footer.dart';
 import 'package:client/molecules/tag_list.dart';
 import 'package:client/organisms/category_content.dart';
-import 'package:client/organisms/category_header_organism.dart';
+// import 'package:client/organisms/category_header_organism.dart';
 import 'package:client/models/Item/item_model.dart';
+import 'package:client/organisms/header_organism.dart';
 import 'package:flutter/material.dart';
 
 class SearchCategoryPageTemplate extends StatelessWidget {
@@ -78,10 +79,7 @@ class SearchCategoryPageTemplate extends StatelessWidget {
       backgroundColor: AppColors.gray_2,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(80),
-        child: CategoryHeaderOrganism(
-          title: headerTitle,
-          onBackPressed: onBackPressed,
-        ),
+        child: HeaderOrganism(title: headerTitle, onBackPressed: onBackPressed),
       ),
       body: Column(
         children: [

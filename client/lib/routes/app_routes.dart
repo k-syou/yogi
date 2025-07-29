@@ -3,7 +3,9 @@ import 'package:client/pages/item_list_page.dart';
 import 'package:client/pages/item_detail_page.dart';
 import 'package:client/pages/search_category_page.dart';
 import 'package:client/pages/test/autocomplete_test_page.dart';
+import 'package:client/pages/test/router_test_page.dart';
 import 'package:client/pages/search_page.dart';
+import 'package:client/pages/pickup_select_page.dart';
 // import 'package:client/templates/home_templates.dart';
 import 'package:flutter/material.dart';
 
@@ -24,7 +26,7 @@ class AppRoutes {
   static final List<AppRoute> routes = [
     AppRoute(
       path: '/',
-      builder: (context) => const HomePage(),
+      builder: (context) => const RouterTestPage(),
       requireAuth: false,
     ),
     AppRoute(
@@ -50,6 +52,16 @@ class AppRoutes {
     AppRoute(
       path: '/autocomplete-test',
       builder: (context) => const AutocompleteTestPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/pickup',
+      builder: (context) => const PickupSelectPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/router-test',
+      builder: (context) => const RouterTestPage(),
       requireAuth: false,
     ),
   ];

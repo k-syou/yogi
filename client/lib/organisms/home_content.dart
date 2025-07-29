@@ -2,23 +2,29 @@ import 'package:client/core/constants/app_text_style.dart';
 import 'package:client/molecules/category_quick_access.dart';
 import 'package:client/molecules/location_header.dart';
 import 'package:client/molecules/report_button.dart';
+import 'package:client/organisms/home/home_item_card_list.dart';
+import 'package:client/models/home/home_item_card_model.dart';
 import 'package:flutter/material.dart';
 
 class HomeContent extends StatelessWidget {
   final List<String> categories;
-  final Widget itemCardList;
+  final List<HomeItemCardModel> cardData;
   final String locationText;
   final Function(String)? onCategoryTap;
   final VoidCallback? onReportPressed;
+  final String? backgroundImagePath;
+  final Offset? backgroundImageOffset;
   final EdgeInsetsGeometry? padding;
 
   const HomeContent({
     super.key,
     required this.categories,
-    required this.itemCardList,
+    required this.cardData,
     required this.locationText,
     this.onCategoryTap,
     this.onReportPressed,
+    this.backgroundImagePath,
+    this.backgroundImageOffset,
     this.padding,
   });
 
@@ -49,12 +55,14 @@ class HomeContent extends StatelessWidget {
               SizedBox(height: 20),
               LocationHeader(locationText: locationText),
               SizedBox(height: 6),
-              itemCardList,
+              HomeItemCardList(cardData: cardData),
               SizedBox(height: 65),
               // 하단 신고 버튼
               ReportButton(
                 title: "내가 잃어버린 물건 신고하러가기",
                 onPressed: onReportPressed,
+                backgroundImagePath: backgroundImagePath,
+                backgroundImageOffset: backgroundImageOffset,
               ),
             ],
           ),
