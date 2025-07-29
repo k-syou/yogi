@@ -1,6 +1,5 @@
 import 'package:client/atoms/buttons/icon_button.dart';
 import 'package:client/core/constants/app_colors.dart';
-import 'package:client/core/constants/app_text_style.dart';
 import 'package:flutter/material.dart';
 
 class PageHeader extends StatelessWidget {

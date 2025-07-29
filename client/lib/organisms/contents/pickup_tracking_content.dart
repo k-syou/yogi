@@ -1,9 +1,10 @@
+import 'package:client/atoms/buttons/sub_button.dart';
+import 'package:client/molecules/buttons/button_group.dart';
 import 'package:flutter/material.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
 import 'package:client/atoms/boxes/divider_line.dart';
 import 'package:client/atoms/buttons/primary_button.dart';
-import 'package:client/atoms/buttons/basic_button.dart';
 
 class PickupTrackingContent extends StatelessWidget {
   final String estimatedTime; // 예상 소요시간 (분)
@@ -85,45 +86,10 @@ class PickupTrackingContent extends StatelessWidget {
           DividerLine(padding: EdgeInsets.symmetric(vertical: 16)),
 
           // 8. 서브 버튼 두개
-          Row(
-            children: [
-              // 8-1. 수령취소 버튼
-              Expanded(
-                child: BasicButton(
-                  onPressed: onPickupCancelled,
-                  backgroundColor: AppColors.gray_2,
-                  textColor: AppColors.black,
-                  borderRadius: 10,
-                  padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Text(
-                    "수령 취소하기",
-                    style: AppTextStyle.bodyMedium(
-                      fontWeight: FontWeight.normal,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
-              ),
-
-              SizedBox(width: 20),
-
-              // 8-2. 스팟 변경 버튼
-              Expanded(
-                child: BasicButton(
-                  onPressed: onSpotChanged,
-                  backgroundColor: AppColors.gray_2,
-                  textColor: AppColors.black,
-                  borderRadius: 10,
-                  padding: EdgeInsets.symmetric(vertical: 14),
-                  child: Text(
-                    "스팟 바꾸기",
-                    style: AppTextStyle.bodyMedium(
-                      fontWeight: FontWeight.normal,
-                      color: AppColors.black,
-                    ),
-                  ),
-                ),
-              ),
+          ButtonGroup(
+            buttons: [
+              SubButton(onPressed: onPickupCancelled, text: "수령 취소하기"),
+              SubButton(onPressed: onSpotChanged, text: "스팟 바꾸기"),
             ],
           ),
         ],

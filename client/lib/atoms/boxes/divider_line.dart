@@ -15,7 +15,7 @@ class DividerLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: padding ?? EdgeInsets.zero,
+      padding: padding ?? EdgeInsets.symmetric(vertical: 16),
       child: Container(height: height, width: double.infinity, color: color),
     );
   }

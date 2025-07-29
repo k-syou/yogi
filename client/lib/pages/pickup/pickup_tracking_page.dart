@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:client/templates/pickup/pickup_tracking_page_template.dart';
-import 'package:client/organisms/maps/pickup_tracking_map.dart';
-import 'package:client/organisms/contents/pickup_tracking_content.dart';
+import 'package:client/organisms/modals/identity_verification_modal.dart';
 
 class PickupTrackingPage extends StatefulWidget {
   const PickupTrackingPage({super.key});
@@ -45,9 +44,19 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
 
   // 수령 완료
   void _onPickupCompleted() {
-    print('물건 수령 완료!');
-    // TODO: 수령 완료 로직 구현
-    Navigator.pop(context);
+    print('물건 수령 신청!');
+    // 본인확인 모달 표시
+    showDialog(
+      context: context,
+      barrierDismissible: false, // 배경 탭으로 닫기 방지
+      builder: (BuildContext context) {
+        return IdentityVerificationModal(
+          onCancel: () {
+            Navigator.of(context).pop(); // 모달 닫기
+          },
+        );
+      },
+    );
   }
 
   // 수령 취소
