@@ -14,7 +14,7 @@ class RobotItem(Base):
   subcategory_small = Column(String(50))
   color = Column(String(20))
   image_url = Column(Text, nullable=False)
-  slot_id = Column(Integer)
+  slot_id = Column(Integer, ForeignKey("slots.slot_id"))
   status = Column(String(20),default="등록")
   found_location = Column(String(50))
   registered_time = Column(DateTime, default=datetime.utcnow)
