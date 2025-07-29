@@ -4,6 +4,7 @@ import 'package:client/atoms/buttons/main_button.dart';
 import 'package:client/atoms/cards/image_card.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
+import 'package:client/core/utils/color_utils.dart';
 import 'package:flutter/material.dart';
 
 class HomeItemCard extends StatelessWidget {
@@ -23,19 +24,26 @@ class HomeItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return ImageCard(
       imageProvider: imageProvider,
-      width: 250,
-      height: 250,
-      border: Border.all(color: AppColors.black, width: 2),
+      width: 300,
+      height: 230,
+      boxShadow: [
+        BoxShadow(
+          color: withOpacityValue(AppColors.black, .06),
+          blurRadius: 10,
+          offset: Offset(0, 4),
+          blurStyle: BlurStyle.normal,
+        ),
+      ],
       borderRadius: 30,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            // padding: EdgeInsets.only(top: 7, bottom: 16, left: 20, right: 10),
-            height: 93,
+            // padding: EdgeInsets.zero,
+            // height: 93,
             decoration: BoxDecoration(
-              color: AppColors.white.withAlpha(150),
+              color: withOpacityValue(AppColors.white, .6),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(30),
                 bottomRight: Radius.circular(30),
@@ -49,11 +57,9 @@ class HomeItemCard extends StatelessWidget {
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                    top: 7,
-                    bottom: 16,
-                    left: 20,
-                    right: 10,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 16,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -61,39 +67,26 @@ class HomeItemCard extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text("Date", style: AppTextStyle.regular_10()),
-                              Text(date, style: AppTextStyle.bold_14()),
-                            ],
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Category",
-                                style: AppTextStyle.regular_10(),
-                              ),
-                              Text(category, style: AppTextStyle.bold_14()),
-                            ],
-                          ),
+                          Text(category, style: AppTextStyle.bold_20()),
+                          SizedBox(height: 4),
+                          Text("서울시 강남구", style: AppTextStyle.regular_12()),
+                          Text(date, style: AppTextStyle.regular_12()),
                         ],
                       ),
-                      Transform.translate(
-                        offset: Offset(0, 10),
-                        child: MainButton(
-                          border: Border.all(color: AppColors.black, width: 1),
-                          borderRadius: 20,
-                          backgroundColor: AppColors.white.withAlpha(150),
-                          width: 84,
-                          height: 37,
-                          onPressed: onTap,
-                          child: Center(
-                            child: Text(
-                              "Take this",
-                              style: AppTextStyle.bold_14(),
-                            ),
+                      MainButton(
+                        border: Border.all(
+                          color: withOpacityValue(AppColors.black, .3),
+                          width: 1,
+                        ),
+                        borderRadius: 20,
+                        backgroundColor: AppColors.white.withAlpha(150),
+                        width: 40,
+                        height: 40,
+                        onPressed: onTap,
+                        child: Center(
+                          child: Icon(
+                            Icons.keyboard_double_arrow_right_rounded,
+                            size: 22,
                           ),
                         ),
                       ),

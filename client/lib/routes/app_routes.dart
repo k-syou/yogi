@@ -1,6 +1,11 @@
-import 'package:client/pages/about_page.dart';
 import 'package:client/pages/home_page.dart';
-import 'package:client/pages/profile_page.dart';
+import 'package:client/pages/item_list_page.dart';
+import 'package:client/pages/item_detail_page.dart';
+import 'package:client/pages/search_category_page.dart';
+import 'package:client/pages/test/autocomplete_test_page.dart';
+import 'package:client/pages/test/router_test_page.dart';
+import 'package:client/pages/search_page.dart';
+import 'package:client/pages/pickup_select_page.dart';
 // import 'package:client/templates/home_templates.dart';
 import 'package:flutter/material.dart';
 
@@ -21,18 +26,42 @@ class AppRoutes {
   static final List<AppRoute> routes = [
     AppRoute(
       path: '/',
-      // builder: (context) => const HomePage(),
-      builder: (context) => const HomePage(),
+      builder: (context) => const RouterTestPage(),
       requireAuth: false,
     ),
     AppRoute(
-      path: '/about',
-      builder: (context) => const AboutPage(),
+      path: '/search',
+      builder: (context) => const SearchPage(),
       requireAuth: false,
     ),
     AppRoute(
-      path: '/profile',
-      builder: (context) => const ProfilePage(),
+      path: '/item-list',
+      builder: (context) => const ItemListPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/item-detail',
+      builder: (context) => const ItemDetailPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/search-category',
+      builder: (context) => const SearchCategoryPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/autocomplete-test',
+      builder: (context) => const AutocompleteTestPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/pickup',
+      builder: (context) => const PickupSelectPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/router-test',
+      builder: (context) => const RouterTestPage(),
       requireAuth: false,
     ),
   ];

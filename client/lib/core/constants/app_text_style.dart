@@ -26,10 +26,22 @@ class AppTextStyle {
     fontWeight: FontWeight.w700,
     color: color,
   );
+  static TextStyle bold_12({Color color = AppColors.black}) => TextStyle(
+    fontFamily: "Pretendard",
+    fontSize: 12,
+    fontWeight: FontWeight.w700,
+    color: color,
+  );
   static TextStyle medium_20({Color color = AppColors.black}) => TextStyle(
     fontFamily: "Pretendard",
     fontSize: 20,
     fontWeight: FontWeight.w500,
+    color: color,
+  );
+  static TextStyle regular_20({Color color = AppColors.black}) => TextStyle(
+    fontFamily: "Pretendard",
+    fontSize: 20,
+    fontWeight: FontWeight.w400,
     color: color,
   );
   static TextStyle regular_16({Color color = AppColors.black}) => TextStyle(
