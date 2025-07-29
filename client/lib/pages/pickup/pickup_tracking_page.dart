@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:client/templates/pickup/pickup_tracking_page_template.dart';
+import 'package:client/organisms/maps/pickup_tracking_map.dart';
+import 'package:client/organisms/contents/pickup_tracking_content.dart';
+
+class PickupTrackingPage extends StatefulWidget {
+  const PickupTrackingPage({super.key});
+
+  @override
+  State<PickupTrackingPage> createState() => _PickupTrackingPageState();
+}
+
+class _PickupTrackingPageState extends State<PickupTrackingPage> {
+  double _progress = 0.3; // 진행률 (0.0 ~ 1.0)
+  final double _scale = 1.0; // 드래그에 따른 크기 변화
+
+  // 로봇과 스팟 위치 (실제로는 API에서 받아올 데이터)
+  final Offset _robotPosition = Offset(0.3, 0.6); // 화면의 30%, 60% 위치
+  final Offset _spotPosition = Offset(0.7, 0.4); // 화면의 70%, 40% 위치
+
+  @override
+  Widget build(BuildContext context) {
+    return PickupTrackingPageTemplate(
+      estimatedTime: "15",
+      robotLocation: "서울특별시 강남구 테헤란로 123",
+      itemName: "아이폰 15 Pro Max",
+
+      // 이벤트 핸들러들
+      onBackPressed: () => Navigator.pop(context),
+      onPickupCompleted: _onPickupCompleted,
+      onPickupCancelled: _onPickupCancelled,
+      onSpotChanged: _onSpotChanged,
+      robotPosition: _robotPosition,
+      spotPosition: _spotPosition,
+      progress: _progress,
+      scale: _scale,
+      onMapTap: _onMapTap,
+    );
+  }
+
+  // onMapTap
+  void _onMapTap() {
+    print('지도 탭됨');
+  }
+
+  // 수령 완료
+  void _onPickupCompleted() {
+    print('물건 수령 완료!');
+    // TODO: 수령 완료 로직 구현
+    Navigator.pop(context);
+  }
+
+  // 수령 취소
+  void _onPickupCancelled() {
+    print('수령 취소됨');
+    // TODO: 수령 취소 로직 구현
+    Navigator.pop(context);
+  }
+
+  // 스팟 변경
+  void _onSpotChanged() {
+    print('스팟 변경 요청');
+    // TODO: 스팟 변경 페이지로 이동
+    Navigator.pushNamed(context, '/pickup-select');
+  }
+
+  // 진행률 업데이트 (실제로는 타이머나 웹소켓으로 실시간 업데이트)
+  void _updateProgress() {
+    setState(() {
+      _progress += 0.01;
+      if (_progress > 1.0) {
+        _progress = 1.0;
+      }
+    });
+  }
+
+  // 드래그에 따른 크기 변화 업데이트
+  // void _updateScale(double scale) {
+  //   setState(() {
+  //     _scale = scale;
+  //   });
+  // }
+}

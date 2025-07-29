@@ -1,3 +1,5 @@
+import 'package:client/atoms/buttons/primary_button.dart';
+import 'package:client/molecules/buttons/report_button.dart';
 import 'package:flutter/material.dart';
 import 'package:client/routes/app_routes.dart';
 import 'package:client/atoms/buttons/main_button.dart';
@@ -22,6 +24,15 @@ class RouterTestPage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            PrimaryButton(text: '테스트 버튼', onPressed: () {}),
+
+            ReportButton(
+              title: '내가 잃어버린 물건 신고하러 가기',
+              onPressed: () {},
+              backgroundImagePath: 'assets/images/yogi.png',
+              backgroundImageOffset: Offset(27, -35),
+            ),
+
             // 제목
             Text('페이지 라우터 테스트', style: AppTextStyle.bold_24()),
             const SizedBox(height: 8),

@@ -1,6 +1,6 @@
 import 'package:client/core/services/autocomplete_service.dart';
 import 'package:flutter/material.dart';
-import 'package:client/atoms/autocomplete_text_field.dart';
+import 'package:client/atoms/texts/autocomplete_text_field.dart';
 
 /// 자동완성 기능 테스트 페이지
 class AutocompleteTestPage extends StatefulWidget {
