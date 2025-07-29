@@ -25,5 +25,5 @@ class Item(Base):
   claimerId = Column(Integer, nullable=True)
   matched_item_id = Column(Integer, ForeignKey("robot_items.id"), nullable=True)
   
-  user = relationship("User", back_populates="items")
+  user = relationship("User", back_populates="lostReports")
   matchedRobotItem = relationship("RobotItem", back_populates="matchedLostReport", uselist=False)

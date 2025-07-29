@@ -21,4 +21,4 @@ class RobotItemResponse(BaseModel):
     registered_time: datetime
 
     class Config:
-        orm_mode = True
+      from_attributes = True

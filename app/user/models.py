@@ -15,6 +15,9 @@ class User(Base):
   is_admin = Column(Boolean, default=False)
   createdAt = Column(DateTime, default=datetime.utcnow)
 
+  kakao_id = Column(String, unique=True, nullable=True)
+  refresh_token = Column(String, nullable=True)
+
   lostReports = relationship("Item", back_populates="user")
   idCards = relationship("IDCard", back_populates="user")
   retrievalLogs = relationship("RetrievalLog", back_populates="user")
