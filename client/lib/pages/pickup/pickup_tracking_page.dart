@@ -1,3 +1,4 @@
+import 'package:client/organisms/modals/two_button_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:client/templates/pickup/pickup_tracking_page_template.dart';
 import 'package:client/organisms/modals/identity_verification_modal.dart';
@@ -54,6 +55,65 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
           onCancel: () {
             Navigator.of(context).pop(); // 모달 닫기
           },
+        );
+      },
+    );
+
+    // 3초후 모달 닫기
+    Future.delayed(const Duration(seconds: 3), () {
+      Navigator.of(context).pop();
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return TwoButtonModal(
+            title: '보관함에서 물건을 꺼내 확인하세요.\n아맞다님의 물건이 맞나요?',
+            onLeftButtonPressed: _onItemCheckCancelled,
+            leftButtonText: '어..아니에요',
+            onRightButtonPressed: _onItemCheckCompleted,
+            rightButtonText: '네 가져갈게요',
+          );
+        },
+      );
+    });
+  }
+
+  void _onItemCheckCompleted() {
+    print('물건 확인 완료');
+    Navigator.of(context).pop();
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return TwoButtonModal(
+          title: '아맞다님 물건을 찾으셨군요!\n축하드려요!!!',
+          onLeftButtonPressed: () {
+            Navigator.of(context).pop();
+          },
+          leftButtonText: '돌아가기',
+          onRightButtonPressed: () {
+            Navigator.of(context).pop();
+          },
+          rightButtonText: '확인',
+        );
+      },
+    );
+  }
+
+  void _onItemCheckCancelled() {
+    print('물건 확인 취소');
+    Navigator.of(context).pop();
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return TwoButtonModal(
+          title: '아맞다님 물건이 아니군요!\n요기입에 물건을 넣어주세요.',
+          onLeftButtonPressed: () {
+            Navigator.of(context).pop();
+          },
+          leftButtonText: '돌아가기',
+          onRightButtonPressed: () {
+            Navigator.of(context).pop();
+          },
+          rightButtonText: '확인',
         );
       },
     );

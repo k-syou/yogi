@@ -4,10 +4,20 @@ import 'package:flutter/material.dart';
 class ContentText extends StatelessWidget {
   final String text;
   final TextStyle? textStyle;
-  const ContentText({super.key, required this.text, this.textStyle});
+  final TextAlign? textAlign;
+  const ContentText({
+    super.key,
+    required this.text,
+    this.textStyle,
+    this.textAlign,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Text(text, style: textStyle ?? AppTextStyle.bodyLarge());
+    return Text(
+      text,
+      style: textStyle ?? AppTextStyle.bodyLarge(),
+      textAlign: textAlign ?? TextAlign.start,
+    );
   }
 }
