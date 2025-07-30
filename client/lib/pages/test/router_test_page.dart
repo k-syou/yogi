@@ -138,6 +138,8 @@ class RouterTestPage extends StatelessWidget {
         return '🔤 자동완성 테스트 페이지';
       case '/pickup':
         return '🤖 수령하기 페이지';
+      case '/api-test':
+        return '🔗 API 연결 테스트 페이지';
       default:
         return path;
     }

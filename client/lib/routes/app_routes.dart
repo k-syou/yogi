@@ -7,6 +7,7 @@ import 'package:client/pages/pickup/pickup_tracking_page.dart';
 import 'package:client/pages/search/search_category_page.dart';
 import 'package:client/pages/test/autocomplete_test_page.dart';
 import 'package:client/pages/test/router_test_page.dart';
+import 'package:client/pages/test/api_test_page.dart';
 import 'package:client/pages/search/search_page.dart';
 import 'package:client/pages/pickup/pickup_select_page.dart';
 // import 'package:client/templates/home_templates.dart';
@@ -80,6 +81,11 @@ class AppRoutes {
     AppRoute(
       path: '/identity-verification',
       builder: (context) => const IdentityVerificationPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/api-test',
+      builder: (context) => const ApiTestPage(),
       requireAuth: false,
     ),
   ];
