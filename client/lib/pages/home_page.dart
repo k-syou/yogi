@@ -1,5 +1,5 @@
 import 'package:client/models/home/home_item_card_model.dart';
-import 'package:client/templates/home_page_template.dart';
+import 'package:client/templates/home/home_page_template.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
