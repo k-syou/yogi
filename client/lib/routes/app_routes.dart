@@ -1,3 +1,5 @@
+import 'package:client/pages/auth/identity_verification_page.dart';
+import 'package:client/pages/auth/login_page.dart';
 import 'package:client/pages/home_page.dart';
 import 'package:client/pages/search/item_list_page.dart';
 import 'package:client/pages/search/item_detail_page.dart';
@@ -68,6 +70,16 @@ class AppRoutes {
     AppRoute(
       path: '/pickup-tracking',
       builder: (context) => const PickupTrackingPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/login',
+      builder: (context) => LoginPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/identity-verification',
+      builder: (context) => const IdentityVerificationPage(),
       requireAuth: false,
     ),
   ];

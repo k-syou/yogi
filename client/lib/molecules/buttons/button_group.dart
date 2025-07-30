@@ -9,7 +9,9 @@ class ButtonGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       spacing: spacing,
-      children: buttons.map((button) => Expanded(child: button)).toList(),
+      children: buttons.map((button) {
+        return Expanded(child: button);
+      }).toList(),
     );
   }
 }
