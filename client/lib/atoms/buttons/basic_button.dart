@@ -12,6 +12,7 @@ class BasicButton extends StatelessWidget {
   final bool isEnabled;
   final Color? disabledBackgroundColor;
   final Color? disabledTextColor;
+  final double? width;
 
   const BasicButton({
     super.key,
@@ -25,12 +26,13 @@ class BasicButton extends StatelessWidget {
     this.isEnabled = true,
     this.disabledBackgroundColor,
     this.disabledTextColor,
+    this.width = double.infinity,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: double.infinity,
+      width: width,
       height: height,
       child: ElevatedButton(
         onPressed: onPressed,
