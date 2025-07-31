@@ -3,11 +3,24 @@ import 'package:client/atoms/texts/content_text.dart';
 import 'package:client/atoms/texts/sub_title_text.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
+import 'package:client/molecules/cards/registered_item_card.dart';
 import 'package:client/templates/common/basic_template.dart';
+import 'package:client/organisms/contents/notification_content.dart';
 import 'package:flutter/material.dart';
 
 class MyPageTemplate extends StatefulWidget {
-  const MyPageTemplate({super.key});
+  final VoidCallback onIdentityVerificationTap;
+  final VoidCallback onPasswordResetTap;
+  final VoidCallback onDeleteAccountTap;
+  final VoidCallback onBackPressed;
+
+  const MyPageTemplate({
+    super.key,
+    required this.onIdentityVerificationTap,
+    required this.onPasswordResetTap,
+    required this.onDeleteAccountTap,
+    required this.onBackPressed,
+  });
 
   @override
   State<MyPageTemplate> createState() => _MyPageTemplateState();
@@ -20,12 +33,12 @@ class _MyPageTemplateState extends State<MyPageTemplate> {
   @override
   Widget build(BuildContext context) {
     return BasicTemplate(
+      onBackPressed: widget.onBackPressed,
       title: "마이",
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20),
         child: Column(
           children: [
-            SizedBox(height: 30),
             // 전환 탭
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -64,7 +77,7 @@ class _MyPageTemplateState extends State<MyPageTemplate> {
                 ),
               ],
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 16),
             if (selectedIndex == 0)
               Container(
                 width: double.infinity,
@@ -89,7 +102,7 @@ class _MyPageTemplateState extends State<MyPageTemplate> {
                     ),
                     DividerLine(padding: EdgeInsets.symmetric(vertical: 12)),
                     GestureDetector(
-                      onTap: () {},
+                      onTap: widget.onIdentityVerificationTap,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -105,7 +118,7 @@ class _MyPageTemplateState extends State<MyPageTemplate> {
                     ),
                     DividerLine(padding: EdgeInsets.symmetric(vertical: 12)),
                     GestureDetector(
-                      onTap: () {},
+                      onTap: widget.onPasswordResetTap,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -121,7 +134,7 @@ class _MyPageTemplateState extends State<MyPageTemplate> {
                     ),
                     DividerLine(padding: EdgeInsets.symmetric(vertical: 12)),
                     GestureDetector(
-                      onTap: () {},
+                      onTap: widget.onDeleteAccountTap,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -139,21 +152,22 @@ class _MyPageTemplateState extends State<MyPageTemplate> {
                 ),
               )
             else if (selectedIndex == 1)
+              // 내가 등록한 물건
               Expanded(
                 child: ListView.separated(
                   separatorBuilder: (context, index) => SizedBox(height: 8),
                   itemCount: 10,
-                  itemBuilder: (context, index) =>
-                      Container(height: 100, color: Colors.blue),
+                  itemBuilder: (context, index) => RegisteredItemCard(
+                    categoryListString: "무선이어폰 > 삼성",
+                    date: "2025.07.31",
+                    onTap: () {},
+                  ),
                 ),
-              )
+              ) // TODO: 내가 등록한 물건 목록 변수화
             else if (selectedIndex == 2)
               Expanded(
-                child: ListView.separated(
-                  separatorBuilder: (context, index) => SizedBox(height: 8),
-                  itemCount: 10,
-                  itemBuilder: (context, index) =>
-                      Container(height: 100, color: Colors.green),
+                child: SingleChildScrollView(
+                  child: NotificationContent(), // TODO: 알림 목록 변수화
                 ),
               ),
           ],
