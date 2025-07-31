@@ -1,6 +1,6 @@
 class ApiEndpoints {
   // Base
-  static const String baseUrl = 'https://api.example.com';
+  static const String baseUrl = 'https://www.yo9i.store';
 
   // Version
   static const String version = 'v1';
