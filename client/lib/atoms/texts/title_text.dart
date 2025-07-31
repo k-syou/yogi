@@ -4,11 +4,21 @@ import 'package:flutter/material.dart';
 class TitleText extends StatelessWidget {
   final String text;
   final TextStyle? textStyle;
+  final TextAlign? textAlign;
 
-  const TitleText({super.key, required this.text, this.textStyle});
+  const TitleText({
+    super.key,
+    required this.text,
+    this.textStyle,
+    this.textAlign,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Text(text, style: textStyle ?? AppTextStyle.title());
+    return Text(
+      text,
+      textAlign: textAlign ?? TextAlign.left,
+      style: textStyle ?? AppTextStyle.title(),
+    );
   }
 }
