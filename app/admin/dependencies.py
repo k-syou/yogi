@@ -3,7 +3,7 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from app.auth.utils import getCurrentUser
 from app.database.session import getDb  # ✅ 정확한 경로로 수정
-from app.user.models import User
+from app.user.model import User
 
 # ✅ 토큰 인증 방식 정의
 oauth2Scheme = HTTPBearer()

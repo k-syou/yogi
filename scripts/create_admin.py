@@ -1,8 +1,8 @@
 # scripts/create_admin.py
 
 from app.database.session import SessionLocal
-from app.user.models import User
-from app.auth.utils import hashPassword  # ✅ 비밀번호 해시 함수 import
+from app.user.model import User
+from TEST.app.auth.be_utils import hashPassword  # ✅ 비밀번호 해시 함수 import
 
 def createAdmin():
   db = SessionLocal()

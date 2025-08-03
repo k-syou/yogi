@@ -1,10 +1,10 @@
 # app/robot/service.py
 
 from sqlalchemy.orm import Session
-from app.item.model import Item
-from app.robot.model import RobotItem
+from app.lost_reports.model import LostReports
+from app.robot.model import Items
 def createItemByRobot(item, db: Session):
-    newItem = Item(
+    newItem = Items(
         name="(로봇 등록됨)",
         description="자동 등록",
         location=item.autoLocation,
@@ -19,4 +19,4 @@ def createItemByRobot(item, db: Session):
     return newItem
 
 def searchByCategory(db: Session, keyword: str):
-  return db.query(RobotItem).filter(RobotItem.category.ilike(f"%{keyword}%")).all()
+  return db.query(Items).filter(Items.category.ilike(f"%{keyword}%")).all()

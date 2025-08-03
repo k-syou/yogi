@@ -7,7 +7,7 @@ from app.robot.schema import RobotItemCreate
 from app.robot.service import createItemByRobot
 
 router = APIRouter(
-    prefix="/robot",
+    prefix="/api/v1/user/robot",
     tags=["Robot"]
 )
 

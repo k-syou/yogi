@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from typing import List
 from fastapi import Depends, HTTPException, status
 from app.database.session import getDb
-from app.user.models import User
+from app.user.model import User
 from app.user.schema import UserResponse
 from app.admin.dependencies import getCurrentAdminUser
 from app.admin.service import deleteUserById, getAllRobotItems, deleteItemById, updateItemStatus, getExpiredRobotItems
