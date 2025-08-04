@@ -1,11 +1,12 @@
-import 'package:client/atoms/boxes/circle_box.dart';
-import 'package:client/core/constants/app_colors.dart';
+import 'dart:io';
+import 'package:client/organisms/modals/detail_item_modal.dart';
+import 'package:flutter/material.dart';
 import 'package:client/core/constants/category_icons.dart';
 import 'package:client/core/constants/color_palette.dart';
-import 'package:client/core/constants/icons/category_icons.dart';
+import 'package:client/core/utils/select_image_utils.dart';
 import 'package:client/models/Item/item_model.dart';
+import 'package:client/organisms/modals/select_image_modal.dart';
 import 'package:client/templates/user/item_report_template.dart';
-import 'package:flutter/material.dart';
 
 class ItemReportPage extends StatefulWidget {
   const ItemReportPage({super.key});
@@ -19,6 +20,12 @@ class _ItemReportPageState extends State<ItemReportPage> {
   int selectedSubCategoryIndex = -1;
   int selectedSubSubCategoryIndex = -1;
   List<int> selectedColorIndexes = [];
+  late TextEditingController descriptionController;
+
+  // 이미지 관련 상태
+  List<File> selectedImages = [];
+  final int maxImageCount = 1; // 최대 이미지 개수
+  String description = '';
 
   // 계층 구조 카테고리 데이터
   final List<ItemCategoryModel> categories = [
@@ -97,6 +104,13 @@ class _ItemReportPageState extends State<ItemReportPage> {
     for (var category in CategoryIcons().categoryIcons) {
       categoryIcons[category.koName ?? category.enName] = category.icon;
     }
+    descriptionController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    descriptionController.dispose();
+    super.dispose();
   }
 
   final List<Map<String, dynamic>> colors = ColorPalette().colorList.map((
@@ -180,12 +194,106 @@ class _ItemReportPageState extends State<ItemReportPage> {
               .name
         : '없음';
 
+    List<String> tags = [];
+    if (selectedCategory != '없음') {
+      tags.add(selectedCategory);
+    }
+    if (selectedSubCategory != '없음') {
+      tags.add(selectedSubCategory);
+    }
+    if (selectedSubSubCategory != '없음') {
+      tags.add(selectedSubSubCategory);
+    }
+
+    showDialog(
+      context: context,
+      builder: (context) => DetailItemModal(
+        tags: tags,
+        image: Image.asset("assets/images/yogi.png"),
+        infoMessage: description,
+        leftButtonText: "수정하기",
+        rightButtonText: "완료하기",
+        onLeftButtonPressed: () {},
+        onRightButtonPressed: () {},
+      ),
+    );
+
     print('선택된 카테고리: $selectedCategory');
     print('선택된 서브 카테고리: $selectedSubCategory');
     print('선택된 서브 서브 카테고리: $selectedSubSubCategory');
     print(
       '선택된 색상: ${selectedColorIndexes.isNotEmpty ? selectedColorIndexes.map((i) => colors[i]['text']).join(', ') : '없음'}',
     );
+    print('선택된 이미지 개수: ${selectedImages.length}');
+    for (int i = 0; i < selectedImages.length; i++) {
+      print('이미지 ${i + 1}: ${selectedImages[i].path}');
+    }
+  }
+
+  void onAddImagePressed() async {
+    print('이미지 추가 버튼 클릭');
+
+    // 최대 이미지 개수 체크
+    if (selectedImages.length >= maxImageCount) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('이미지는 최대 $maxImageCount개까지 추가할 수 있습니다.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
+
+    // 이미지 선택 옵션 다이얼로그 표시
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return SelectImageModal(
+          onPickImagesFromGallery: _pickImagesFromGallery,
+          onTakePhotoWithCamera: _takePhotoWithCamera,
+        );
+      },
+    );
+  }
+
+  // 갤러리에서 이미지 선택
+  Future<void> _pickImagesFromGallery() async {
+    final imageUtils = SelectImageUtils(
+      context: context,
+      maxImageCount: maxImageCount - selectedImages.length,
+    );
+
+    List<File> newImages = await imageUtils.pickImagesFromGallery();
+
+    if (newImages.isNotEmpty) {
+      setState(() {
+        selectedImages.addAll(newImages);
+      });
+    }
+  }
+
+  // 카메라로 사진 촬영
+  Future<void> _takePhotoWithCamera() async {
+    final imageUtils = SelectImageUtils(
+      context: context,
+      maxImageCount: maxImageCount - selectedImages.length,
+    );
+
+    List<File> newImages = await imageUtils.takePhotoWithCamera();
+
+    if (newImages.isNotEmpty) {
+      setState(() {
+        selectedImages.addAll(newImages);
+      });
+    }
+  }
+
+  // 이미지 삭제
+  void _removeImage(int index) {
+    setState(() {
+      selectedImages.removeAt(index);
+    });
+    print('이미지 삭제됨: $index');
   }
 
   @override
@@ -214,9 +322,16 @@ class _ItemReportPageState extends State<ItemReportPage> {
       onSubCategoryTap: (index) => onSubCategoryTap(index),
       onSubSubCategoryTap: (index) => onSubSubCategoryTap(index),
       onColorTap: (index) => onColorTap(index),
-      onAddImagePressed: () {},
-      descriptionController: TextEditingController(),
-      onDescriptionChanged: (value) {},
+      onAddImagePressed: () => onAddImagePressed(),
+      descriptionController: descriptionController,
+      onDescriptionChanged: (value) {
+        setState(() {
+          description = value;
+          descriptionController.text = value;
+        });
+      },
+      selectedImages: selectedImages,
+      onRemoveImage: (index) => _removeImage(index),
       buttonText: "내 분실물 신고하기",
       onButtonPressed: () => onButtonPressed(),
     );

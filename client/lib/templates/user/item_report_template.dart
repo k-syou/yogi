@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:client/atoms/buttons/basic_button.dart';
 import 'package:client/atoms/buttons/primary_button.dart';
 import 'package:client/atoms/inputs/common_input.dart';
@@ -32,6 +33,8 @@ class ItemReportTemplate extends StatelessWidget {
   final VoidCallback? onAddImagePressed;
   final TextEditingController? descriptionController; // 설명 입력 컨트롤러
   final Function(String)? onDescriptionChanged; // 설명 변경 콜백
+  final List<File> selectedImages; // 선택된 이미지들
+  final Function(int)? onRemoveImage; // 이미지 삭제 콜백
   const ItemReportTemplate({
     super.key,
     required this.headerTitle,
@@ -51,6 +54,8 @@ class ItemReportTemplate extends StatelessWidget {
     required this.onAddImagePressed,
     this.descriptionController,
     this.onDescriptionChanged,
+    this.selectedImages = const [],
+    this.onRemoveImage,
   });
 
   @override
@@ -224,30 +229,90 @@ class ItemReportTemplate extends StatelessWidget {
                   SizedBox(height: 16),
                   SubTitleText(text: "분실물 이미지"),
                   SizedBox(height: 8),
-                  BasicButton(
-                    backgroundColor: AppColors.white,
-                    onPressed: onAddImagePressed,
-                    height: 120,
-                    child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.add_photo_alternate_outlined,
-                            size: 32,
-                            color: AppColors.gray_1,
-                          ),
-                          SizedBox(height: 8),
-                          Text(
-                            "이미지를 추가해주세요",
-                            style: AppTextStyle.bodySmall(
-                              color: AppColors.gray_1,
+
+                  // 선택된 이미지들 표시
+                  if (selectedImages.isNotEmpty) ...[
+                    SizedBox(
+                      height: 120,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: selectedImages.length,
+                        itemBuilder: (context, index) {
+                          return Container(
+                            width: 120,
+                            margin: EdgeInsets.only(right: 8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: AppColors.gray_3),
                             ),
-                          ),
-                        ],
+                            child: Stack(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Image.file(
+                                    selectedImages[index],
+                                    width: double.infinity,
+                                    height: double.infinity,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                Positioned(
+                                  top: 4,
+                                  right: 4,
+                                  child: GestureDetector(
+                                    onTap: () => onRemoveImage?.call(index),
+                                    child: Container(
+                                      padding: EdgeInsets.all(4),
+                                      decoration: BoxDecoration(
+                                        color: Colors.red,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Icon(
+                                        Icons.close,
+                                        size: 16,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
                     ),
-                  ),
+                    SizedBox(height: 8),
+                  ],
+
+                  // 이미지 추가 버튼 (최대 개수에 도달하지 않았을 때만 표시)
+                  if (selectedImages.length < 5) ...[
+                    BasicButton(
+                      backgroundColor: AppColors.white,
+                      onPressed: onAddImagePressed,
+                      height: 120,
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.add_photo_alternate_outlined,
+                              size: 32,
+                              color: AppColors.gray_1,
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              selectedImages.isEmpty
+                                  ? "이미지를 추가해주세요"
+                                  : "이미지 추가 (${selectedImages.length}/5)",
+                              style: AppTextStyle.bodySmall(
+                                color: AppColors.gray_1,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
