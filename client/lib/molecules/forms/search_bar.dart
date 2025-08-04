@@ -12,7 +12,7 @@ class SearchBarMolecule extends StatelessWidget {
   final VoidCallback? onTap;
   final bool isEnabled;
   final EdgeInsetsGeometry? padding;
-
+  final ValueChanged<String>? onChanged;
   const SearchBarMolecule({
     super.key,
     this.controller,
@@ -23,11 +23,13 @@ class SearchBarMolecule extends StatelessWidget {
     this.onTap,
     this.isEnabled = true,
     this.padding,
+    this.onChanged,
   });
 
   @override
   Widget build(BuildContext context) {
     return MainInput(
+      onChanged: onChanged,
       controller: controller,
       isEnabled: isEnabled,
       onTap: onTap,

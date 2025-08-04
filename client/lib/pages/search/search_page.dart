@@ -3,6 +3,7 @@ import 'package:client/atoms/buttons/main_button.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
 import 'package:client/core/services/autocomplete_service.dart';
+import 'package:client/core/services/search_history_service.dart';
 import 'package:client/molecules/lists/autocomplete_list.dart';
 import 'package:client/organisms/headers/search_header.dart';
 import 'package:client/molecules/sections/search_section.dart';
@@ -17,7 +18,7 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-  List<String> recentSearchList = ["삼성", "애플", "S22 이하", "S23 이상", "시계"];
+  List<String> recentSearchList = [];
   List<String> recommendedSearchList = [
     "삼성",
     "애플",
@@ -37,6 +38,39 @@ class _SearchPageState extends State<SearchPage> {
     _searchController = TextEditingController();
     _searchController.addListener(_onSearchChanged);
     _initializeAutocompleteService();
+    _loadSearchHistory(); // 검색 기록 로드
+  }
+
+  // 검색 기록 로드
+  Future<void> _loadSearchHistory() async {
+    try {
+      final history = await SearchHistoryService.getSearchHistory();
+      setState(() {
+        recentSearchList = history;
+      });
+    } catch (e) {
+      print('검색 기록 로드 실패: $e');
+    }
+  }
+
+  // 검색어 추가
+  Future<void> _addToSearchHistory(String term) async {
+    try {
+      await SearchHistoryService.addSearchTerm(term);
+      await _loadSearchHistory(); // 목록 새로고침
+    } catch (e) {
+      print('검색어 추가 실패: $e');
+    }
+  }
+
+  // 검색어 삭제
+  Future<void> _removeFromSearchHistory(String term) async {
+    try {
+      await SearchHistoryService.removeSearchTerm(term);
+      await _loadSearchHistory(); // 목록 새로고침
+    } catch (e) {
+      print('검색어 삭제 실패: $e');
+    }
   }
 
   Future<void> _initializeAutocompleteService() async {
@@ -73,28 +107,46 @@ class _SearchPageState extends State<SearchPage> {
     Navigator.pop(context);
   }
 
+  // 검색 실행 시 호출되는 함수
+  void _onSearchSubmitted(String value) {
+    if (value.isNotEmpty) {
+      _addToSearchHistory(value); // 검색 기록에 추가
+    }
+    Navigator.pushNamed(context, "/item-list");
+  }
+
   @override
   Widget build(BuildContext context) {
     return SearchPageTemplate(
       searchHeader: SearchHeader(
         controller: _searchController,
         onBackPressed: goBack,
-        onSubmitted: (value) {
-          Navigator.pushNamed(context, "/item-list");
-        },
+        onSubmitted: _onSearchSubmitted, // 수정된 함수 사용
       ),
       searchSections: _isSearchEmpty
           ? [
-              SearchSection(
-                title: "최근 검색어",
-                tags: recentSearchList,
-                isDeleteable: true,
-                isSelectable: true,
-              ),
+              if (recentSearchList.isNotEmpty) ...[
+                SearchSection(
+                  title: "최근 검색어",
+                  tags: recentSearchList,
+                  isDeleteable: true,
+                  isSelectable: true,
+                  onDelete: (term) =>
+                      _removeFromSearchHistory(term), // 삭제 콜백 추가
+                  onTap: (term) {
+                    _searchController.text = term;
+                    _onSearchSubmitted(term);
+                  },
+                ),
+              ],
               SearchSection(
                 title: "추천 검색어",
                 tags: recommendedSearchList,
                 isSelectable: true,
+                onTap: (term) {
+                  _searchController.text = term;
+                  _onSearchSubmitted(term);
+                },
               ),
             ]
           : [],
@@ -151,7 +203,7 @@ class _SearchPageState extends State<SearchPage> {
               items: _autoCompleteList,
               onItemTap: (text) {
                 _searchController.text = text;
-                Navigator.pushNamed(context, "/item-list");
+                _onSearchSubmitted(text); // 수정된 함수 사용
               },
             )
           : null,

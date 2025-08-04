@@ -11,7 +11,7 @@ class SearchHeader extends StatelessWidget {
   final VoidCallback? onTap;
   final bool isEnabled;
   final EdgeInsetsGeometry? padding;
-
+  final ValueChanged<String>? onChanged;
   const SearchHeader({
     super.key,
     this.controller,
@@ -22,6 +22,7 @@ class SearchHeader extends StatelessWidget {
     this.onTap,
     this.isEnabled = true,
     this.padding,
+    this.onChanged,
   });
 
   @override
@@ -33,6 +34,7 @@ class SearchHeader extends StatelessWidget {
       padding:
           padding ?? EdgeInsets.only(top: 20, left: 20, right: 20, bottom: 16),
       title: SearchBarMolecule(
+        onChanged: onChanged,
         controller: controller,
         hintText: hintText,
         onFilterPressed: onFilterPressed,

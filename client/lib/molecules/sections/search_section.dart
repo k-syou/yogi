@@ -7,6 +7,7 @@ class SearchSection extends StatelessWidget {
   final List<String> tags;
   final bool isDeleteable;
   final Function(String)? onDelete;
+  final Function(String)? onTap;
   final EdgeInsetsGeometry? padding;
   final bool isSelectable;
 
@@ -16,6 +17,7 @@ class SearchSection extends StatelessWidget {
     required this.tags,
     this.isDeleteable = false,
     this.onDelete,
+    this.onTap,
     this.padding,
     this.isSelectable = false,
   });
@@ -34,6 +36,7 @@ class SearchSection extends StatelessWidget {
           tags: tags,
           isDeleteable: isDeleteable,
           onDelete: onDelete,
+          onItemTap: onTap != null ? (index) => onTap!(tags[index]) : null,
           isSelectable: isSelectable,
         ),
         SizedBox(height: 20),
