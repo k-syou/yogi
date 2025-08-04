@@ -48,7 +48,7 @@ class TagList extends StatelessWidget {
               onTap: onItemTap != null ? () => onItemTap!(index) : null,
               child: MainTag(
                 text: text,
-                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 borderRadius: 10,
                 border: Border.all(color: AppColors.black, width: 1),
                 textStyle:

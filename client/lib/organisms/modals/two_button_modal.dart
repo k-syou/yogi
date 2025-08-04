@@ -11,6 +11,7 @@ class TwoButtonModal extends StatelessWidget {
   final String leftButtonText;
   final VoidCallback onRightButtonPressed;
   final String rightButtonText;
+  final bool isPrimary;
   const TwoButtonModal({
     super.key,
     required this.title,
@@ -20,6 +21,7 @@ class TwoButtonModal extends StatelessWidget {
     required this.leftButtonText,
     required this.onRightButtonPressed,
     required this.rightButtonText,
+    this.isPrimary = true,
   });
 
   @override
@@ -34,7 +36,7 @@ class TwoButtonModal extends StatelessWidget {
           SubButton(
             onPressed: onRightButtonPressed,
             text: rightButtonText,
-            isPrimary: true,
+            isPrimary: isPrimary,
           ),
         ],
       ),

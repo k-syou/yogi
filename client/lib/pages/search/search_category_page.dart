@@ -1,5 +1,7 @@
 import 'package:client/atoms/boxes/circle_box.dart';
 import 'package:client/core/constants/app_colors.dart';
+import 'package:client/core/constants/category_icons.dart';
+import 'package:client/core/constants/color_palette.dart';
 import 'package:client/models/Item/item_model.dart';
 import 'package:client/templates/search/search_category_page_template.dart';
 import 'package:flutter/material.dart';
@@ -87,65 +89,24 @@ class _SearchCategoryPageState extends State<SearchCategoryPage> {
   ];
 
   // 메인 카테고리 아이콘 매핑
-  final Map<String, IconData> categoryIcons = {
-    '스마트폰': Icons.phone,
-    '지갑': Icons.account_balance_wallet,
-    '이어폰': Icons.headphones,
-    '시계': Icons.watch,
-    '악세서리': Icons.diamond,
-    '기타': Icons.more_horiz,
-  };
+  final Map<String, Widget> categoryIcons = {};
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    for (var category in CategoryIcons().categoryIcons) {
+      categoryIcons[category.koName ?? category.enName] = category.icon;
+    }
+  }
 
-  final List<Map<String, dynamic>> colors = [
-    {
-      'icon': CircleBox(
-        backgroundColor: AppColors.black,
-        size: 30,
-        child: Text(""),
-      ),
-      'text': '검정',
-    },
-    {
-      'icon': CircleBox(
-        backgroundColor: AppColors.white,
-        size: 30,
-        child: Text(""),
-      ),
-      'text': '흰색',
-    },
-    {
-      'icon': CircleBox(
-        backgroundColor: AppColors.error,
-        size: 30,
-        child: Text(""),
-      ),
-      'text': '빨강',
-    },
-    {
-      'icon': CircleBox(
-        backgroundColor: AppColors.primary_1,
-        size: 30,
-        child: Text(""),
-      ),
-      'text': '파랑',
-    },
-    {
-      'icon': CircleBox(
-        backgroundColor: AppColors.primary_2,
-        size: 30,
-        child: Text(""),
-      ),
-      'text': '노랑',
-    },
-    {
-      'icon': CircleBox(
-        backgroundColor: AppColors.gray_1,
-        size: 30,
-        child: Text(""),
-      ),
-      'text': '초록',
-    },
-  ];
+  final List<Map<String, dynamic>> colors = ColorPalette().colorList.map((
+    color,
+  ) {
+    return {
+      'text': color.koName,
+      'icon': Icon(Icons.circle, color: Color(color.colorCode), size: 30),
+    };
+  }).toList();
 
   void goBack(BuildContext context) {
     Navigator.pop(context);
@@ -234,11 +195,7 @@ class _SearchCategoryPageState extends State<SearchCategoryPage> {
       category,
     ) {
       return {
-        'icon': Icon(
-          categoryIcons[category.name] ?? Icons.category,
-          size: 32,
-          color: AppColors.black,
-        ),
+        'icon': categoryIcons[category.name],
         'text': category.name,
         'category': category,
       };
