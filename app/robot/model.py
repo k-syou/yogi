@@ -4,6 +4,8 @@ from sqlalchemy.orm import relationship
 from datetime import datetime
 from app.database.session import Base
 from app.matched_items.connection import lost_report_item_connection
+from app.color.model import Color
+from app.robot_number.model import RobotNumber
 
 class Items(Base):
   __tablename__ = "items"
@@ -19,13 +21,15 @@ class Items(Base):
   registered_time = Column(Date, default=datetime.utcnow().date)
   robot_number = Column(Integer)
   extra_info = Column(String)
+  colorId = Column(Integer, ForeignKey("colors.id"))  # 색상 외래키
+  robotNumberId = Column(Integer, ForeignKey("robot_numbers.id"))  # 외래키
 
   # 관계
   matchedReports = relationship("LostReports", secondary=lost_report_item_connection, back_populates="matchedItems")
   retrievalLogs = relationship("RetrievalLog", back_populates="item")
   slot = relationship("Slot", back_populates="item")
   
-  
+
 # 하드웨어에서 받아올 것
 class RobotLocation(Base):
   __tablename__="robot_locations"

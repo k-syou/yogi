@@ -5,6 +5,7 @@ from sqlalchemy.orm import relationship
 from datetime import datetime
 from app.database.session import Base
 from app.matched_items.connection  import lost_report_item_connection
+from app.category.model import Category
 
 # 'User' 관계 선언 방지용 처리
 try:
@@ -31,3 +32,6 @@ class LostReports(Base):
   # 다대다 관계
   matched_item_id = Column(Integer, ForeignKey("items.id"), nullable=True)
   matchedItems = relationship("Items", secondary=lost_report_item_connection, back_populates="matchedReports")
+
+  categoryId = Column(Integer, ForeignKey("categories.id"))  # 외래키 연결
+  category = relationship("Category")  # 관계 설정

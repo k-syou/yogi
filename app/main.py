@@ -16,6 +16,10 @@ from app.lost_reports.router import router as lostReportRouter
 from app.items.router import router as itemRouter
 from app.database.init_db import initDb
 from app.admin import router as adminRouter
+from app.recommend_search.router import router as recommendSearchRouter
+from app.color.router import router as colorRouter
+from app.category.router import router as categoryRouter
+
 app = FastAPI()
 
 @app.get("/")
@@ -33,3 +37,6 @@ app.include_router(userRouter)
 app.include_router(lostReportRouter)
 app.include_router(itemRouter)
 app.include_router(adminRouter.router)
+app.include_router(recommendSearchRouter)
+app.include_router(colorRouter)
+app.include_router(categoryRouter)
