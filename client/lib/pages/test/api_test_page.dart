@@ -103,6 +103,41 @@ class _ApiTestPageState extends State<ApiTestPage> {
                       text: _isLoading ? '테스트 중...' : '📤 POST 요청 테스트',
                       onPressed: _isLoading ? null : _testPostRequest,
                     ),
+                    const SizedBox(height: 12),
+
+                    // 색상 조회 테스트
+                    PrimaryButton(
+                      text: _isLoading ? '테스트 중...' : '🎨 색상 조회',
+                      onPressed: _isLoading ? null : _testColors,
+                    ),
+                    const SizedBox(height: 12),
+
+                    // 직접 URL 테스트
+                    PrimaryButton(
+                      text: _isLoading ? '테스트 중...' : '🔗 직접 URL 테스트',
+                      onPressed: _isLoading ? null : _testDirectUrl,
+                    ),
+                    const SizedBox(height: 12),
+
+                    // HTTP URL 테스트
+                    PrimaryButton(
+                      text: _isLoading ? '테스트 중...' : '🌐 HTTP URL 테스트',
+                      onPressed: _isLoading ? null : _testHttpUrl,
+                    ),
+                    const SizedBox(height: 12),
+
+                    // IP 주소 테스트
+                    PrimaryButton(
+                      text: _isLoading ? '테스트 중...' : '🔢 IP 주소 테스트',
+                      onPressed: _isLoading ? null : _testIpAddress,
+                    ),
+                    const SizedBox(height: 12),
+
+                    // 인터넷 연결 테스트
+                    PrimaryButton(
+                      text: _isLoading ? '테스트 중...' : '🌍 인터넷 연결 테스트',
+                      onPressed: _isLoading ? null : _testInternetConnection,
+                    ),
                     const SizedBox(height: 24),
 
                     // 결과 표시 영역
@@ -151,22 +186,28 @@ class _ApiTestPageState extends State<ApiTestPage> {
 
     try {
       final response = await Dio().get(ApiEndpoints.baseUrl);
-      setState(() {
-        _testResult =
-            '✅ 기본 연결 성공!\n'
-            'Status: ${response.statusCode}\n'
-            'Data: ${response.data}';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ 기본 연결 성공!\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
     } catch (e) {
-      setState(() {
-        _testResult =
-            '❌ 기본 연결 실패\n'
-            'Error: $e';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ 기본 연결 실패\n'
+              'Error: $e';
+        });
+      }
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -179,22 +220,28 @@ class _ApiTestPageState extends State<ApiTestPage> {
 
     try {
       final response = await _apiService.get(ApiEndpoints.itemList);
-      setState(() {
-        _testResult =
-            '✅ 아이템 목록 조회 성공!\n'
-            'Status: ${response.statusCode}\n'
-            'Data: ${response.data}';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ 아이템 목록 조회 성공!\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
     } catch (e) {
-      setState(() {
-        _testResult =
-            '❌ 아이템 목록 조회 실패\n'
-            'Error: $e';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ 아이템 목록 조회 실패\n'
+              'Error: $e';
+        });
+      }
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -210,22 +257,28 @@ class _ApiTestPageState extends State<ApiTestPage> {
         ApiEndpoints.search,
         queryParameters: {'q': 'test'},
       );
-      setState(() {
-        _testResult =
-            '✅ 검색 API 테스트 성공!\n'
-            'Status: ${response.statusCode}\n'
-            'Data: ${response.data}';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ 검색 API 테스트 성공!\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
     } catch (e) {
-      setState(() {
-        _testResult =
-            '❌ 검색 API 테스트 실패\n'
-            'Error: $e';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ 검색 API 테스트 실패\n'
+              'Error: $e';
+        });
+      }
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -238,22 +291,61 @@ class _ApiTestPageState extends State<ApiTestPage> {
 
     try {
       final response = await _apiService.get(ApiEndpoints.robotLocation);
-      setState(() {
-        _testResult =
-            '✅ 로봇 위치 조회 성공!\n'
-            'Status: ${response.statusCode}\n'
-            'Data: ${response.data}';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ 로봇 위치 조회 성공!\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
     } catch (e) {
-      setState(() {
-        _testResult =
-            '❌ 로봇 위치 조회 실패\n'
-            'Error: $e';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ 로봇 위치 조회 실패\n'
+              'Error: $e';
+        });
+      }
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _testColors() async {
+    setState(() {
+      _isLoading = true;
+      _testResult = '색상 조회 중...';
+    });
+
+    try {
+      final response = await _apiService.get(ApiEndpoints.colors);
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ 색상 조회 성공!\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ 색상 조회 실패\n'
+              'Error: $e';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -269,22 +361,212 @@ class _ApiTestPageState extends State<ApiTestPage> {
         ApiEndpoints.userLogin,
         data: {'email': 'test@example.com', 'password': 'testpassword'},
       );
-      setState(() {
-        _testResult =
-            '✅ POST 요청 테스트 성공!\n'
-            'Status: ${response.statusCode}\n'
-            'Data: ${response.data}';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ POST 요청 테스트 성공!\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
     } catch (e) {
-      setState(() {
-        _testResult =
-            '❌ POST 요청 테스트 실패\n'
-            'Error: $e';
-      });
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ POST 요청 테스트 실패\n'
+              'Error: $e';
+        });
+      }
     } finally {
-      setState(() {
-        _isLoading = false;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  /// 직접 URL 테스트
+  Future<void> _testDirectUrl() async {
+    setState(() {
+      _isLoading = true;
+      _testResult = '직접 URL 테스트 중...';
+    });
+
+    try {
+      print('🔗 HTTPS 요청 시작: https://www.yo9i.store/api/v1/colors');
+
+      // 짧은 타임아웃으로 Dio 인스턴스 생성
+      final dio = Dio(
+        BaseOptions(
+          connectTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 5),
+        ),
+      );
+
+      final response = await dio.get('https://www.yo9i.store/api/v1/colors');
+      print('✅ HTTPS 요청 성공: ${response.statusCode}');
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ 직접 URL 테스트 성공!\n'
+              'URL: https://www.yo9i.store/api/v1/colors\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
+    } catch (e) {
+      print('❌ HTTPS 요청 실패: $e');
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ 직접 URL 테스트 실패\n'
+              'URL: https://www.yo9i.store/api/v1/colors\n'
+              'Error: $e';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  /// HTTP URL 테스트
+  Future<void> _testHttpUrl() async {
+    setState(() {
+      _isLoading = true;
+      _testResult = 'HTTP URL 테스트 중...';
+    });
+
+    try {
+      print('🌐 HTTP 요청 시작: http://www.yo9i.store/api/v1/colors');
+
+      // 짧은 타임아웃으로 Dio 인스턴스 생성
+      final dio = Dio(
+        BaseOptions(
+          connectTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 5),
+        ),
+      );
+
+      final response = await dio.get('http://www.yo9i.store/api/v1/colors');
+      print('✅ HTTP 요청 성공: ${response.statusCode}');
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ HTTP URL 테스트 성공!\n'
+              'URL: http://www.yo9i.store/api/v1/colors\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
+    } catch (e) {
+      print('❌ HTTP 요청 실패: $e');
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ HTTP URL 테스트 실패\n'
+              'URL: http://www.yo9i.store/api/v1/colors\n'
+              'Error: $e';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  /// IP 주소 테스트
+  Future<void> _testIpAddress() async {
+    setState(() {
+      _isLoading = true;
+      _testResult = 'IP 주소 테스트 중...';
+    });
+
+    try {
+      print('🔢 IP 주소 요청 시작: 127.0.0.1:8080');
+
+      // 짧은 타임아웃으로 Dio 인스턴스 생성
+      final dio = Dio(
+        BaseOptions(
+          connectTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 5),
+        ),
+      );
+
+      final response = await dio.get('http://127.0.0.1:8080/api/v1/colors');
+      print('✅ IP 주소 요청 성공: ${response.statusCode}');
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ IP 주소 테스트 성공!\n'
+              'URL: http://127.0.0.1:8080/api/v1/colors\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
+    } catch (e) {
+      print('❌ IP 주소 요청 실패: $e');
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ IP 주소 테스트 실패\n'
+              'URL: http://127.0.0.1:8080/api/v1/colors\n'
+              'Error: $e';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  /// 인터넷 연결 테스트
+  Future<void> _testInternetConnection() async {
+    setState(() {
+      _isLoading = true;
+      _testResult = '인터넷 연결 테스트 중...';
+    });
+
+    try {
+      print('🌍 인터넷 연결 테스트 시작: www.google.com');
+      final dio = Dio();
+      final response = await dio.get('https://www.google.com');
+      print('✅ 인터넷 연결 성공: ${response.statusCode}');
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '✅ 인터넷 연결 테스트 성공!\n'
+              'URL: https://www.google.com\n'
+              'Status: ${response.statusCode}\n'
+              'Data: ${response.data}';
+        });
+      }
+    } catch (e) {
+      print('❌ 인터넷 연결 실패: $e');
+      if (mounted) {
+        setState(() {
+          _testResult =
+              '❌ 인터넷 연결 테스트 실패\n'
+              'URL: https://www.google.com\n'
+              'Error: $e';
+        });
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 

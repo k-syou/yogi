@@ -2,6 +2,7 @@ import 'package:client/atoms/boxes/circle_box.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/category_icons.dart';
 import 'package:client/core/constants/color_palette.dart';
+import 'package:client/core/services/api/api_constants.dart';
 import 'package:client/models/Item/item_model.dart';
 import 'package:client/templates/search/search_category_page_template.dart';
 import 'package:flutter/material.dart';
@@ -88,25 +89,69 @@ class _SearchCategoryPageState extends State<SearchCategoryPage> {
     ItemCategoryModel(id: '6', name: '기타', children: []),
   ];
 
+  List<Map<String, dynamic>> colors = [];
+
   // 메인 카테고리 아이콘 매핑
   final Map<String, Widget> categoryIcons = {};
+
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
+    _initializeData();
+  }
+
+  // 초기화 로직을 별도 메서드로 분리
+  Future<void> _initializeData() async {
+    // 카테고리 아이콘 초기화
     for (var category in CategoryIcons().categoryIcons) {
       categoryIcons[category.koName ?? category.enName] = category.icon;
     }
-  }
 
-  final List<Map<String, dynamic>> colors = ColorPalette().colorList.map((
-    color,
-  ) {
-    return {
-      'text': color.koName,
-      'icon': Icon(Icons.circle, color: Color(color.colorCode), size: 30),
-    };
-  }).toList();
+    // 색상 데이터 초기화
+    try {
+      final colorsData = await ApiConstants().getColors();
+      // for (var color in colorsData) {
+      //   print('color: ${color.koName}');
+      //   print('color: ${color.colorCode}');
+      //   print('color hex: ${color.colorCode.toRadixString(16)}');
+      //   print('color object: ${Color(color.colorCode)}');
+      // }
+      if (mounted) {
+        setState(() {
+          colors = colorsData.map((color) {
+            // print('색상 생성: ${color.koName} -> ${Color(color.colorCode)}');
+            return {
+              'text': color.koName,
+              'icon': Icon(
+                Icons.circle,
+                color: Color(color.colorCode),
+                size: 30,
+              ),
+            };
+          }).toList();
+        });
+      }
+    } catch (e) {
+      print('색상 데이터 로드 실패: $e');
+      // 에러 시 기본 색상 데이터 사용
+      if (mounted) {
+        setState(() {
+          colors = ColorPalette().colorList
+              .map(
+                (color) => {
+                  'text': color.koName,
+                  'icon': Icon(
+                    Icons.circle,
+                    color: Color(color.colorCode),
+                    size: 30,
+                  ),
+                },
+              )
+              .toList();
+        });
+      }
+    }
+  }
 
   void goBack(BuildContext context) {
     Navigator.pop(context);

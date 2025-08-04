@@ -16,6 +16,30 @@ class ApiService {
         headers: {'Content-Type': 'application/json'},
       ),
     );
+
+    // 요청/응답 로깅을 위한 인터셉터 추가
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          print('🌐 API 요청: ${options.method} ${options.uri}');
+          print('🌐 Base URL: ${options.baseUrl}');
+          print('🌐 Path: ${options.path}');
+          handler.next(options);
+        },
+        onResponse: (response, handler) {
+          print(
+            '✅ API 응답: ${response.statusCode} ${response.requestOptions.uri}',
+          );
+          handler.next(response);
+        },
+        onError: (error, handler) {
+          print('❌ API 에러: ${error.requestOptions.uri} - ${error.message}');
+          handler.next(error);
+        },
+      ),
+    );
+
+    print('ApiService 초기화 - baseUrl: ${ApiEndpoints.path}');
   }
 
   /// GET 요청
@@ -24,6 +48,8 @@ class ApiService {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
+    print('get 요청 - path: $path');
+    print('get 요청 - 전체 URL: ${ApiEndpoints.path}$path');
     try {
       final response = await dio.get<T>(
         path,
