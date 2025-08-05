@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from datetime import datetime
+from app.all_response import ResponseEnvelope,ErrorEnvelope
+
 from app.lost_reports.schema import (
   UserItemCreate,
   UserItemResponse,
@@ -26,7 +28,16 @@ router = APIRouter(prefix="/api/v1/my",tags=["Item"])
 
 ## 유저관련 기능
 # 내 분실물 등록
-@router.post("/report/register", response_model=CreateItemResponse)
+@router.post(
+      "/report/register", 
+      response_model=CreateItemResponse,
+      responses={
+          403: {
+              "model": ErrorEnvelope,
+              "description": "잘못된 파라미터"
+          },
+      },      
+  )
 def registerItem(
   item: UserItemCreate,
   db: Session = Depends(getDb),

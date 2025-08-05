@@ -1,17 +1,23 @@
 # app/item/service.py
 
 from sqlalchemy.orm import Session
-from app.lost_reports.model import LostReports
-from app.lost_reports.schema import UserItemResponse,UserItemCreate,UserItemUpdate
 from fastapi import HTTPException
 from app.robot.model import Items
 from datetime import datetime,timedelta
 from sqlalchemy.exc import SQLAlchemyError
+from app.robot.schema import CategoryResponse
 
 # 최근 분실물 리스트 (최근 3일 이내)
-def getRecentRobotItems(db: Session, days: int = 3):
-    cutoff_date = datetime.utcnow().date() - timedelta(days=days)
-    return db.query(Items).filter(Items.registered_time >= cutoff_date).order_by(Items.registered_time.desc()).all()
+  #  현재(UTC) 날짜를 구해 최신순으로 나오도록
+def getLatestRobotItems(db: Session, limit: int = 5):
+    return (
+        db.query(Items)
+          .order_by(Items.registered_time.desc())
+          .limit(limit)
+          .all()
+    )
+
+
 # 전체 리스트
 def getAllRobotItems(db: Session):
     return db.query(Items).all()
@@ -19,6 +25,7 @@ def getAllRobotItems(db: Session):
 # 필터를 통한 분실물 조회 
 def filterRobotItems(
     db: Session, 
+    title: str = None,
     category: str = None, 
     color: str = None,
     start_date: datetime = None,
@@ -38,7 +45,29 @@ def filterRobotItems(
 
   return query.all()
 
-# # 특정 분실물 조회
-# def getItemById(itemId: int, db: Session):
-#   return db.query(Item).filter(Item.id == itemId).first()
 
+
+# 상세조회 시 부모>자식1>자식2 형태로 받기위한 함수_1
+def getCategoryPath_list(category):
+    path = []
+    while category:
+        path.append(category)
+        category = category.parent
+    return list(reversed(path))  # root → leaf
+
+# 상세조회 시 부모>자식1>자식2 형태로 받기위한 함수_2
+def buildCategoryTreeFromPath(path_list):
+    """경로 리스트 [root,...,leaf]를 children 구조 트리로 변환"""
+    if not path_list:
+        return None
+    root = CategoryResponse(
+        id=path_list[0].id,
+        title=path_list[0].title,
+        children=[]
+    )
+    current = root
+    for cat in path_list[1:]:
+        child = CategoryResponse(id=cat.id, title=cat.title, children=[])
+        current.children.append(child)
+        current = child
+    return root
