@@ -53,7 +53,7 @@ def get_latest_items(
 )
 def getItems(
     request: Request,
-    category: Optional[str] = Query(None, description="카테고리 필터"),
+    category: Optional[int] = Query(None, description="카테고리 필터"),
     color:    Optional[str] = Query(None, description="색상 필터"),
     start_date: Optional[str] = Query(None, description="조회 시작일(YYYY-MM-DD)"),
     end_date:   Optional[str] = Query(None, description="조회 종료일(YYYY-MM-DD)"),

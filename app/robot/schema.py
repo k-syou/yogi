@@ -11,7 +11,7 @@ class RobotItemCreate(BaseModel):
 
 class RobotItemResponse(BaseModel):
     title: str
-    category: str
+    categoryId: int
     color: Optional[str]
     image_url: str
     slot_id: int

@@ -31,7 +31,7 @@ class Items(Base):
   retrievalLogs = relationship("RetrievalLog", back_populates="item")
   slot = relationship("Slot", back_populates="item")
   color = relationship("Color")
-  category = relationship("Category",backref="items")
+  category_rel = relationship("Category",backref="items")
 
 # 하드웨어에서 받아올 것
 class RobotLocation(Base):

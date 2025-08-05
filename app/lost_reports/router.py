@@ -30,7 +30,7 @@ router = APIRouter(prefix="/api/v1/my",tags=["Item"])
 # 내 분실물 등록
 @router.post(
       "/report/register", 
-      response_model=CreateItemResponse,
+      response_model=ResponseEnvelope[CreateItemResponse],
       responses={
           403: {
               "model": ErrorEnvelope,
@@ -43,8 +43,12 @@ def registerItem(
   db: Session = Depends(getDb),
   userId: int = Depends(getCurrentUser)
 ):
-  return createItem(item, userId, db)
-
+  item = createItem(item, userId, db)
+  return ResponseEnvelope(
+        status="success",
+        data=item,
+        message="개인 물품 등록 완료",
+    )
 # 내 분실물 목록 조회
 @router.get("/report/list", response_model=list[UserItemResponse])
 def readMyItems(

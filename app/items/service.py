@@ -25,8 +25,7 @@ def getAllRobotItems(db: Session):
 # 필터를 통한 분실물 조회 
 def filterRobotItems(
     db: Session, 
-    title: str = None,
-    category: str = None, 
+    category: int = None, 
     color: str = None,
     start_date: datetime = None,
     end_date: datetime = None
@@ -35,7 +34,7 @@ def filterRobotItems(
   query = db.query(Items)
 
   if category:
-    query = query.filter(Items.category == category)
+    query = query.filter(Items.categoryId == category)
   if color:
     query = query.filter(Items.color == color)
   if start_date:

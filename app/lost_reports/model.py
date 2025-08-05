@@ -34,4 +34,4 @@ class LostReports(Base):
   matchedItems = relationship("Items", secondary=lost_report_item_connection, back_populates="matchedReports")
 
   categoryId = Column(Integer, ForeignKey("categories.id"))  # 외래키 연결
-  category = relationship("Category")  # 관계 설정
+  category_rel = relationship("Category")  # 관계 설정
