@@ -1,38 +1,38 @@
-import json
 import os
-import sys
+import json
 from datetime import datetime
-
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-
 from sqlalchemy.orm import Session
 from app.database.session import SessionLocal
-from app.robot.model import RobotItem
+from app.robot.model import Items
 
-def load_and_insert_items():
-    db: Session = SessionLocal()
+def insert_items_from_id_json():
+  db: Session = SessionLocal()
 
-    json_path = os.path.join(os.path.dirname(__file__), "robot_items_dummy.json")
-    with open(json_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
+  json_path = os.path.join(os.path.dirname(__file__), "robot_items_dummy.json")
+  with open(json_path, "r", encoding="utf-8") as f:
+    data = json.load(f)
 
-    for entry in data:
-        item = RobotItem(
-            category=entry["category"],
-            subcategory_big=entry["subcategory_big"],
-            subcategory_small=entry["subcategory_small"],
-            color=entry["color"],
-            image_url=entry["image_url"],
-            slot_id=entry["slot_id"],
-            status=entry["status"],
-            found_location=entry["found_location"],
-            registered_time=datetime.fromisoformat(entry["registered_time"])
-        )
-        db.add(item)
+  for entry in data:
+    item = Items(
+      title=entry["title"],
+      category=entry["category"],
+      color=entry["color"],
+      image_url=entry["image_url"],
+      slot_id=entry["slot_id"],
+      status=entry["status"],
+      found_location=entry["found_location"],
+      registered_time=datetime.strptime(entry["registered_time"], "%Y-%m-%d").date(),
+      robot_number=entry["robot_number"],
+      categoryId=entry["categoryId"],
+      colorId=entry["colorId"],
+      robotNumberId=None,   # 연결 예정 시 설정
+      extra_info=None
+    )
+    db.add(item)
 
-    db.commit()
-    db.close()
-    print("JSON 데이터 30건이 DB에 성공적으로 삽입되었습니다.")
+  db.commit()
+  db.close()
+  print("✅ robot items inserted with ID-based JSON")
 
 if __name__ == "__main__":
-    load_and_insert_items()
+  insert_items_from_id_json()

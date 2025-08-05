@@ -6,6 +6,7 @@ from app.database.session import Base
 from app.matched_items.connection import lost_report_item_connection
 from app.color.model import Color
 from app.robot_number.model import RobotNumber
+from app.category.model import Category 
 
 class Items(Base):
   __tablename__ = "items"
@@ -23,12 +24,13 @@ class Items(Base):
   extra_info = Column(String)
   colorId = Column(Integer, ForeignKey("colors.id"))  # 색상 외래키
   robotNumberId = Column(Integer, ForeignKey("robot_numbers.id"))  # 외래키
+  categoryId = Column(Integer, ForeignKey("categories.id"))
 
   # 관계
   matchedReports = relationship("LostReports", secondary=lost_report_item_connection, back_populates="matchedItems")
   retrievalLogs = relationship("RetrievalLog", back_populates="item")
   slot = relationship("Slot", back_populates="item")
-  
+  categoryRef = relationship("Category", backref="items")
 
 # 하드웨어에서 받아올 것
 class RobotLocation(Base):
