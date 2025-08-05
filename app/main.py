@@ -19,6 +19,7 @@ from app.admin import router as adminRouter
 from app.recommend_search.router import router as recommendSearchRouter
 from app.color.router import router as colorRouter
 from app.category.router import router as categoryRouter
+from app.search.router import router as searchRouter
 
 app = FastAPI()
 
@@ -40,3 +41,4 @@ app.include_router(adminRouter.router)
 app.include_router(recommendSearchRouter)
 app.include_router(colorRouter)
 app.include_router(categoryRouter)
+app.include_router(searchRouter)
