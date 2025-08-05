@@ -1,9 +1,7 @@
 [
   {
-    "title": "스마트폰 추정",
-    "category": "스마트폰",
-    "categoryId": 1,
-    "color": "보라색",
+    "title": "삼성 S22 보라색 ",
+    "categoryId": 12,
     "colorId": 7,
     "image_url": "http://example.com/item01.jpg",
     "slot_id": 4,
@@ -14,9 +12,7 @@
   },
   {
     "title": "삼성 Z플립 주황",
-    "category": "스마트폰",
     "categoryId": 14,
-    "color": "주황",
     "colorId": 2,
     "image_url": "http://example.com/item02.jpg",
     "slot_id": 1,
@@ -27,9 +23,7 @@
   },
   {
     "title": "안경",
-    "category": "기타",
     "categoryId": 6,
-    "color": "검정색",
     "colorId": 10,
     "image_url": "http://example.com/item03.jpg",
     "slot_id": 6,
@@ -40,9 +34,7 @@
   },
   {
     "title": "애플 에어팟프로 갈색",
-    "category": "이어폰",
     "categoryId": 23,
-    "color": "갈색",
     "colorId": 8,
     "image_url": "http://example.com/item04.jpg",
     "slot_id": 9,
@@ -53,9 +45,7 @@
   },
   {
     "title": "지갑 발견",
-    "category": "지갑",
-    "categoryId": 3,
-    "color": "검정색",
+    "categoryId": 2,
     "colorId": 10,
     "image_url": "http://example.com/item05.jpg",
     "slot_id": 6,
@@ -66,9 +56,7 @@
   },
   {
     "title": "아이폰 pro 주황 발견됨",
-    "category": "스마트폰",
     "categoryId": 19,
-    "color": "주황",
     "colorId": 2,
     "image_url": "http://example.com/item06.jpg",
     "slot_id": 3,
@@ -78,10 +66,8 @@
     "robot_number": 106
   },
   {
-    "title": "삼성 검정색 ",
-    "category": "스마트폰",
-    "categoryId": 7,
-    "color": "검정색",
+    "title": "삼성 S4 검정색 ",
+    "categoryId": 12,
     "colorId": 10,
     "image_url": "http://example.com/item07.jpg",
     "slot_id": 2,
@@ -92,9 +78,7 @@
   },
   {
     "title": "아이폰 15 초록 발견됨",
-    "category": "스마트폰",
     "categoryId": 17,
-    "color": "초록",
     "colorId": 4,
     "image_url": "http://example.com/item08.jpg",
     "slot_id": 5,
@@ -105,9 +89,7 @@
   },
   {
     "title": "버즈 프로 분홍",
-    "category": "이어폰",
     "categoryId": 20,
-    "color": "분홍색",
     "colorId": 11,
     "image_url": "http://example.com/item09.jpg",
     "slot_id": 7,
@@ -118,9 +100,7 @@
   },
   {
     "title": "시계 발견됨",
-    "category": "시계",
     "categoryId": 4,
-    "color": "흰색",
     "colorId": 9,
     "image_url": "http://example.com/item10.jpg",
     "slot_id": 6,

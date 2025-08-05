@@ -50,7 +50,7 @@ class DetialRobotItemResponse(BaseModel):
     id: int
     title: str
     image_url: str
-    categoryRef: CategoryResponse
+    category: CategoryResponse
     found_location: str
     registered_time: date
 

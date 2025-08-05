@@ -15,8 +15,6 @@ def insert_items_from_id_json():
   for entry in data:
     item = Items(
       title=entry["title"],
-      category=entry["category"],
-      color=entry["color"],
       image_url=entry["image_url"],
       slot_id=entry["slot_id"],
       status=entry["status"],

@@ -69,7 +69,7 @@ from app.color.router import router as colorRouter
 from app.category.router import router as categoryRouter
 from scripts.hardware_test import router as hardWareRouter
 from uuid import uuid4
-
+from app.search.router import router as searchRouter
 
 
 @app.get("/")
@@ -91,3 +91,4 @@ app.include_router(recommendSearchRouter)
 app.include_router(colorRouter)
 app.include_router(categoryRouter)
 app.include_router(hardWareRouter)
+app.include_router(searchRouter)

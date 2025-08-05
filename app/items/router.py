@@ -140,21 +140,21 @@ def GetShortcutCategory(db: Session = Depends(getDb)):
 def read_item(item_id: int, db: Session = Depends(getDb)):
     item = (
         db.query(Items)
-        .options(joinedload(Items.categoryRef).joinedload(Category.parent))
+        .options(joinedload(Items.category).joinedload(Category.parent))
         .filter(Items.id == item_id)
         .first()
     )
     if not item:
         raise HTTPException(404, "등록된 분실물이 없습니다.")
 
-    path = getCategoryPath_list(item.categoryRef)
+    path = getCategoryPath_list(item.category)
     category_tree = buildCategoryTreeFromPath(path)
 
     item = DetialRobotItemResponse(
                     id=item.id,
                     title=item.title,
                     image_url=item.image_url,
-                    categoryRef=category_tree,
+                    category=category_tree,
                     found_location=item.found_location,
                     registered_time=item.registered_time)
     

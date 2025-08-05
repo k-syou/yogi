@@ -13,7 +13,7 @@ class Items(Base):
 
   id = Column(Integer, primary_key=True, index=True)
   title = Column(String)
-  category = Column(String(50), nullable=False)
+  category = Column(String(50), nullable=True)
   color = Column(String(20))
   image_url = Column(Text, nullable=False)
   slot_id = Column(Integer, ForeignKey("slots.slot_id"))
@@ -30,7 +30,8 @@ class Items(Base):
   matchedReports = relationship("LostReports", secondary=lost_report_item_connection, back_populates="matchedItems")
   retrievalLogs = relationship("RetrievalLog", back_populates="item")
   slot = relationship("Slot", back_populates="item")
-  categoryRef = relationship("Category", backref="items")
+  color = relationship("Color")
+  category = relationship("Category",backref="items")
 
 # 하드웨어에서 받아올 것
 class RobotLocation(Base):
