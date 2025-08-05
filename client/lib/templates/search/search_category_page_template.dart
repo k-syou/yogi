@@ -166,7 +166,7 @@ class SearchCategoryPageTemplate extends StatelessWidget {
             buttonText: buttonText,
             onButtonPressed: onButtonPressed,
           ),
-          SizedBox(height: 20),
+          SizedBox(height: 60),
         ],
       ),
     );

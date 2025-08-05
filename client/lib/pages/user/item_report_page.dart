@@ -327,7 +327,7 @@ class _ItemReportPageState extends State<ItemReportPage> {
       onDescriptionChanged: (value) {
         setState(() {
           description = value;
-          descriptionController.text = value;
+          // descriptionController.text = value;
         });
       },
       selectedImages: selectedImages,

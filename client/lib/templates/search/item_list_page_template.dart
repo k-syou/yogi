@@ -28,6 +28,7 @@ class ItemListPageTemplate extends StatelessWidget {
                 child: itemList,
               ),
               if (bottomSection != null) ...[bottomSection!],
+              SizedBox(height: 60),
             ],
           ),
         ),

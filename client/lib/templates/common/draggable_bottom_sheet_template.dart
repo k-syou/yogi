@@ -228,6 +228,7 @@ class _DraggableBottomSheetTemplateState
 
                         // 상세 내용
                         Expanded(child: widget.body),
+                        SizedBox(height: 60),
                       ],
                     ),
                   ),

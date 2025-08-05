@@ -6,6 +6,7 @@ import 'package:client/pages/search/item_detail_page.dart';
 import 'package:client/pages/pickup/pickup_tracking_page.dart';
 import 'package:client/pages/search/search_category_page.dart';
 import 'package:client/pages/test/autocomplete_test_page.dart';
+import 'package:client/pages/test/full_screen_verification_page.dart';
 import 'package:client/pages/test/router_test_page.dart';
 import 'package:client/pages/test/api_test_page.dart';
 import 'package:client/pages/search/search_page.dart';
@@ -98,6 +99,11 @@ class AppRoutes {
     AppRoute(
       path: '/item-report',
       builder: (context) => const ItemReportPage(),
+      requireAuth: false,
+    ),
+    AppRoute(
+      path: '/full-screen-verification',
+      builder: (context) => const FullScreenVerificationPage(),
       requireAuth: false,
     ),
   ];

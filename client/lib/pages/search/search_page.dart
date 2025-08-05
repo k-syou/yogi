@@ -199,12 +199,22 @@ class _SearchPageState extends State<SearchPage> {
             )
           : null,
       autocompleteList: !_isSearchEmpty
-          ? AutocompleteList(
-              items: _autoCompleteList,
-              onItemTap: (text) {
-                _searchController.text = text;
-                _onSearchSubmitted(text); // 수정된 함수 사용
-              },
+          ? Container(
+              padding: EdgeInsets.only(bottom: 100),
+              constraints: BoxConstraints(
+                maxHeight:
+                    MediaQuery.of(context).size.height * 0.5, // 화면 높이의 50%로 제한
+              ),
+              child: SingleChildScrollView(
+                physics: BouncingScrollPhysics(),
+                child: AutocompleteList(
+                  items: _autoCompleteList,
+                  onItemTap: (text) {
+                    _searchController.text = text;
+                    _onSearchSubmitted(text); // 수정된 함수 사용
+                  },
+                ),
+              ),
             )
           : null,
     );

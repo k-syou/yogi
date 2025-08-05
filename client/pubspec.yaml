@@ -28,13 +28,19 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  flutter_svg: ^2.2.0
-  iconify_flutter: ^0.0.7
-  http: ^1.4.0
-  dio: ^5.8.0+1
-  flutter_card_swiper: ^7.0.2
-  file_picker: ^10.2.1
-  shared_preferences: ^2.5.3
+  flutter_svg: ^2.2.0 # svg file loading.
+  iconify_flutter: ^0.0.7 # iconify.
+  http: ^1.4.0 # http request.
+  dio: ^5.8.0+1 # http request.
+  flutter_card_swiper: ^7.0.2 # card swiper.
+  file_picker: ^10.2.1 # picking images from the gallery.
+  image_picker: ^1.1.2 # taking new pictures with the camera.
+  camera: ^0.11.2 # camera preview and capture.
+  permission_handler: ^12.0.1 # handling permissions.
+  shared_preferences: ^2.5.3 # shared preferences.
+  google_mlkit_text_recognition: ^0.15.0 # OCR 텍스트 인식.
+  image: ^4.5.4 # 이미지 처리 및 편집.
+  path_provider: ^2.1.5 # 파일 경로 관리.
   flutter:
     sdk: flutter
   flutter_localizations:

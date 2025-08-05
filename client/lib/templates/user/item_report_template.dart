@@ -35,6 +35,7 @@ class ItemReportTemplate extends StatelessWidget {
   final Function(String)? onDescriptionChanged; // 설명 변경 콜백
   final List<File> selectedImages; // 선택된 이미지들
   final Function(int)? onRemoveImage; // 이미지 삭제 콜백
+
   const ItemReportTemplate({
     super.key,
     required this.headerTitle,
@@ -60,6 +61,9 @@ class ItemReportTemplate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 키보드 높이 감지
+    final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
+
     // 선택된 카테고리의 서브 카테고리 가져오기
     List<String> subCategories = [];
     List<String> subSubCategories = [];
@@ -87,8 +91,14 @@ class ItemReportTemplate extends StatelessWidget {
       title: headerTitle,
       onBackPressed: onBackPressed,
       body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(), // 부드러운 스크롤 효과
+        padding: EdgeInsets.only(
+          bottom: keyboardHeight > 0
+              ? keyboardHeight + 20
+              : 20, // 키보드가 올라왔을 때 추가 패딩
+        ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // mainAxisAlignment: MainAxisAlignment.spaceBetween,
           mainAxisSize: MainAxisSize.max,
           children: [
             SizedBox(height: 20),
@@ -284,8 +294,8 @@ class ItemReportTemplate extends StatelessWidget {
                     SizedBox(height: 8),
                   ],
 
-                  // 이미지 추가 버튼 (최대 개수에 도달하지 않았을 때만 표시)
-                  if (selectedImages.length < 5) ...[
+                  // 이미지 추가 버튼
+                  if (selectedImages.isEmpty) ...[
                     BasicButton(
                       backgroundColor: AppColors.white,
                       onPressed: onAddImagePressed,
@@ -301,9 +311,7 @@ class ItemReportTemplate extends StatelessWidget {
                             ),
                             SizedBox(height: 8),
                             Text(
-                              selectedImages.isEmpty
-                                  ? "이미지를 추가해주세요"
-                                  : "이미지 추가 (${selectedImages.length}/5)",
+                              "이미지를 추가해주세요",
                               style: AppTextStyle.bodySmall(
                                 color: AppColors.gray_1,
                               ),
@@ -324,7 +332,7 @@ class ItemReportTemplate extends StatelessWidget {
                 onPressed: onButtonPressed,
               ),
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 40),
           ],
         ),
       ),

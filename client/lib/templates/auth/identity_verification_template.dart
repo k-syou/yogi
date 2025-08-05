@@ -1,4 +1,5 @@
 import 'package:client/atoms/buttons/sub_button.dart';
+import 'package:client/atoms/containers/camera_preview_container.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
 import 'package:client/molecules/buttons/button_group.dart';
@@ -40,35 +41,41 @@ class IdentityVerificationTemplate extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 20),
-                // 카메라 영역
-                Container(
+                // 카메라 프리뷰 영역
+                CameraPreviewContainer(
                   width: double.infinity,
                   height: 200,
-                  // color: AppColors.white,
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    border: Border.all(color: AppColors.black),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  onCameraReady: () {
+                    print('카메라가 준비되었습니다');
+                  },
+                  onCameraError: () {
+                    print('카메라 초기화에 실패했습니다');
+                  },
                 ),
               ],
             ),
-            Row(
-              spacing: 16,
+            Column(
               children: [
-                SubButton(
-                  onPressed: onSkipPressed,
-                  text: "다음에 하기",
-                  width: 128,
-                  backgroundColor: AppColors.white,
+                Row(
+                  spacing: 16,
+                  children: [
+                    SubButton(
+                      onPressed: onSkipPressed,
+                      text: "다음에 하기",
+                      width: 128,
+                      backgroundColor: AppColors.white,
+                    ),
+                    Expanded(
+                      child: SubButton(
+                        onPressed: onCameraPressed,
+                        text: "촬영 하기",
+                        isPrimary: true,
+                      ),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: SubButton(
-                    onPressed: onCameraPressed,
-                    text: "촬영 하기",
-                    isPrimary: true,
-                  ),
-                ),
+                SizedBox(height: 60),
               ],
             ),
           ],
