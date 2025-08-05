@@ -12,4 +12,4 @@ class Slot(Base):
   last_used = Column(DateTime, default=datetime.utcnow)
 
   # 관계
-  items = relationship("RobotItem", back_populates="slot")
+  item = relationship("Items", back_populates="slot")

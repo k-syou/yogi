@@ -8,18 +8,18 @@ from app.database.session import getDb
 from app.auth.utils import getCurrentUser
 
 router = APIRouter(
-  prefix="/users",
+  prefix="/api/v1/user",
   tags=["User"]
 )
 
-@router.post("/api/v1/user/signup", response_model=UserResponse)
+@router.post("/signup", response_model=UserResponse)
 def registerUser(userCreate: UserCreate, db: Session = Depends(getDb)):
   user = createUser(userCreate, db)
   if not user:
     raise HTTPException(status_code=400, detail="이미 존재하는 사용자입니다.")
   return user
 
-@router.delete("/api/v1/user/delete")
+@router.delete("/delete")
 def deleteMyAccount(
   db: Session = Depends(getDb),
   currentUserId: int = Depends(getCurrentUser)

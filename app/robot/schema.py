@@ -2,7 +2,7 @@
 
 from pydantic import BaseModel
 from typing import Optional
-from datetime import datetime
+from datetime import date
 
 class RobotItemCreate(BaseModel):
     imageUrl: str
@@ -11,14 +11,12 @@ class RobotItemCreate(BaseModel):
 
 class RobotItemResponse(BaseModel):
     category: str
-    subcategory_big: Optional[str]
-    subcategory_small: Optional[str]
     color: Optional[str]
     image_url: str
     slot_id: int
     status: str
     found_location: str
-    registered_time: datetime
+    registered_time: date
 
     class Config:
-        orm_mode = True
+      from_attributes = True

@@ -1,33 +1,36 @@
-import sys
 import os
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-
+import json
+from datetime import datetime
 from sqlalchemy.orm import Session
 from app.database.session import SessionLocal
-from app.robot.model import RobotItem
-from datetime import datetime, timedelta
+from app.robot.model import Items
 
-def insertRobotItem():
+def insert_items_from_id_json():
   db: Session = SessionLocal()
 
-  eightDaysAgo = datetime.utcnow() - timedelta(days=8)
+  json_path = os.path.join(os.path.dirname(__file__), "robot_items_dummy.json")
+  with open(json_path, "r", encoding="utf-8") as f:
+    data = json.load(f)
 
-  item = RobotItem(
-    category="스마트폰",
-    subcategory_big="전자기기",
-    subcategory_small="아이폰",
-    color="흰색",
-    image_url="http://example.com/iphone.jpg",
-    slot_id=3,
-    status="보관중",
-    found_location="지하철 역사",
-    registered_time=eightDaysAgo  # ✅ 8일 전 날짜
-  )
+  for entry in data:
+    item = Items(
+      title=entry["title"],
+      image_url=entry["image_url"],
+      slot_id=entry["slot_id"],
+      status=entry["status"],
+      found_location=entry["found_location"],
+      registered_time=datetime.strptime(entry["registered_time"], "%Y-%m-%d").date(),
+      robot_number=entry["robot_number"],
+      categoryId=entry["categoryId"],
+      colorId=entry["colorId"],
+      robotNumberId=None,   # 연결 예정 시 설정
+      extra_info=None
+    )
+    db.add(item)
 
-  db.add(item)
   db.commit()
   db.close()
-  print("✅ 8일 전 등록된 robot_item 1건이 추가되었습니다.")
+  print("✅ robot items inserted with ID-based JSON")
 
 if __name__ == "__main__":
-  insertRobotItem()
+  insert_items_from_id_json()

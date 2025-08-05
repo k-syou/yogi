@@ -11,7 +11,7 @@ class UserResponse(BaseModel):
   is_admin: bool
 
   class Config:
-    orm_mode = True
+    from_attributes = True
 
 # 로봇등록 조회 스키마
 class RobotItemResponse(BaseModel):
@@ -27,7 +27,7 @@ class RobotItemResponse(BaseModel):
   registeredTime: Optional[datetime] = None
 
   class Config:
-    orm_mode = True
+    from_attributes = True
 
 # 상태 수정 요청 스키마
 class ItemStatusUpdate(BaseModel):
@@ -45,4 +45,4 @@ class ExpiredItemResponse(BaseModel):
   claimerId: Optional[int] = None
 
   class Config:
-    orm_mode = True
+    from_attributes = True
