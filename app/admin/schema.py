@@ -24,7 +24,7 @@ class RobotItemResponse(BaseModel):
   slotId: Optional[int] = None
   status: Optional[str] = None
   foundLocation: Optional[str] = None
-  registeredTime: Optional[datetime] = None
+  registeredDate: Optional[datetime] = None
 
   class Config:
     from_attributes = True

@@ -1,44 +1,39 @@
-# search/schema.py
+# schema.py
+
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
 from datetime import date
 
-# 🔹 분실물 요약 응답
-class SearchItemResponse(BaseModel):
-  item_id: int
-  title: str
-  found_location: str
-  registered_time: date
-  status: str
+class CategoryNode(BaseModel):
+    id: int  
+    title: str
+    children: List["CategoryNode"] = []
 
-  class Config:
-    from_attributes = True
+    model_config = {"from_attributes": True}
 
+CategoryNode.update_forward_refs()
 
-# 🔹 카테고리 트리 구조
-class CategoryTree(BaseModel):
-  category_id: int
-  title: str
-  children: List["CategoryTree"] = []
-
-  class Config:
-    orm_mode = True
-
-CategoryTree.model_rebuild()  # ← self-referencing 때문에 필수
-
-
-# 🔹 색상 옵션
 class ColorOption(BaseModel):
-  color_id: int
-  colorName: str
-  hexValue: str
+    id: int  
+    colorName: str
+    hexValue: str
 
-  class Config:
-    orm_mode = True
+    model_config = {"from_attributes": True}
 
+class ItemWithDetail(BaseModel):
+    id: int  
+    title: str
+    foundLotation: str  # renamed to camelCase
+    registeredDate: date
+    status: str
+    category: Optional[CategoryNode]
+    color: Optional[ColorOption]
 
-# ✅ 최종 통합 응답 스키마
+    model_config = {"from_attributes": True}
+
 class SearchFullResponse(BaseModel):
-  items: List[SearchItemResponse]
-  categories: List[CategoryTree]
-  colors: List[ColorOption]
+    status: str
+    data: List[ItemWithDetail]
+    message: str
+
+    model_config = {"from_attributes": True}

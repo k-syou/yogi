@@ -7,12 +7,12 @@ from app.database.session import Base
 class RetrievalLog(Base):
   __tablename__ = "retrieval_logs"
 
-  log_id = Column(Integer, primary_key=True, index=True)
-  user_id = Column(Integer, ForeignKey("users.id"))
-  idcard_id = Column(Integer, ForeignKey("id_cards.idcard_id"))
-  item_id = Column(Integer, ForeignKey("items.id"))  # 수령 대상: 로봇이 등록한 실제 아이템
+  logId = Column(Integer, primary_key=True, index=True)
+  userId = Column(Integer, ForeignKey("users.id"))
+  idcardId = Column(Integer, ForeignKey("id_cards.idcardId"))
+  itemId = Column(Integer, ForeignKey("items.id"))  # 수령 대상: 로봇이 등록한 실제 아이템
 
-  retrieved_time = Column(DateTime, default=datetime.utcnow)
+  retrievedTime = Column(DateTime, default=datetime.utcnow)
 
   # 관계
   user = relationship("User", back_populates="retrievalLogs")

@@ -18,7 +18,7 @@ def insert_items_from_json_with_local_images():
         data = json.load(f)
 
     for entry in data:
-        filename = os.path.basename(entry["image_url"])
+        filename = os.path.basename(entry["imageUrl"])
         local_path = os.path.join(images_dir, filename)
 
         if not os.path.exists(local_path):
@@ -26,16 +26,16 @@ def insert_items_from_json_with_local_images():
 
         item = Items(
             title=entry["title"],
-            image_url=local_path,
-            slot_id=entry["slot_id"],
+            imageUrl=local_path,
+            slotId=entry["slotId"],
             status=entry["status"],
-            found_location=entry["found_location"],
-            registered_time=datetime.strptime(entry["registered_time"], "%Y-%m-%d").date(),
-            robot_number=entry["robot_number"],
+            foundLocation=entry["foundLocation"],
+            registeredDate=datetime.strptime(entry["registeredDate"], "%Y-%m-%d").date(),
+            robotNumber=entry["robotNumber"],
             categoryId=entry["categoryId"],
             colorId=entry["colorId"],
             robotNumberId=None,
-            extra_info=None
+            extraInfo=None
         )
         db.add(item)
 

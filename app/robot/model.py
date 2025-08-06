@@ -15,13 +15,13 @@ class Items(Base):
   title = Column(String)
   # category = Column(String(50), nullable=True)
   color = Column(String(20))
-  image_url = Column(Text, nullable=False)
-  slot_id = Column(Integer, ForeignKey("slots.slot_id"))
+  imageUrl = Column(Text, nullable=False)
+  slotId = Column(Integer, ForeignKey("slots.slotId"))
   status = Column(String(20),default="등록")
-  found_location = Column(String(50))
-  registered_time = Column(Date, default=datetime.utcnow().date)
-  robot_number = Column(Integer)
-  extra_info = Column(String)
+  foundLocation = Column(String(50))
+  registeredDate = Column(Date, default=datetime.utcnow().date)
+  robotNumber = Column(Integer)
+  extraInfo = Column(String)
   colorId = Column(Integer, ForeignKey("colors.id"))  # 색상 외래키
   robotNumberId = Column(Integer, ForeignKey("robot_numbers.id"))  # 외래키
   categoryId = Column(Integer, ForeignKey("categories.id"))
@@ -38,7 +38,7 @@ class RobotLocation(Base):
   __tablename__="robot_locations"
   
   id = Column(Integer, primary_key=True, index=True)
-  robot_id = Column(String, nullable=False)
-  current_location = Column(String, nullable=False) # 예) A-스팟
-  arrival_estimates  = Column(JSON, nullable=False) # 예) {"A":"12:00", "B":"12:05", "C":"12:10"}
+  robotId = Column(String, nullable=False)
+  currentLocation = Column(String, nullable=False) # 예) A-스팟
+  arrivalEstimates  = Column(JSON, nullable=False) # 예) {"A":"12:00", "B":"12:05", "C":"12:10"}
   

@@ -13,11 +13,11 @@ class RobotItemResponse(BaseModel):
     title: str
     categoryId: int
     color: Optional[str]
-    image_url: str
-    slot_id: int
+    imageUrl: str
+    slotId: int
     status: str
-    found_location: str
-    registered_time: date
+    foundLocation: str
+    registeredDate: date
 
     class Config:
       from_attributes = True
@@ -27,9 +27,9 @@ class RobotItemResponse(BaseModel):
 class LatestRobotItemResponse(BaseModel):
     id: int
     title: str
-    image_url: str
-    found_location: str
-    registered_time: date
+    imageUrl: str
+    foundLocation: str
+    registeredDate: date
 
     class Config:
       from_attributes = True
@@ -49,10 +49,10 @@ class CategoryResponse(BaseModel):
 class DetialRobotItemResponse(BaseModel):
     id: int
     title: str
-    image_url: str
+    imageUrl: str
     category: CategoryResponse
-    found_location: str
-    registered_time: date
+    foundLocation: str
+    registeredDate: date
 
     class Config:
        orm_mode = True  
@@ -60,8 +60,8 @@ class DetialRobotItemResponse(BaseModel):
        
 
 # 바로가기 카테고리 버튼
-class ShortcutCategory(BaseModel):
-    depth: int   
-    id: int
-    title: str
+# class ShortcutCategory(BaseModel):
+#     depth: int   
+#     id: int
+#     title: str
    

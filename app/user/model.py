@@ -12,13 +12,13 @@ class User(Base):
   username = Column(String, unique=True, nullable=False, index=True)
   password = Column(String, nullable=True)
   contact = Column(String, nullable=False)
-  is_admin = Column(Boolean, default=False)
+  isAdmin = Column(Boolean, default=False)
   createdAt = Column(DateTime, default=datetime.utcnow)
 
   # 소셜 매핑용
   provider = Column(String(20), nullable=True)             # 'kakao','google','local' 등
-  provider_user_id = Column(String, nullable=True, index=True)
-  refresh_token = Column(String, nullable=True)
+  providerUserId = Column(String, nullable=True, index=True)
+  refreshToken = Column(String, nullable=True)
 
   lostReports = relationship("LostReports", back_populates="user")
   idCards = relationship("IDCard", back_populates="user")
