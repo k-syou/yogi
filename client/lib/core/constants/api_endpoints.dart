@@ -23,7 +23,7 @@ class ApiEndpoints {
   static const String itemList = '/item/list';
   static const String itemListLatest = '/item/list/latest';
   static const String itemDetail = '/item/detail/{itemId}';
-  static const String itemSearch = '/item/search';
+  static const String itemSearch = '/search/full';
   static const String reportItemList = '/item/my';
   static const String reportItem = '/item/report';
   static const String reportItemUpdate = '/item/report/update/{itemId}';

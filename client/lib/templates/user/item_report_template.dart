@@ -7,7 +7,7 @@ import 'package:client/atoms/texts/sub_title_text.dart';
 import 'package:client/atoms/texts/title_text.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
-import 'package:client/models/Item/item_model.dart';
+import 'package:client/models/category_model.dart';
 import 'package:client/molecules/grids/color_category_gird.dart';
 import 'package:client/molecules/lists/main_category_list.dart';
 import 'package:client/molecules/lists/tag_list.dart';
@@ -70,19 +70,19 @@ class ItemReportTemplate extends StatelessWidget {
 
     if (selectedCategoryIndex >= 0 &&
         categories[selectedCategoryIndex]['category'] != null) {
-      ItemCategoryModel selectedCategory =
+      CategoryModel selectedCategory =
           categories[selectedCategoryIndex]['category'];
       subCategories = selectedCategory.children
-          .map((child) => child.name)
+          .map((child) => child.title)
           .toList();
 
       // 서브 카테고리가 선택된 경우, 서브 서브 카테고리 가져오기
       if (selectedSubCategoryIndex >= 0 &&
           selectedSubCategoryIndex < selectedCategory.children.length) {
-        ItemCategoryModel selectedSubCategory =
+        CategoryModel selectedSubCategory =
             selectedCategory.children[selectedSubCategoryIndex];
         subSubCategories = selectedSubCategory.children
-            .map((child) => child.name)
+            .map((child) => child.title)
             .toList();
       }
     }

@@ -1,5 +1,6 @@
 import 'package:client/core/services/autocomplete_service.dart';
 import 'package:client/core/providers/category_provider.dart';
+import 'package:client/core/providers/search_provider.dart';
 import 'package:client/core/middleware/category_middleware.dart';
 import 'package:client/routes/app_routes.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,10 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ChangeNotifierProvider.value(value: categoryProvider)],
+      providers: [
+        ChangeNotifierProvider.value(value: categoryProvider),
+        ChangeNotifierProvider(create: (_) => SearchProvider()),
+      ],
       child: MaterialApp(
         title: '여기있자나',
         theme: ThemeData(useMaterial3: true),

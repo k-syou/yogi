@@ -1,12 +1,14 @@
 import 'dart:io';
+import 'package:client/core/providers/category_provider.dart';
 import 'package:client/organisms/modals/detail_item_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:client/core/constants/category_icons.dart';
 import 'package:client/core/constants/color_palette.dart';
 import 'package:client/core/utils/select_image_utils.dart';
-import 'package:client/models/Item/item_model.dart';
+import 'package:client/models/category_model.dart';
 import 'package:client/organisms/modals/select_image_modal.dart';
 import 'package:client/templates/user/item_report_template.dart';
+import 'package:provider/provider.dart';
 
 class ItemReportPage extends StatefulWidget {
   const ItemReportPage({super.key});
@@ -28,79 +30,14 @@ class _ItemReportPageState extends State<ItemReportPage> {
   String description = '';
 
   // 계층 구조 카테고리 데이터
-  final List<ItemCategoryModel> categories = [
-    ItemCategoryModel(
-      id: '1',
-      name: '스마트폰',
-      children: [
-        ItemCategoryModel(
-          id: '1-1',
-          name: '삼성',
-          children: [
-            ItemCategoryModel(id: '1-1-1', name: 'S23 이상'),
-            ItemCategoryModel(id: '1-1-2', name: 'S22 이하'),
-            ItemCategoryModel(id: '1-1-3', name: 'Z플립'),
-            ItemCategoryModel(id: '1-1-4', name: '기타'),
-          ],
-        ),
-        ItemCategoryModel(
-          id: '1-2',
-          name: '애플',
-          children: [
-            ItemCategoryModel(id: '1-2-1', name: 'iPhone 15'),
-            ItemCategoryModel(id: '1-2-2', name: 'iPhone 14'),
-            ItemCategoryModel(id: '1-2-3', name: '기타'),
-          ],
-        ),
-        ItemCategoryModel(id: '1-3', name: '기타', children: []),
-      ],
-    ),
-    ItemCategoryModel(
-      id: '2',
-      name: '지갑',
-      children: [
-        ItemCategoryModel(id: '2-1', name: '가죽지갑'),
-        ItemCategoryModel(id: '2-2', name: '카드지갑'),
-        ItemCategoryModel(id: '2-3', name: '기타'),
-      ],
-    ),
-    ItemCategoryModel(
-      id: '3',
-      name: '이어폰',
-      children: [
-        ItemCategoryModel(id: '3-1', name: '유선이어폰'),
-        ItemCategoryModel(id: '3-2', name: '무선이어폰'),
-        ItemCategoryModel(id: '3-3', name: '기타'),
-      ],
-    ),
-    ItemCategoryModel(
-      id: '4',
-      name: '시계',
-      children: [
-        ItemCategoryModel(id: '4-1', name: '디지털시계'),
-        ItemCategoryModel(id: '4-2', name: '아날로그시계'),
-        ItemCategoryModel(id: '4-3', name: '스마트워치'),
-        ItemCategoryModel(id: '4-4', name: '기타'),
-      ],
-    ),
-    ItemCategoryModel(
-      id: '5',
-      name: '악세서리',
-      children: [
-        ItemCategoryModel(id: '5-1', name: '목걸이'),
-        ItemCategoryModel(id: '5-2', name: '팔찌'),
-        ItemCategoryModel(id: '5-3', name: '반지'),
-        ItemCategoryModel(id: '5-4', name: '기타'),
-      ],
-    ),
-    ItemCategoryModel(id: '6', name: '기타', children: []),
-  ];
+  late List<CategoryModel> categories;
 
   // 메인 카테고리 아이콘 매핑
   final Map<String, Widget> categoryIcons = {};
   @override
   void initState() {
     super.initState();
+    categories = Provider.of<CategoryProvider>(context).categories;
     for (var category in CategoryIcons().categoryIcons) {
       categoryIcons[category.koName ?? category.enName] = category.icon;
     }
@@ -174,14 +111,14 @@ class _ItemReportPageState extends State<ItemReportPage> {
     print('분실물 보기 버튼 클릭');
 
     String selectedCategory = selectedCategoryIndex >= 0
-        ? categories[selectedCategoryIndex].name
+        ? categories[selectedCategoryIndex].title
         : '없음';
 
     String selectedSubCategory =
         selectedCategoryIndex >= 0 && selectedSubCategoryIndex >= 0
         ? categories[selectedCategoryIndex]
               .children[selectedSubCategoryIndex]
-              .name
+              .title
         : '없음';
 
     String selectedSubSubCategory =
@@ -191,7 +128,7 @@ class _ItemReportPageState extends State<ItemReportPage> {
         ? categories[selectedCategoryIndex]
               .children[selectedSubCategoryIndex]
               .children[selectedSubSubCategoryIndex]
-              .name
+              .title
         : '없음';
 
     List<String> tags = [];
@@ -302,8 +239,8 @@ class _ItemReportPageState extends State<ItemReportPage> {
       category,
     ) {
       return {
-        'icon': categoryIcons[category.name],
-        'text': category.name,
+        'icon': categoryIcons[category.title],
+        'text': category.title,
         'category': category,
       };
     }).toList();

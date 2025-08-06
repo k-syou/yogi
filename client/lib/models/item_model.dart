@@ -29,18 +29,18 @@ class ItemModel {
 class ItemSearchRequest {
   final String? query;
   final int? categoryId;
-  final int? colorId;
+  final List<int>? colorIds;
 
   ItemSearchRequest.fromJson(Map<String, dynamic> json)
     : query = json['query'],
       categoryId = json['categoryId'],
-      colorId = json['colorId'];
+      colorIds = json['colorIds'];
 
-  ItemSearchRequest({this.query, this.categoryId, this.colorId});
+  ItemSearchRequest({this.query, this.categoryId, this.colorIds});
 
   Map<String, dynamic> toJson() => {
     'query': query,
     'categoryId': categoryId,
-    'colorId': colorId,
+    'colorIds': colorIds,
   };
 }

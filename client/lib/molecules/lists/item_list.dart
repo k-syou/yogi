@@ -1,9 +1,10 @@
+import 'package:client/models/item_model.dart';
 import 'package:client/molecules/cards/item_card.dart';
 import 'package:flutter/material.dart';
 
 class ItemList extends StatelessWidget {
-  final List<Map<String, String>> items;
-  final Function(String)? onItemTap;
+  final List<ItemModel> items;
+  final Function(int)? onItemTap;
   final EdgeInsetsGeometry? padding;
 
   const ItemList({
@@ -23,14 +24,12 @@ class ItemList extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = items[index];
         return ItemCard(
-          name: item['name'] ?? '',
-          location: item['location'] ?? '',
-          updatedAt: item['updatedAt'] ?? '',
-          status: item['status'] ?? '',
-          imageUrl: item['imageUrl'] ?? '',
-          onDetailPressed: onItemTap != null
-              ? () => onItemTap!(item['id'] ?? '')
-              : null,
+          name: item.title,
+          location: item.foundLocation,
+          updatedAt: item.registeredDate,
+          status: item.status ?? '',
+          imageUrl: item.imageUrl,
+          onDetailPressed: onItemTap != null ? () => onItemTap!(item.id) : null,
           padding: padding,
         );
       },

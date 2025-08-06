@@ -1,5 +1,7 @@
 import 'package:client/core/constants/category_icons.dart';
+import 'package:client/core/services/api/api_items.dart';
 import 'package:client/models/home/home_item_card_model.dart';
+import 'package:client/models/item_model.dart';
 import 'package:client/templates/home/home_page_template.dart';
 import 'package:flutter/material.dart';
 
@@ -14,6 +16,7 @@ class _HomePageState extends State<HomePage> {
   // 데이터 상태
   late List<HomeItemCardModel> cardData;
   late List<Map<String, dynamic>> categories;
+  late List<ItemModel> items;
 
   @override
   void initState() {
@@ -22,24 +25,17 @@ class _HomePageState extends State<HomePage> {
   }
 
   // 데이터 초기화
-  void _initializeData() {
-    cardData = [
-      HomeItemCardModel(
-        imageUrl: "assets/images/iphone_image.png",
-        date: "2025-02-25",
-        category: "iphone",
-      ),
-      HomeItemCardModel(
-        imageUrl: "https://picsum.photos/200/300",
-        date: "2025-01-01",
-        category: "카테고리",
-      ),
-      HomeItemCardModel(
-        imageUrl: "https://picsum.photos/200/300",
-        date: "2025-01-01",
-        category: "카테고리",
-      ),
-    ];
+  void _initializeData() async {
+    items = await ApiItems().getItemListLatest();
+    cardData = items
+        .map(
+          (item) => HomeItemCardModel(
+            imageUrl: item.imageUrl,
+            date: item.registeredDate,
+            category: item.title,
+          ),
+        )
+        .toList();
 
     categories = CategoryIcons().categoryIcons.map((category) {
       return {
