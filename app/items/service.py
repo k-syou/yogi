@@ -12,7 +12,7 @@ from app.robot.schema import CategoryResponse
 def getLatestRobotItems(db: Session, limit: int = 5):
     return (
         db.query(Items)
-          .order_by(Items.registered_time.desc())
+          .order_by(Items.registeredDate.desc())
           .limit(limit)
           .all()
     )
@@ -38,9 +38,9 @@ def filterRobotItems(
   if color:
     query = query.filter(Items.color == color)
   if start_date:
-    query = query.filter(Items.registered_time >= start_date)
+    query = query.filter(Items.registeredDate >= start_date)
   if end_date:
-    query = query.filter(Items.registered_time <= end_date)
+    query = query.filter(Items.registeredDate <= end_date)
 
   return query.all()
 

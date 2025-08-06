@@ -30,8 +30,8 @@ class LostReports(Base):
   user = relationship("User", back_populates="lostReports")
   
   # 다대다 관계
-  matched_item_id = Column(Integer, ForeignKey("items.id"), nullable=True)
+  matchedItemId = Column(Integer, ForeignKey("items.id"), nullable=True)
   matchedItems = relationship("Items", secondary=lost_report_item_connection, back_populates="matchedReports")
 
   categoryId = Column(Integer, ForeignKey("categories.id"))  # 외래키 연결
-  category_rel = relationship("Category")  # 관계 설정
+  categoryRel = relationship("Category")  # 관계 설정

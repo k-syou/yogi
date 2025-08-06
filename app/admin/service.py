@@ -51,5 +51,5 @@ def updateItemStatus(itemId: int, newStatus: str, db: Session):
 # 7일 이상 보관된 분실물 조회 함수
 def getExpiredRobotItems(db: Session):
   threshold = datetime.utcnow() - timedelta(days=7)
-  items = db.query(Items).filter(Items.registered_time <= threshold).all()
+  items = db.query(Items).filter(Items.registeredDate <= threshold).all()
   return items
