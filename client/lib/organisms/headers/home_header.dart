@@ -32,7 +32,8 @@ class HomeHeader extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Center(
-          child: Column(
+          child: Stack(
+            clipBehavior: Clip.none,
             children: [
               LogoHeader(
                 logoImagePath: logoImagePath,
@@ -47,21 +48,14 @@ class HomeHeader extends StatelessWidget {
                   Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        heroText,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w900,
-                          height: 1.4,
-                        ),
-                      ),
-                    ],
+                    children: [Text(heroText, style: AppTextStyle.title())],
                   ),
                 ],
               ),
-              Transform.translate(
-                offset: Offset(0, 24),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: -21,
                 child: MainInput(
                   isEnabled: false,
                   onTap: onSearchTap,

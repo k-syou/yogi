@@ -33,7 +33,7 @@ class AppRoutes {
   static final List<AppRoute> routes = [
     AppRoute(
       path: '/',
-      builder: (context) => const RouterTestPage(),
+      builder: (context) => const HomePage(),
       requireAuth: false,
     ),
     AppRoute(

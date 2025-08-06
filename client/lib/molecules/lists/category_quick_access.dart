@@ -1,4 +1,5 @@
 import 'package:client/core/constants/app_text_style.dart';
+// import 'package:client/core/constants/category_icons.dart';
 import 'package:flutter/material.dart';
 
 class CategoryQuickAccess extends StatelessWidget {
@@ -15,6 +16,7 @@ class CategoryQuickAccess extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // final categoryIcons = CategoryIcons().categoryIcons;
     return SizedBox(
       height: 83,
       child: ListView.separated(

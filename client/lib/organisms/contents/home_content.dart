@@ -1,16 +1,17 @@
 import 'package:client/core/constants/app_text_style.dart';
-import 'package:client/molecules/lists/category_quick_access.dart';
 import 'package:client/molecules/headers/location_header.dart';
 import 'package:client/molecules/buttons/report_button.dart';
 import 'package:client/molecules/lists/home_item_card_list.dart';
 import 'package:client/models/home/home_item_card_model.dart';
+import 'package:client/molecules/lists/main_category_list.dart';
 import 'package:flutter/material.dart';
 
 class HomeContent extends StatelessWidget {
-  final List<String> categories;
+  final List<Map<String, dynamic>> categories;
+  final int selectedCategoryIndex;
   final List<HomeItemCardModel> cardData;
   final String locationText;
-  final Function(String)? onCategoryTap;
+  final Function(int)? onCategoryTap;
   final VoidCallback? onReportPressed;
   final String? backgroundImagePath;
   final Offset? backgroundImageOffset;
@@ -19,6 +20,7 @@ class HomeContent extends StatelessWidget {
   const HomeContent({
     super.key,
     required this.categories,
+    required this.selectedCategoryIndex,
     required this.cardData,
     required this.locationText,
     this.onCategoryTap,
@@ -38,8 +40,9 @@ class HomeContent extends StatelessWidget {
           left: 0,
           right: 0,
           top: 50 + 24, // SizedBox + AppBar 등 고려해서 위치 조정
-          child: CategoryQuickAccess(
+          child: MainCategoryList(
             categories: categories,
+            selectedCategoryIndex: selectedCategoryIndex,
             onCategoryTap: onCategoryTap,
           ),
         ),

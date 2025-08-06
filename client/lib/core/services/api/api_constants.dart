@@ -10,14 +10,14 @@ class ApiConstants {
     final response = await apiService.get(ApiEndpoints.colors);
     // print('response.data: ${response.data}');
     try {
-      final data = ColorsResponse.fromJson(response.data);
+      final data = response.data.data as List<dynamic>;
       // print('data: $data');
-      return data.colors
+      return data
           .map(
             (e) => ColorModel(
-              koName: e.colorName,
+              koName: e['colorName'],
               enName: "",
-              colorCode: hexToInt(e.hexValue),
+              colorCode: hexToInt(e['hexValue']),
             ),
           )
           .toList();

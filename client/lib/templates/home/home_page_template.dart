@@ -13,10 +13,11 @@ class HomePageTemplate extends StatelessWidget {
   final VoidCallback? onSearchTap;
 
   // Content 데이터
-  final List<String> categories;
+  final List<Map<String, dynamic>> categories;
   final List<HomeItemCardModel> cardData;
   final String locationText;
-  final Function(String)? onCategoryTap;
+  final int selectedCategoryIndex;
+  final Function(int)? onCategoryTap;
   final VoidCallback? onReportPressed;
 
   // Background
@@ -36,6 +37,7 @@ class HomePageTemplate extends StatelessWidget {
     required this.categories,
     required this.cardData,
     required this.locationText,
+    required this.selectedCategoryIndex,
     this.onCategoryTap,
     this.onReportPressed,
     // Background
@@ -60,6 +62,7 @@ class HomePageTemplate extends StatelessWidget {
       ),
       body: HomeContent(
         categories: categories,
+        selectedCategoryIndex: selectedCategoryIndex,
         cardData: cardData,
         locationText: locationText,
         onCategoryTap: onCategoryTap,

@@ -1,0 +1,46 @@
+import 'package:client/models/category_model.dart';
+import 'package:client/models/color_model.dart';
+
+class ItemModel {
+  final int id;
+  final String title;
+  final String imageUrl;
+  final String foundLocation;
+  final String registeredDate;
+  final String? status;
+  final CategoryModel? category;
+  final ColorItemModel? color;
+
+  ItemModel.fromJson(Map<String, dynamic> json)
+    : id = json['id'],
+      title = json['title'],
+      imageUrl = json['imageUrl'],
+      foundLocation = json['foundLocation'],
+      registeredDate = json['registeredDate'],
+      status = json['status'],
+      category = json['category'] != null
+          ? CategoryModel.fromJson(json['category'])
+          : null,
+      color = json['color'] != null
+          ? ColorItemModel.fromJson(json['color'])
+          : null;
+}
+
+class ItemSearchRequest {
+  final String? query;
+  final int? categoryId;
+  final int? colorId;
+
+  ItemSearchRequest.fromJson(Map<String, dynamic> json)
+    : query = json['query'],
+      categoryId = json['categoryId'],
+      colorId = json['colorId'];
+
+  ItemSearchRequest({this.query, this.categoryId, this.colorId});
+
+  Map<String, dynamic> toJson() => {
+    'query': query,
+    'categoryId': categoryId,
+    'colorId': colorId,
+  };
+}

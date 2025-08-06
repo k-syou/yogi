@@ -1,3 +1,4 @@
+import 'package:client/core/constants/category_icons.dart';
 import 'package:client/models/home/home_item_card_model.dart';
 import 'package:client/templates/home/home_page_template.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +13,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   // 데이터 상태
   late List<HomeItemCardModel> cardData;
-  late List<String> categories;
+  late List<Map<String, dynamic>> categories;
 
   @override
   void initState() {
@@ -40,7 +41,13 @@ class _HomePageState extends State<HomePage> {
       ),
     ];
 
-    categories = ["스마트폰", "지갑", "이어폰", "시계", "악세서리", "기타"];
+    categories = CategoryIcons().categoryIcons.map((category) {
+      return {
+        'icon': category.icon,
+        'text': category.koName,
+        'category': category,
+      };
+    }).toList();
   }
 
   // 이벤트 핸들러들
@@ -49,9 +56,9 @@ class _HomePageState extends State<HomePage> {
     Navigator.pushNamed(context, "/search");
   }
 
-  void _onCategoryTap(String category) {
+  void _onCategoryTap(int index) {
     // 카테고리 선택 액션
-    print('카테고리 선택: $category');
+    print('카테고리 선택: $index');
     // TODO: 카테고리별 필터링 로직 구현
   }
 
@@ -81,12 +88,13 @@ class _HomePageState extends State<HomePage> {
       categories: categories,
       cardData: cardData,
       locationText: "강남구 역삼동 주변 최신 분실물",
+      selectedCategoryIndex: -1,
       onCategoryTap: _onCategoryTap,
       onReportPressed: _onReportPressed,
 
       // Background 데이터 - ReportButton 뒤쪽에 위치하도록 오프셋 설정
-      backgroundImagePath: "assets/images/dot_yogi.png",
-      backgroundImageOffset: const Offset(-38, -34), // ReportButton 뒤쪽에 겹치도록 조정
+      backgroundImagePath: "assets/images/loading_yogi.png",
+      backgroundImageOffset: const Offset(20, -50), // ReportButton 뒤쪽에 겹치도록 조정
     );
   }
 }

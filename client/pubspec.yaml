@@ -41,6 +41,7 @@ dependencies:
   google_mlkit_text_recognition: ^0.15.0 # OCR 텍스트 인식.
   image: ^4.5.4 # 이미지 처리 및 편집.
   path_provider: ^2.1.5 # 파일 경로 관리.
+  provider: ^6.1.5 # 상태 관리.
   flutter:
     sdk: flutter
   flutter_localizations:

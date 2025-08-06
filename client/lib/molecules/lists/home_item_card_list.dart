@@ -38,9 +38,9 @@ class _HomeItemCardListState extends State<HomeItemCardList> {
   Widget build(BuildContext context) {
     if (cards.isEmpty) return SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(right: 5),
+      padding: const EdgeInsets.only(right: 0),
       child: Align(
-        alignment: Alignment.centerRight,
+        alignment: Alignment.center,
         child: SizedBox(
           width: 300,
           height: 230,

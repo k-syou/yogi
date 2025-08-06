@@ -53,7 +53,7 @@ class ImageCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: BorderRadius.circular(borderRadius!),
-          border: border,
+          border: border ?? Border.all(style: BorderStyle.none),
           image: imageProvider != null
               ? DecorationImage(
                   image: imageProvider!,

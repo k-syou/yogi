@@ -34,7 +34,7 @@ class ReportButton extends StatelessWidget {
               top: backgroundImageOffset?.dy ?? 0,
               child: Transform.scale(
                 scaleX: -1,
-                child: Image.asset(backgroundImagePath!, width: 42),
+                child: Image.asset(backgroundImagePath!, width: 70),
               ),
             ),
           // 메인 버튼
