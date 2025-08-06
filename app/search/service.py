@@ -1,3 +1,4 @@
+# service.py
 from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import or_, cast, String
 from typing import Optional, List
@@ -6,11 +7,9 @@ from app.robot.model import Items
 from app.category.model import Category
 from app.color.model import Color
 
-
 # ✅ 전체 카테고리 조회
 def getAllCategories(db: Session):
   return db.query(Category).all()
-
 
 # ✅ 전체 색상 조회
 def getAllColors(db: Session):
@@ -23,8 +22,7 @@ def getAllColors(db: Session):
     for color in db.query(Color).all()
   ]
 
-
-# ✅ 카테고리 트리 빌드 (프론트용)
+# ✅ 카테고리 트리 빌드
 def buildCategoryTree(categories: List[Category]):
   categoryDict = {
     cat.id: {
@@ -45,43 +43,57 @@ def buildCategoryTree(categories: List[Category]):
 
   return root
 
-
+# ✅ 하위 카테고리 재귀 수집
 def collectSubCategoryIds(category: Category) -> List[int]:
   ids = [category.id]
   for child in category.children:
     ids.extend(collectSubCategoryIds(child))
   return ids
 
+# ✅ 트리 필터링 (검색 결과에 해당하는 category만 남기기)
+def filterTree(tree, usedIds: set):
+  result = []
 
+  for node in tree:
+    filteredChildren = filterTree(node["children"], usedIds)
+    if node["category_id"] in usedIds or filteredChildren:
+      result.append({
+        "category_id": node["category_id"],
+        "title": node["title"],
+        "children": filteredChildren
+      })
+
+  return result
+
+# ✅ 필터링된 분실물 조회
 def filterItemsByKeyword(
   db: Session,
-  keyword: Optional[str] = None
+  keyword: Optional[str] = None,
+  category: Optional[str] = None,
+  color: Optional[str] = None
 ) -> List[Items]:
   query = db.query(Items).options(
     joinedload(Items.category),
     joinedload(Items.color)
   )
 
-  categoryIds = []
-  colorIds = []
+  filters = []
 
+  # 🔍 키워드 필터
   if keyword:
     like = f"%{keyword}%"
 
-    # ✅ 1. 키워드 포함된 카테고리들 전부 찾기
     matchedCategories = db.query(Category)\
       .options(joinedload(Category.children))\
       .filter(Category.title.ilike(like)).all()
+    categoryIds = []
+    for cat in matchedCategories:
+      categoryIds.extend(collectSubCategoryIds(cat))
 
-    for category in matchedCategories:
-      categoryIds.extend(collectSubCategoryIds(category))
-
-    # ✅ 2. 키워드 포함된 색상 전부 찾기
     matchedColors = db.query(Color).filter(Color.colorName.ilike(like)).all()
-    colorIds = [color.id for color in matchedColors]
+    colorIds = [c.id for c in matchedColors]
 
-    # ✅ 3. 검색 조건 종합
-    query = query.filter(
+    filters.append(
       or_(
         Items.title.ilike(like),
         Items.found_location.ilike(like),
@@ -91,4 +103,31 @@ def filterItemsByKeyword(
         Items.colorId.in_(colorIds) if colorIds else False
       )
     )
+
+  # 📂 카테고리 필터
+  if category:
+    matchedCategories = db.query(Category)\
+      .options(joinedload(Category.children))\
+      .filter(Category.title == category).all()
+
+    if matchedCategories:
+      subIds = []
+      for cat in matchedCategories:
+        subIds.extend(collectSubCategoryIds(cat))
+      subIds = list(set(subIds))
+      filters.append(Items.categoryId.in_(subIds))
+    else:
+      return []  # 없으면 검색 결과 없음
+
+  # 🎨 색상 필터
+  if color:
+    colorEntity = db.query(Color).filter(Color.colorName == color).first()
+    if colorEntity:
+      filters.append(Items.colorId == colorEntity.id)
+    else:
+      return []
+
+  if filters:
+    query = query.filter(*filters)
+
   return query.order_by(Items.registered_time.desc()).all()

@@ -12,7 +12,7 @@ from app.admin.schema import RobotItemResponse, ItemStatusUpdate, RobotItemRespo
 
 router = APIRouter(prefix="/api/v1/admin", tags=["Admin"])
 
-@router.get("/", response_model=List[UserResponse])
+@router.get("", response_model=List[UserResponse])
 def readAllUsers(
     db: Session = Depends(getDb),
   currentAdmin = Depends(getCurrentAdminUser) 
