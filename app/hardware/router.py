@@ -15,6 +15,10 @@ from app.hardware.schema import SignalRequest
 router = APIRouter(prefix="/api/v1/hardware", tags=["Hardware"])
 
 # 요기에게 촬영 요청하기
+# 프론트 엔드가 버튼을 클릭하면
+# fetch("http://백엔드서버주소:포트/send-signal", { method: "POST" });를 통해 버튼을 클릭했다고 알려줌
+# 그럼 벡엔드는 그걸 받아서 하드웨어에게 1을 주면서 촬영을 해달라고 요청
+
 @router.post(
     "/camera",
     response_model=ResponseEnvelope[dict],
