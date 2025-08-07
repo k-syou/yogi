@@ -6,7 +6,7 @@ from app.database.session import SessionLocal
 from app.recommend_search.model import RecommendSearch
 
 # 추천 검색어 리스트
-keywords = ["지갑", "무선이어폰", "핸드폰", "악세사리"]
+keywords = ["지갑", "무선이어폰","스마트폰", "악세사리", "시계"]
 
 # DB 세션
 db: Session = SessionLocal()

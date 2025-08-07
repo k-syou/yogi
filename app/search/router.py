@@ -15,9 +15,11 @@ from app.color.model import Color
 
 router = APIRouter(prefix="/api/v1/search", tags=["Search"])
 
+# app/search/router.py
+
 @router.get(
     "/full",
-    response_model=ResponseEnvelope[List[ItemWithDetail]],
+    response_model=ResponseEnvelope[dict],  # total과 items 포함하도록 타입 변경
     summary="전체 검색 (아이템+카테고리+색상)"
 )
 def searchFull(
@@ -37,15 +39,26 @@ def searchFull(
         result_items.append({
             "id": item.id,
             "title": item.title,
-            "foundLotation": item.foundLocation,
+            "foundLocation": item.foundLocation,
+            "imageUrl" :item.imageUrl,
             "registeredDate": item.registeredDate,
             "status": item.status,
             "category": chain,
             "color": color_data
         })
 
+    total = len(result_items)
+    message = (
+        "조건에 맞는 분실물이 없습니다."
+        if total == 0
+        else f"{total}개의 분실물이 조회되었습니다."
+    )
+
     return ResponseEnvelope(
         status="success",
-        data=[ItemWithDetail.model_validate(r) for r in result_items],
-        message="조회 성공"
+        data={
+            "total": total,
+            "items": result_items
+        },
+        message=message
     )

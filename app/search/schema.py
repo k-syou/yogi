@@ -25,6 +25,7 @@ class ItemWithDetail(BaseModel):
     title: str
     foundLotation: str  # renamed to camelCase
     registeredDate: date
+    imageUrl:str
     status: str
     category: Optional[CategoryNode]
     color: Optional[ColorOption]

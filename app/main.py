@@ -13,11 +13,19 @@ from fastapi.exceptions import RequestValidationError
 from uuid import uuid4
 from app.all_response import ErrorEnvelope,ErrorDetail,ErrorItem
 from app.auth.utils import getCurrentUser
+from fastapi.staticfiles import StaticFiles
+from fastapi.openapi.docs import get_swagger_ui_html
+
+# main.py 파일 위치를 기준으로 프로젝트 루트(static 폴더가 있는 위치)를 찾습니다.
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 app = FastAPI(
-    swagger_ui_parameters={
-        "validatorUrl": None  # 외부 스키마 검증 서비스 끄기
-    },
+    title="여기 있잖아",  # 상단 브라우저 탭에 표시될 이름     
+    docs_url=None,       # 기본 /docs 비활성화
+    redoc_url=None,    
+    # swagger_ui_favicon_url="/static/logo.png",  # 즐겨찾기 아이콘 경로
+    swagger_ui_parameters={"defaultModelsExpandDepth": -1,"validatorUrl": None},  # 예시로 스키마 숨기기 등
+    
     responses={  # 전체 API에 공통으로 적용
     401: {"model": ErrorEnvelope, "description": "인증 실패"},
     403: {"model": ErrorEnvelope, "description": "권한 없음"},
@@ -26,6 +34,24 @@ app = FastAPI(
   }
 )
 
+# BASE_DIR/static 을 "/static" 경로로 매핑
+app.mount(
+    "/static",
+    StaticFiles(directory=str(BASE_DIR / "static")),
+    name="static"
+)
+
+# 커스텀 Swagger UI 엔드포인트
+@app.get("/docs", include_in_schema=False)
+async def custom_swagger_ui():
+    return get_swagger_ui_html(
+        openapi_url=app.openapi_url,
+        title="여기 있잖아",
+        swagger_favicon_url="/static/logo.png",   # 탭 아이콘
+        # swagger_css_url="/static/custom-swagger.css",  # (선택) CSS override
+        # swagger_js_url="/static/custom-swagger.js"     # (선택) JS override
+    
+    )
 # 테스트용으로 getCurrentUser가 항상 1을 리턴하도록 오버라이드
 app.dependency_overrides[getCurrentUser] = lambda: 1
 
@@ -69,6 +95,7 @@ from app.database.init_db import initDb
 from app.admin import router as adminRouter
 from app.recommend_search.router import router as recommendSearchRouter
 from app.color.router import router as colorRouter
+from app.hardware.router import router as hardwareRouter
 from app.category.router import router as categoryRouter
 from scripts.hardware_test import router as hardWareRouter
 from uuid import uuid4
@@ -95,3 +122,4 @@ app.include_router(colorRouter)
 app.include_router(categoryRouter)
 app.include_router(hardWareRouter)
 app.include_router(searchRouter)
+app.include_router(hardwareRouter)

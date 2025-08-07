@@ -18,15 +18,9 @@ def insert_items_from_json_with_local_images():
         data = json.load(f)
 
     for entry in data:
-        filename = os.path.basename(entry["imageUrl"])
-        local_path = os.path.join(images_dir, filename)
-
-        if not os.path.exists(local_path):
-            raise FileNotFoundError(f"이미지 파일이 없습니다: {local_path}")
-
         item = Items(
             title=entry["title"],
-            imageUrl=local_path,
+            imageUrl=entry["imageUrl"],
             slotId=entry["slotId"],
             status=entry["status"],
             foundLocation=entry["foundLocation"],

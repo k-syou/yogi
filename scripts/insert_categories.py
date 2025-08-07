@@ -31,6 +31,26 @@ ear_apple = Category(title="애플", depth=1, parentId=firstDepthIds["이어폰"
 db.add_all([ear_samsung, ear_apple])
 db.flush()
 
+# 2차 카테고리 (지갑 하위)
+long_wallet = Category(title="장지갑", depth=1, parentId=firstDepthIds["지갑"])
+short_wallet = Category(title="단지갑", depth=1, parentId=firstDepthIds["지갑"])
+card_wallet = Category(title="카드지갑", depth=1, parentId=firstDepthIds["지갑"])
+db.add_all([long_wallet, short_wallet,card_wallet])
+db.flush()
+
+# 2차 카테고리 (시계 하위)
+smart_watch = Category(title="스마트 워치", depth=1, parentId=firstDepthIds["시계"])
+analog_watch = Category(title="아날로그", depth=1, parentId=firstDepthIds["시계"])
+db.add_all([smart_watch, analog_watch])
+db.flush()
+
+# 2차 카테고리 (악세사리 하위)
+ring_acc = Category(title="반지", depth=1, parentId=firstDepthIds["악세사리"])
+earring_acc = Category(title="귀걸이", depth=1, parentId=firstDepthIds["악세사리"])
+bracelet_acc = Category(title="팔찌", depth=1, parentId=firstDepthIds["악세사리"])
+necklace_acc = Category(title="목걸이", depth=1, parentId=firstDepthIds["악세사리"])
+db.add_all([ring_acc, earring_acc,bracelet_acc,necklace_acc])
+db.flush()
 
 
 # 스마트폰 3차 카테고리 - 삼성 하위
@@ -53,6 +73,12 @@ for title in samsungSub:
 appleSub = ["에어팟프로", "에어팟3",]
 for title in appleSub:
   db.add(Category(title=title, depth=2, parentId=ear_apple.id))
+  
+# 시계 카테고리 - 스마트워치 하위
+appleSub = ["갤럭시 워치", "애플 워치",]
+for title in appleSub:
+  db.add(Category(title=title, depth=2, parentId=smart_watch.id))
+  
 
 
 
