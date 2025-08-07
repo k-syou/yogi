@@ -29,14 +29,14 @@ def createItem(
     db: Session
 ) -> UserItemResponse:
     # 필수 입력 값 확인
-    if not item.category or item.category.strip() == "":
+    if not item.categoryId or item.category.strip() == "":
         raise HTTPException(status_code=400, detail="카테고리는 필수 입력 항목입니다.")
 
     try:
         new_report = LostReports(
             description=item.description,
-            category=item.category,
-            color=item.color,
+            category=item.categoryId,
+            color=item.colorId,
             status="등록",
             createdAt=datetime.utcnow(),
             userId=userId
@@ -106,16 +106,16 @@ def deleteItem(itemId: int, userId: int, db: Session) -> DeleteItemResponse:
         )
 
 # 수령 요청 처리
-def requestClaim(itemId: int, userId: int, db: Session) -> ClaimRequestResponse:
-    item = db.query(LostReports).filter(
-        LostReports.id == itemId,
-        LostReports.userId == userId,
-        LostReports.status == "등록"
+def requestClaim(itemId: int, db: Session) -> ClaimRequestResponse:
+    item = db.query(Items).filter(
+        Items.id == itemId,
+        # LostReports.userId == userId,
+        Items.status == "보관중"
     ).first()
     if not item:
         raise HTTPException(status_code=404, detail="해당 분실물이 없거나 요청할 수 없는 상태입니다.")
 
-    item.status = "수령대기"
+    item.status = "수령중"
     try:
         db.commit()
         db.refresh(item)
@@ -128,15 +128,15 @@ def requestClaim(itemId: int, userId: int, db: Session) -> ClaimRequestResponse:
         )
 
 # 수령 취소 및 실패 처리
-def cancelClaim(itemId: int, userId: int, db: Session) -> CancelClaimResponse:
-    item = db.query(LostReports).filter(
-        LostReports.id == itemId,
-        LostReports.userId == userId,
-        LostReports.status == "수령대기"
+def cancelClaim(itemId: int, db: Session) -> CancelClaimResponse:
+    item = db.query(Items).filter(
+        Items.id == itemId,
+        # LostReports.userId == userId,
+        Items.status == "수령중"
     ).first()
     if not item:
         raise HTTPException(status_code=404, detail="취소할 수령 요청이 없습니다.")
-    item.status = "등록"
+    item.status = "보관중"
     try:
         db.commit()
         db.refresh(item)
@@ -148,15 +148,15 @@ def cancelClaim(itemId: int, userId: int, db: Session) -> CancelClaimResponse:
             detail="서버 내부 오류로 수령 요청 취소에 실패했습니다."
         )
 
-def completeClaim(itemId: int, userId: int, db: Session) -> CompleteClaimResponse:
-    item = db.query(LostReports).filter(
-        LostReports.id == itemId,
-        LostReports.userId == userId,
-        LostReports.status == "수령대기"
+def completeClaim(itemId: int, db: Session) -> CompleteClaimResponse:
+    item = db.query(Items).filter(
+        Items.id == itemId,
+        # LostReports.userId == userId,
+        Items.status == "수령중"
     ).first()
     if not item:
         raise HTTPException(status_code=404, detail="완료할 수령 요청이 없습니다.")
-    item.status = "완료"
+    item.status = "수령완료"
     try:
         db.commit()
         db.refresh(item)

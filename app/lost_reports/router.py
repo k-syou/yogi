@@ -139,9 +139,10 @@ def deleteItemById(
 def claimItem(
     item_id: int,
     db: Session = Depends(getDb),
-    userId: int = Depends(getCurrentUser),
+    # userId: int = Depends(getCurrentUser),
 ):
-    payload = requestClaim(item_id, userId, db)
+    # payload = requestClaim(item_id, userId, db)
+    payload = requestClaim(item_id, db)
     return {
         "status": "success",
         "data": payload,
@@ -157,9 +158,10 @@ def claimItem(
 def cancelItem(
     item_id: int,
     db: Session = Depends(getDb),
-    userId: int = Depends(getCurrentUser),
+    # userId: int = Depends(getCurrentUser),
 ):
-    payload = cancelClaim(item_id, userId, db)
+    # payload = cancelClaim(item_id, userId, db)
+    payload = cancelClaim(item_id, db)
     return {
         "status": "success",
         "data": payload,
@@ -174,9 +176,10 @@ def cancelItem(
 def completeItem(
     item_id: int,
     db: Session = Depends(getDb),
-    userId: int = Depends(getCurrentUser),
+    # userId: int = Depends(getCurrentUser),
 ):
-    payload = completeClaim(item_id, userId, db)
+    # payload = completeClaim(item_id, userId, db)
+    payload = completeClaim(item_id, db)
     return {
         "status": "success",
         "data": payload,

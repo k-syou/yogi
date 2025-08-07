@@ -19,10 +19,9 @@ class LostReports(Base):
   id = Column(Integer, primary_key=True, index=True)
   description = Column(String(100), nullable=True) # 선택 입력 값
   category = Column(String(50), nullable=False) # 필수 입력 값
-  color = Column(String(20), nullable=True)
   lostItemImg = Column(Text, nullable=True)
   
-  status = Column(String(20), default="등록") 
+  status = Column(String(20), default="보관중") 
   createdAt = Column(DateTime, default=datetime.utcnow)
   
   # 일대다 관계
@@ -35,3 +34,6 @@ class LostReports(Base):
 
   categoryId = Column(Integer, ForeignKey("categories.id"))  # 외래키 연결
   categoryRel = relationship("Category")  # 관계 설정
+  
+  colorId = Column(Integer, ForeignKey("colors.id"))
+  colorRel = relationship("Color")

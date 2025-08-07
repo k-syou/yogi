@@ -9,16 +9,16 @@ from typing import Optional
 # 'UserItemUpdate'는 사용자가 자신의 분실물을 수정할 때 사용하는 스키마`
 class UserItemUpdate(BaseModel):
   description: Optional[str] = None
-  category: str
-  color: str
+  categoryId: int
+  colorId: int
   imageUrl: Optional[str] = None
 
 # 내 분실물 등록
 # 'UserItemCreate'는 사용자가 분실물을 등록할 때 사용하는 스키마`
 class UserItemCreate(BaseModel):
   description: Optional[str] = None
-  category: str
-  color: str
+  categoryId: int
+  colorId: int
   imageUrl: Optional[str] = None
   
   class Config:
@@ -29,8 +29,8 @@ class UserItemCreate(BaseModel):
 class UserItemResponse(BaseModel):
   id: int
   description: Optional[str] = None
-  category: str
-  color: str
+  categoryId: int
+  colorId: int
   imageUrl: Optional[str] = None
   # status: str
   # userId: Optional[int] = None
@@ -43,8 +43,8 @@ class UserItemResponse(BaseModel):
 class UpdateItemResponse(BaseModel):
     id: int
     description: Optional[str] = None
-    category: str
-    color: str
+    categoryId: int
+    colorId: int
     imageUrl: Optional[str] = None
 
     class Config:

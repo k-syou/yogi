@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from uuid import uuid4
 from app.all_response import ErrorEnvelope,ErrorDetail,ErrorItem
-
+from app.auth.utils import getCurrentUser
 
 app = FastAPI(
     swagger_ui_parameters={
@@ -25,6 +25,9 @@ app = FastAPI(
     500: {"model": ErrorEnvelope, "description": "서버 오류"},
   }
 )
+
+# 테스트용으로 getCurrentUser가 항상 1을 리턴하도록 오버라이드
+app.dependency_overrides[getCurrentUser] = lambda: 1
 
 @app.exception_handler(HTTPException)
 async def http_exc_handler(request, exc):
