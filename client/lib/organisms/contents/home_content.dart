@@ -32,6 +32,7 @@ class HomeContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // print("home_content cardData: $cardData");
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -59,7 +60,7 @@ class HomeContent extends StatelessWidget {
               LocationHeader(locationText: locationText),
               SizedBox(height: 6),
               HomeItemCardList(cardData: cardData),
-              SizedBox(height: 65),
+              SizedBox(height: 50),
               // 하단 신고 버튼
               ReportButton(
                 title: "내가 잃어버린 물건 신고하러가기",

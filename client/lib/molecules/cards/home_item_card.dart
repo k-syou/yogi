@@ -22,6 +22,9 @@ class HomeItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // print("home_item_card imageProvider: $imageProvider");
+    // print("home_item_card date: $date");
+    // print("home_item_card category: $category");
     return ImageCard(
       imageProvider: imageProvider,
       width: 300,

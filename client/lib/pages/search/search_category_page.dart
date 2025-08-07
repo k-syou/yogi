@@ -23,6 +23,7 @@ class _SearchCategoryPageState extends State<SearchCategoryPage> {
 
   // 계층 구조 카테고리 데이터
   List<CategoryModel> categories = [];
+  bool _isDataInitialized = false;
 
   List<Map<String, dynamic>> colors = [];
 
@@ -32,12 +33,43 @@ class _SearchCategoryPageState extends State<SearchCategoryPage> {
   @override
   void initState() {
     super.initState();
-    categories = Provider.of<CategoryProvider>(context).categories;
-    _initializeData();
+    // Provider 접근하지 않음 - didChangeDependencies에서 처리
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isDataInitialized) {
+      _initializeData();
+      _isDataInitialized = true;
+    }
+
+    // CategoryProvider의 상태 변화 감지
+    final categoryProvider = context.watch<CategoryProvider>();
+    if (categoryProvider.categories.isNotEmpty && categories.isEmpty) {
+      setState(() {
+        categories = categoryProvider.categories;
+      });
+    }
   }
 
   // 초기화 로직을 별도 메서드로 분리
   Future<void> _initializeData() async {
+    // CategoryProvider에서 카테고리 데이터 가져오기
+    final categoryProvider = context.read<CategoryProvider>();
+
+    // 카테고리 데이터가 로드되지 않았다면 로드
+    if (categoryProvider.categories.isEmpty && !categoryProvider.isLoading) {
+      await categoryProvider.loadCategories();
+    }
+
+    // 데이터가 로드되면 상태 업데이트
+    if (mounted) {
+      setState(() {
+        categories = categoryProvider.categories;
+      });
+    }
+
     // 카테고리 아이콘 초기화
     for (var category in CategoryIcons().categoryIcons) {
       categoryIcons[category.koName ?? category.enName] = category.icon;
@@ -46,16 +78,9 @@ class _SearchCategoryPageState extends State<SearchCategoryPage> {
     // 색상 데이터 초기화
     try {
       final colorsData = await ApiConstants().getColors();
-      // for (var color in colorsData) {
-      //   print('color: ${color.koName}');
-      //   print('color: ${color.colorCode}');
-      //   print('color hex: ${color.colorCode.toRadixString(16)}');
-      //   print('color object: ${Color(color.colorCode)}');
-      // }
       if (mounted) {
         setState(() {
           colors = colorsData.map((color) {
-            // print('색상 생성: ${color.koName} -> ${Color(color.colorCode)}');
             return {
               'text': color.koName,
               'icon': Icon(
@@ -161,7 +186,9 @@ class _SearchCategoryPageState extends State<SearchCategoryPage> {
               .title
         : '없음';
 
-    Provider.of<SearchProvider>(context, listen: false).setSelectedCategory(
+    // SearchProvider에 카테고리 ID 설정
+    final searchProvider = context.read<SearchProvider>();
+    searchProvider.setSelectedCategory(
       selectedSubSubCategoryIndex >= 0
           ? categories[selectedCategoryIndex]
                 .children[selectedSubCategoryIndex]
@@ -176,22 +203,59 @@ class _SearchCategoryPageState extends State<SearchCategoryPage> {
           : null,
     );
 
+    // 선택된 색상들을 SearchProvider에 설정
+    searchProvider.clearSelectedColors(); // 기존 색상 초기화
+    for (int colorIndex in selectedColorIndexes) {
+      // 색상 ID를 가져오는 로직 (실제 색상 ID가 있다면 여기서 설정)
+      // 현재는 색상 인덱스를 ID로 사용 (임시)
+      searchProvider.addColor(colorIndex);
+    }
+
     print('선택된 카테고리: $selectedCategory');
     print('선택된 서브 카테고리: $selectedSubCategory');
     print('선택된 서브 서브 카테고리: $selectedSubSubCategory');
     print(
       '선택된 색상: ${selectedColorIndexes.isNotEmpty ? selectedColorIndexes.map((i) => colors[i]['text']).join(', ') : '없음'}',
     );
+
+    // 아이템 리스트 페이지로 이동
+    Navigator.pushNamed(context, "/item-list");
   }
 
   @override
   Widget build(BuildContext context) {
+    // CategoryProvider의 로딩 상태 확인
+    final categoryProvider = context.watch<CategoryProvider>();
+
+    // 카테고리 데이터가 로드되지 않았거나 로딩 중인 경우
+    if (categoryProvider.isLoading || categories.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text("카테고리"),
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back),
+            onPressed: () => goBack(context),
+          ),
+        ),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircularProgressIndicator(),
+              SizedBox(height: 16),
+              Text("카테고리를 불러오는 중..."),
+            ],
+          ),
+        ),
+      );
+    }
+
     // 메인 카테고리 데이터 변환
     final List<Map<String, dynamic>> mainCategories = categories.map((
       category,
     ) {
       return {
-        'icon': categoryIcons[category.title],
+        'icon': categoryIcons[category.title] ?? categoryIcons['기타'],
         'text': category.title,
         'category': category,
       };

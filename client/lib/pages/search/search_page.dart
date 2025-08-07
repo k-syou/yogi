@@ -2,6 +2,9 @@ import 'package:client/atoms/boxes/speech_bubble.dart';
 import 'package:client/atoms/buttons/main_button.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
+import 'package:client/core/providers/category_provider.dart';
+import 'package:client/core/providers/search_provider.dart';
+import 'package:client/core/services/api/api_constants.dart';
 import 'package:client/core/services/autocomplete_service.dart';
 import 'package:client/core/services/search_history_service.dart';
 import 'package:client/molecules/lists/autocomplete_list.dart';
@@ -9,6 +12,7 @@ import 'package:client/organisms/headers/search_header.dart';
 import 'package:client/molecules/sections/search_section.dart';
 import 'package:client/templates/search/search_page_template.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -38,6 +42,7 @@ class _SearchPageState extends State<SearchPage> {
     _searchController = TextEditingController();
     _searchController.addListener(_onSearchChanged);
     _initializeAutocompleteService();
+    _initializeRecommendKeywords();
     _loadSearchHistory(); // 검색 기록 로드
   }
 
@@ -82,6 +87,17 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
+  Future<void> _initializeRecommendKeywords() async {
+    try {
+      final keywords = await ApiConstants().getRecommendKeywords();
+      setState(() {
+        recommendedSearchList = keywords.map((e) => e.searchKeyword).toList();
+      });
+    } catch (e) {
+      print('추천 검색어 초기화 실패: $e');
+    }
+  }
+
   @override
   void dispose() {
     _searchController.dispose();
@@ -110,9 +126,19 @@ class _SearchPageState extends State<SearchPage> {
   // 검색 실행 시 호출되는 함수
   void _onSearchSubmitted(String value) {
     if (value.isNotEmpty) {
-      _addToSearchHistory(value); // 검색 기록에 추가
+      _addToSearchHistory(value);
+      // SearchProvider에 즉시 설정
+      context.read<SearchProvider>().setSearchQuery(value);
+      print('🔍 검색어 설정: "$value"');
+    } else {
+      context.read<SearchProvider>().clearSearchQuery();
+      print('🔍 검색어 초기화');
     }
     Navigator.pushNamed(context, "/item-list");
+  }
+
+  void _onFilterPressed() {
+    Navigator.pushNamed(context, "/search-category");
   }
 
   @override
@@ -122,7 +148,9 @@ class _SearchPageState extends State<SearchPage> {
         controller: _searchController,
         onBackPressed: goBack,
         onSubmitted: _onSearchSubmitted, // 수정된 함수 사용
+        onFilterPressed: _onFilterPressed,
       ),
+      // searchHeader: SizedBox(height: 40),
       searchSections: _isSearchEmpty
           ? [
               if (recentSearchList.isNotEmpty) ...[

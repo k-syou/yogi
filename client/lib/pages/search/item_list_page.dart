@@ -1,6 +1,7 @@
 import 'package:client/atoms/buttons/main_button.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
+import 'package:client/core/constants/image_paths.dart';
 import 'package:client/core/providers/search_provider.dart';
 import 'package:client/core/services/api/api_items.dart';
 import 'package:client/models/item_model.dart';
@@ -23,24 +24,56 @@ class _ItemListPageState extends State<ItemListPage> {
   }
 
   List<ItemModel> itemList = [];
+  bool _isDataLoaded = false;
 
   @override
   void initState() {
     super.initState();
-    getItemList();
+    // Provider 접근하지 않음
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_isDataLoaded) {
+      getItemList();
+      _isDataLoaded = true;
+    }
   }
 
   Future<void> getItemList() async {
-    final searchProvider = Provider.of<SearchProvider>(context);
+    final searchProvider = context.read<SearchProvider>();
     final searchParams = searchProvider.getSearchParameters();
-    itemList = await ApiItems().getItemSearch(searchParams);
+    print('🔍 getItemList - SearchProvider 상태:');
+    print('  - searchQuery: "${searchProvider.searchQuery}"');
+    print('  - selectedCategoryId: ${searchProvider.selectedCategoryId}');
+    print('  - selectedColorIds: ${searchProvider.selectedColorIds}');
+    print('  - searchParams: $searchParams');
+
+    final items = await ApiItems().getItemSearch(searchParams);
+    setState(() {
+      itemList = items;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    // SearchProvider에서 searchQuery 값을 가져옴
+    final searchProvider = context.watch<SearchProvider>();
+    final searchQuery = searchProvider.searchQuery;
+
+    // print('🔍 ItemListPage - SearchProvider 상태:');
+    // print('  - searchQuery: "$searchQuery"');
+    // print('  - selectedCategoryId: ${searchProvider.selectedCategoryId}');
+    // print('  - selectedColorIds: ${searchProvider.selectedColorIds}');
+    // print('  - hasSearchConditions: ${searchProvider.hasSearchConditions}');
+
     return ItemListPageTemplate(
       searchHeader: SearchHeader(
         isEnabled: false,
+        searchText: searchQuery.isNotEmpty
+            ? searchQuery
+            : null, // searchQuery가 있으면 전달
         onBackPressed: () => goHome(context),
         onTap: () {
           Navigator.pushNamed(context, "/search");
@@ -55,41 +88,7 @@ class _ItemListPageState extends State<ItemListPage> {
           Navigator.pushNamed(context, "/item-detail", arguments: id);
         },
       ),
-      bottomSection: Container(
-        padding: EdgeInsets.symmetric(vertical: 8, horizontal: 20),
-        child: Column(
-          children: [
-            Text("잃어버린 물건이 보이지 않나요?", style: AppTextStyle.bold_14()),
-            SizedBox(height: 6),
-            MainButton(
-              borderRadius: 20,
-              backgroundColor: AppColors.white,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 16,
-                ),
-                child: Row(
-                  spacing: 10,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Icon(Icons.share_arrival_time, size: 24),
-                    Row(
-                      children: [
-                        Text(
-                          "내가 잃어버린 물건 신고하러가기",
-                          style: AppTextStyle.regular_12(),
-                        ),
-                        Icon(Icons.keyboard_arrow_right_outlined, size: 24),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+      // bottomSection 제거 - 이제 ItemList 내부에서 10번째마다 표시됨
     );
   }
 }

@@ -56,33 +56,49 @@ class HomeHeader extends StatelessWidget {
                 left: 0,
                 right: 0,
                 bottom: -21,
-                child: MainInput(
-                  isEnabled: false,
-                  onTap: onSearchTap,
-                  boxShadow: [
-                    BoxShadow(
-                      color: withOpacityValue(AppColors.black, 0.08),
-                      blurRadius: 4,
-                      offset: Offset(0, 4),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned(
+                      right: 50,
+                      top: -50,
+                      child: Transform.scale(
+                        scale: 2.5,
+                        child: Image.asset(
+                          "assets/images/search_yogi.png",
+                          width: 50,
+                        ),
+                      ),
+                    ),
+                    MainInput(
+                      isEnabled: false,
+                      onTap: onSearchTap,
+                      boxShadow: [
+                        BoxShadow(
+                          color: withOpacityValue(AppColors.black, 0.08),
+                          blurRadius: 4,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                      hintText: '무엇을 잃어버리셨나요?',
+                      fillColor: AppColors.white,
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: BorderSide(style: BorderStyle.none),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: BorderSide(style: BorderStyle.none),
+                      ),
+                      disabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: BorderSide(style: BorderStyle.none),
+                      ),
+                      leadingIcon: Icon(Icons.search, size: 18),
+                      textStyle: AppTextStyle.regular_14(),
+                      hintStyle: AppTextStyle.regular_14(color: Colors.grey),
                     ),
                   ],
-                  hintText: '무엇을 잃어버리셨나요?',
-                  fillColor: AppColors.white,
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide(style: BorderStyle.none),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide(style: BorderStyle.none),
-                  ),
-                  disabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide(style: BorderStyle.none),
-                  ),
-                  leadingIcon: Icon(Icons.search, size: 18),
-                  textStyle: AppTextStyle.regular_14(),
-                  hintStyle: AppTextStyle.regular_14(color: Colors.grey),
                 ),
               ),
             ],

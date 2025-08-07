@@ -125,7 +125,8 @@ class MainInput extends StatelessWidget {
 
     Widget container = Container(
       decoration: BoxDecoration(boxShadow: boxShadow),
-      width: width ?? double.infinity,
+      // width: width ?? double.infinity,
+      width: double.infinity,
       height: height,
       child: textField,
     );

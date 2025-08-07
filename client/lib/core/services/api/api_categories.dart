@@ -9,7 +9,9 @@ class ApiCategories {
     final response = await apiService.get(ApiEndpoints.categories);
     // print(response.data);
     try {
-      final data = response.data.data as List<dynamic>;
+      final jsonData = response.data as Map<String, dynamic>;
+      final data = jsonData['data'] as List<dynamic>;
+      // print("categories: $data");
       return data
           .map((e) => CategoryModel.fromJson(e as Map<String, dynamic>))
           .toList();

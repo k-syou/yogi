@@ -12,31 +12,30 @@ class HomeItemCardList extends StatefulWidget {
 }
 
 class _HomeItemCardListState extends State<HomeItemCardList> {
-  List<HomeItemCard> cards = [];
   int currentIndex = 0;
 
-  void initCards() {
-    if (widget.cardData.isEmpty) return;
-    for (var card in widget.cardData) {
-      cards.add(
-        HomeItemCard(
-          imageProvider: card.imageProvider,
-          date: card.date,
-          category: card.category,
-        ),
-      );
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    initCards();
+  List<HomeItemCard> get cards {
+    return widget.cardData
+        .map(
+          (card) => HomeItemCard(
+            imageProvider: card.imageProvider,
+            date: card.date,
+            category: card.category,
+          ),
+        )
+        .toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (cards.isEmpty) return SizedBox.shrink();
+    if (widget.cardData.isEmpty) {
+      return const SizedBox(
+        height: 230,
+        child: Center(
+          child: Text('데이터를 불러오는 중...', style: TextStyle(color: Colors.grey)),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(right: 0),
       child: Align(

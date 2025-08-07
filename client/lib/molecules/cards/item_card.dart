@@ -83,7 +83,10 @@ class ItemCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: 12),
-          Image.asset(imageUrl, width: 120),
+          if (imageUrl.contains("http"))
+            Image.network(imageUrl, width: 120)
+          else
+            Image.asset(imageUrl, width: 120),
         ],
       ),
     );

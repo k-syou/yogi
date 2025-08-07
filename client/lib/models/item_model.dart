@@ -38,9 +38,24 @@ class ItemSearchRequest {
 
   ItemSearchRequest({this.query, this.categoryId, this.colorIds});
 
-  Map<String, dynamic> toJson() => {
-    'query': query,
-    'categoryId': categoryId,
-    'colorIds': colorIds,
-  };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> json = {};
+
+    // query가 null이 아니고 빈 문자열이 아닐 때만 추가
+    if (query != null && query!.isNotEmpty) {
+      json['query'] = query;
+    }
+
+    // categoryId가 null이 아닐 때만 추가
+    if (categoryId != null) {
+      json['categoryId'] = categoryId;
+    }
+
+    // colorIds가 null이 아니고 비어있지 않을 때만 추가
+    if (colorIds != null && colorIds!.isNotEmpty) {
+      json['colorIds'] = colorIds;
+    }
+
+    return json;
+  }
 }

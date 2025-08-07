@@ -8,8 +8,6 @@ import 'package:client/molecules/sections/category_section.dart';
 import 'package:client/organisms/footers/filter_footer.dart';
 import 'package:client/molecules/lists/tag_list.dart';
 import 'package:client/organisms/contents/category_content.dart';
-import 'package:client/models/Item/item_model.dart';
-import 'package:client/organisms/headers/header_organism.dart';
 import 'package:client/templates/common/basic_template.dart';
 import 'package:flutter/material.dart';
 

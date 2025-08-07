@@ -29,6 +29,11 @@ class CategoryIcons {
       koName: "악세서리",
     ),
     CategoryIconModel(
+      icon: SvgPicture.asset("assets/svg/icon_accessory.svg"),
+      enName: "accessory",
+      koName: "악세사리",
+    ),
+    CategoryIconModel(
       icon: SvgPicture.asset("assets/svg/icon_etc.svg"),
       enName: "etc",
       koName: "기타",

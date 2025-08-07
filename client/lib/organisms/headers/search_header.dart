@@ -1,3 +1,5 @@
+import 'package:client/atoms/buttons/icon_button.dart';
+import 'package:client/core/constants/app_colors.dart';
 import 'package:client/molecules/forms/search_bar.dart';
 import 'package:client/molecules/headers/page_header.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +14,7 @@ class SearchHeader extends StatelessWidget {
   final bool isEnabled;
   final EdgeInsetsGeometry? padding;
   final ValueChanged<String>? onChanged;
+  final String? searchText;
   const SearchHeader({
     super.key,
     this.controller,
@@ -23,6 +26,7 @@ class SearchHeader extends StatelessWidget {
     this.isEnabled = true,
     this.padding,
     this.onChanged,
+    this.searchText,
   });
 
   @override
@@ -30,14 +34,21 @@ class SearchHeader extends StatelessWidget {
     return PageHeader(
       onBackPressed: onBackPressed,
       frontSpacing: 12,
-      trailing: SizedBox(width: 0),
+      trailingSpacing: 12,
+      trailing: IconButtonAtom(
+        icon: Icons.filter_list,
+        onPressed: onFilterPressed,
+        backgroundColor: AppColors.white,
+        width: 40,
+        height: 40,
+      ), // 필터링 버튼
       padding:
           padding ?? EdgeInsets.only(top: 20, left: 20, right: 20, bottom: 16),
       title: SearchBarMolecule(
+        searchText: searchText,
         onChanged: onChanged,
         controller: controller,
         hintText: hintText,
-        onFilterPressed: onFilterPressed,
         onSubmitted: onSubmitted,
         onTap: onTap,
         isEnabled: isEnabled,

@@ -11,6 +11,7 @@ class HomeItemCardModel {
     required this.date,
     required this.category,
   }) {
+    // print("home_item_card_model imageUrl: $imageUrl");
     if (imageUrl.contains("http")) {
       imageProvider = NetworkImage(imageUrl);
     } else {

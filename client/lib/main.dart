@@ -73,10 +73,12 @@ class App extends StatelessWidget {
             builder: (context) {
               // 미들웨어 처리
               WidgetsBinding.instance.addPostFrameCallback((_) async {
-                await CategoryMiddleware.handleRoute(
-                  context,
-                  settings.name ?? '',
-                );
+                if (context.mounted) {
+                  await CategoryMiddleware.handleRoute(
+                    context,
+                    settings.name ?? '',
+                  );
+                }
               });
 
               return route.builder(context); // 라우트 페이지 빌더

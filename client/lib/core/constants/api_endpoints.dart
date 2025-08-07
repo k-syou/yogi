@@ -40,4 +40,5 @@ class ApiEndpoints {
   // category
   static const String colors = '/colors';
   static const String categories = '/categories/tree';
+  static const String recommendKeywords = '/recommend-search';
 }
