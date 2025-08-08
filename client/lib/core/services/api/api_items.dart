@@ -25,7 +25,8 @@ class ApiItems {
       ApiEndpoints.itemDetail.replaceAll('{itemId}', itemId.toString()),
     );
     if (response.statusCode == 200 && response.data != null) {
-      final data = response.data.data as Map<String, dynamic>;
+      final jsonData = response.data as Map<String, dynamic>;
+      final data = jsonData['data'] as Map<String, dynamic>;
       return ItemModel.fromJson(data);
     } else {
       throw Exception('Failed to load item detail');

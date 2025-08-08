@@ -10,7 +10,6 @@ class ItemDetailPageTemplate extends StatelessWidget {
   final String pickupLocation;
   final List<Map<String, dynamic>> pickupOptions;
   final VoidCallback? onBackPressed;
-  final VoidCallback? onPickupOptionTap;
   final VoidCallback? onRequestPickup;
 
   const ItemDetailPageTemplate({
@@ -22,7 +21,6 @@ class ItemDetailPageTemplate extends StatelessWidget {
     required this.pickupLocation,
     required this.pickupOptions,
     this.onBackPressed,
-    this.onPickupOptionTap,
     this.onRequestPickup,
   });
 
@@ -34,7 +32,9 @@ class ItemDetailPageTemplate extends StatelessWidget {
         height: double.infinity,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(imagePath),
+            image: imagePath.contains("http")
+                ? NetworkImage(imagePath)
+                : AssetImage(imagePath),
             fit: BoxFit.cover,
             alignment: Alignment.topCenter,
           ),
@@ -47,7 +47,6 @@ class ItemDetailPageTemplate extends StatelessWidget {
         pickupInfo: pickupInfo,
         pickupLocation: pickupLocation,
         pickupOptions: pickupOptions,
-        onPickupOptionTap: onPickupOptionTap,
         onRequestPickup: onRequestPickup,
       ),
     );

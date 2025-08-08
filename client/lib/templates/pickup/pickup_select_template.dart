@@ -93,6 +93,7 @@ class PickupSelectTemplate extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 40),
         ],
       ),
     );

@@ -13,7 +13,6 @@ class ItemDetailContent extends StatelessWidget {
   final String pickupInfo;
   final String pickupLocation;
   final List<Map<String, dynamic>> pickupOptions;
-  final VoidCallback? onPickupOptionTap;
   final VoidCallback? onRequestPickup;
 
   const ItemDetailContent({
@@ -23,7 +22,6 @@ class ItemDetailContent extends StatelessWidget {
     required this.pickupInfo,
     required this.pickupLocation,
     required this.pickupOptions,
-    this.onPickupOptionTap,
     this.onRequestPickup,
   });
 
@@ -62,9 +60,6 @@ class ItemDetailContent extends StatelessWidget {
               return PickupLocationCard(
                 title: option['title'],
                 icon: option['icon'],
-                onTap: onPickupOptionTap != null
-                    ? () => onPickupOptionTap!()
-                    : null,
               );
             }).toList(),
           ),

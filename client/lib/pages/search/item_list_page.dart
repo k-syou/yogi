@@ -56,6 +56,22 @@ class _ItemListPageState extends State<ItemListPage> {
     });
   }
 
+  void _onFilterPressed(BuildContext context) {
+    Navigator.pushNamed(context, "/search-category");
+  }
+
+  void _onBackPressed(BuildContext context) {
+    Navigator.pop(context);
+  }
+
+  void _onInputPressed(BuildContext context) {
+    Navigator.pushNamed(context, "/search");
+  }
+
+  void _onItemTap(BuildContext context, int id) {
+    Navigator.pushNamed(context, "/item-detail", arguments: {'itemId': id});
+  }
+
   @override
   Widget build(BuildContext context) {
     // SearchProvider에서 searchQuery 값을 가져옴
@@ -74,19 +90,13 @@ class _ItemListPageState extends State<ItemListPage> {
         searchText: searchQuery.isNotEmpty
             ? searchQuery
             : null, // searchQuery가 있으면 전달
-        onBackPressed: () => goHome(context),
-        onTap: () {
-          Navigator.pushNamed(context, "/search");
-        },
-        onFilterPressed: () => Navigator.pushNamed(context, "/search-category"),
+        onBackPressed: () => _onBackPressed(context),
+        onTap: () => _onInputPressed(context),
+        onFilterPressed: () => _onFilterPressed(context),
       ),
       itemList: ItemList(
         items: itemList,
-        onItemTap: (id) {
-          // 아이템 상세 페이지로 이동
-          print('아이템 상세 페이지로 이동: $id');
-          Navigator.pushNamed(context, "/item-detail", arguments: id);
-        },
+        onItemTap: (id) => _onItemTap(context, id),
       ),
       // bottomSection 제거 - 이제 ItemList 내부에서 10번째마다 표시됨
     );
