@@ -30,51 +30,83 @@ from app.auth.utils import getCurrentUser
 
 router = APIRouter(prefix="/api/v1/my",tags=["Item"])
 
+
+def _get_category_chain_dict(db: Session, category_id: int):
+    # 루트→리프 단일 경로 트리를 dict로 구성
+    from app.category.model import Category
+    chain = []
+    cur = db.get(Category, category_id)
+    while cur:
+        chain.append({"id": cur.id, "title": cur.title, "children": []})
+        if not cur.parentId:
+            break
+        cur = db.get(Category, cur.parentId)
+    chain.reverse()
+    # children으로 한 줄 사슬 연결
+    for i in range(len(chain) - 1):
+        chain[i]["children"] = [chain[i+1]]
+    return chain[0] if chain else None
+
+def _chain_to_path(chain_dict: dict | None) -> str | None:
+    if not chain_dict:
+        return None
+    names = []
+    cur = chain_dict
+    while cur:
+        names.append(cur["title"])
+        cur = cur["children"][0] if cur.get("children") else None
+    return "?".join(names)
+
 ## 유저관련 기능
 # 내 분실물 등록
-@router.post(
-      "/report/register", 
-      response_model=ResponseEnvelope[UserItemResponse],
-      responses={
-          403: {
-              "model": ErrorEnvelope,
-              "description": "잘못된 파라미터"
-          },
-      },      
-  )
-def registerItem(
-  item: UserItemCreate,
-  db: Session = Depends(getDb),
-  userId: int = Depends(getCurrentUser)
+@router.post("/report/register",
+    summary="내 분실물 등록",
+    response_model=ResponseEnvelope[UserItemResponse],
+    responses={403: {"model": ErrorEnvelope, "description": "잘못된 파라미터"}})
+def report_lost_item(
+    body: UserItemCreate,
+    db: Session = Depends(getDb),
+    userId: int = Depends(getCurrentUser),
 ):
-  created: UserItemResponse = createItem(item, userId, db)
-  return ResponseEnvelope(
-       status="success",
-        data=created,
-        message="개인 물품 등록 완료",
+    report = createItem(body, user_id=userId, db=db)
+
+    base = UserItemResponse.model_validate(report)  # from_attributes 이미 켜져 있음
+    chain_dict = _get_category_chain_dict(db, report.categoryId)
+    category_path = _chain_to_path(chain_dict)
+
+    payload = base.model_copy(update={
+        "categoryTree": chain_dict,
+    })
+    return ResponseEnvelope(status="success", data=payload, message="분실물 등록이 완료되었습니다.")
+
+# 내 분실물 목록 조회
+@router.get("/report/list",
+    summary="내가 등록한 분실물 목록 조회",
+    response_model=ResponseEnvelope[list[UserItemResponse]]
+)
+def readMyItems(
+    db: Session = Depends(getDb),
+    userId: int = Depends(getCurrentUser)
+):
+    items = getItemsByUserId(userId, db)
+
+    result = []
+    for it in items:
+        base = UserItemResponse.model_validate(it)  # from_attributes 켜짐
+        chain = _get_category_chain_dict(db, it.categoryId)
+        path = _chain_to_path(chain)
+        result.append(base.model_copy(update={
+            "categoryTree": chain
+        }))
+    return ResponseEnvelope(
+        status="success",
+        data=result,
+        message="내 분실물 목록 조회",
     )
 
 
-# 내 분실물 목록 조회
-@router.get("/report/list", 
-            summary="내가 등록한 분실물 목록 조회",
-            response_model=ResponseEnvelope[list[UserItemResponse]]
-            )
-def readMyItems(
-  db: Session = Depends(getDb),
-  userId: int = Depends(getCurrentUser)
-):
-  items=getItemsByUserId(userId, db)
-  
-  return ResponseEnvelope(
-        status="success",
-          data=items,
-          message="내 분실물 목록 조회",
-      )
-
-
-
 # 내 분실물 상세 조회
+# app/lost_reports/router.py - 상세조회 교체본
 @router.get(
     "/report/{item_id}",
     response_model=ResponseEnvelope[UserItemResponse],
@@ -86,14 +118,26 @@ def readItemById(
     db: Session = Depends(getDb),
     userId: int = Depends(getCurrentUser)
 ):
-    itme=getItemById(item_id, userId, db)
-    # service 레이어에서 권한검사 포함
+    # 1) 서비스에서 권한검사 포함 조회
+    item = getItemById(item_id, userId, db)
+
+    # 2) ORM -> 응답모델 직렬화
+    base = UserItemResponse.model_validate(item, from_attributes=True)
+
+    # 3) 부모 카테고리 체인 계산 후 주입
+    chain = _get_category_chain_dict(db, item.categoryId)  # categoryId는 모델에 존재
+    payload = base.model_copy(update={"categoryTree": chain})
+
     return ResponseEnvelope(
         status="success",
-          data=itme,
-          message=f"내 {item_id}분실물 상세 조회",
-      )
+        data=payload,
+        message=f"내 {item_id}분실물 상세 조회",
+    )
 
+
+
+# app/item/router.py (updateItemById 교체)
+# app/lost_reports/router.py (updateItemById 교체)
 
 @router.put(
     "/report/update/{item_id}",
@@ -106,12 +150,29 @@ def updateItemById(
     db: Session = Depends(getDb),
     userId: int = Depends(getCurrentUser),
 ):
-    payload = updateItem(item_id, userId, itemData, db)
+    # 1) 수정 실행
+    _ = updateItem(item_id, userId, itemData, db)  # 반환값 안 써도 됨
+
+    # 2) 갱신된 ORM 다시 조회해서 확실한 categoryId 확보
+    updated = getItemById(item_id, userId, db)
+
+    # 3) 응답 모델로 직렬화
+    base = UpdateItemResponse.model_validate(updated, from_attributes=True)
+
+    # 4) 부모 카테고리 체인/경로 계산
+    chain = _get_category_chain_dict(db, updated.categoryId)
+
+    enriched = base.model_copy(update={
+        "categoryTree": chain
+    })
     return {
         "status": "success",
-        "data": payload,
+        "data": enriched,
         "message": f"{item_id}번 분실물이 성공적으로 수정되었습니다."
     }
+
+
+# app/item/router.py (deleteItemById 그대로 두되, 필요시 메시지만 수정)
 
 @router.delete(
     "/report/delete/{item_id}",
@@ -129,6 +190,10 @@ def deleteItemById(
         "data": payload,
         "message": f"{item_id}번 분실물이 성공적으로 삭제되었습니다."
     }
+
+
+
+
 
 # 분실물 수령 요청
 @router.post(
