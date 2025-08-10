@@ -1,3 +1,6 @@
+import 'package:client/core/services/api/api_items.dart';
+import 'package:client/core/services/api/api_pickup.dart';
+import 'package:client/models/item_model.dart';
 import 'package:client/organisms/modals/two_button_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:client/templates/pickup/pickup_tracking_page_template.dart';
@@ -13,6 +16,12 @@ class PickupTrackingPage extends StatefulWidget {
 class _PickupTrackingPageState extends State<PickupTrackingPage> {
   double _progress = 0.3; // 진행률 (0.0 ~ 1.0)
   final double _scale = 1.0; // 드래그에 따른 크기 변화
+  ItemModel? _itemData;
+  bool _isLoading = true;
+  String? _errorMessage;
+  Map<String, dynamic>? _args;
+  final ApiItems _apiItems = ApiItems();
+  final ApiPickup _apiPickup = ApiPickup();
 
   // 로봇과 스팟 위치 (실제로는 API에서 받아올 데이터)
   final Offset _robotPosition = Offset(0.3, 0.6); // 화면의 30%, 60% 위치
@@ -23,7 +32,7 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
     return PickupTrackingPageTemplate(
       estimatedTime: "15",
       robotLocation: "서울특별시 강남구 테헤란로 123",
-      itemName: "아이폰 15 Pro Max",
+      itemName: _itemData?.title ?? '',
 
       // 이벤트 핸들러들
       onBackPressed: () => Navigator.pop(context),
@@ -38,13 +47,53 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
     );
   }
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      setState(() {
+        _args =
+            ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+        print('🔍 ItemDetailPage - _args: $_args');
+      });
+      _loadItemDetail();
+    });
+  }
+
+  void _loadItemDetail() async {
+    try {
+      // arguments에서 itemId 가져오기
+      final int itemId = _args?['itemId'] ?? -1;
+      print('🔍 ItemDetailPage - itemId: $itemId');
+
+      if (itemId == -1) {
+        setState(() {
+          _errorMessage = '올바르지 않은 아이템 ID입니다.';
+          _isLoading = false;
+        });
+        return;
+      }
+
+      final itemData = await _apiItems.getItemDetail(itemId);
+      setState(() {
+        _itemData = itemData;
+        _isLoading = false;
+      });
+    } catch (e) {
+      setState(() {
+        _errorMessage = '데이터를 불러오는데 실패했습니다: $e';
+        _isLoading = false;
+      });
+    }
+  }
+
   // onMapTap
   void _onMapTap() {
     print('지도 탭됨');
   }
 
   // 수령 완료
-  void _onPickupCompleted() {
+  void _onPickupCompleted() async {
     print('물건 수령 신청!');
     // 본인확인 모달 표시
     showDialog(
@@ -59,8 +108,10 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
       },
     );
 
-    // 3초후 모달 닫기
-    Future.delayed(const Duration(seconds: 3), () {
+    final isSuccess = await _apiPickup.pickupItem(_args?['itemId'] ?? -1);
+
+    if (isSuccess) {
+      print('수령 신청 성공');
       Navigator.of(context).pop();
       showDialog(
         context: context,
@@ -74,7 +125,9 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
           );
         },
       );
-    });
+    } else {
+      print('수령 신청 실패');
+    }
   }
 
   void _onItemCheckCompleted() {
@@ -90,12 +143,24 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
           },
           leftButtonText: '돌아가기',
           onRightButtonPressed: () {
+            _apiPickup.pickupComplete(_args?['itemId'] ?? -1);
             Navigator.of(context).pop();
+            Navigator.pushNamed(context, '/');
           },
           rightButtonText: '확인',
         );
       },
     );
+  }
+
+  void _onItemCheckComplete() async {
+    final isSuccess = await _apiPickup.pickupComplete(_args?['itemId'] ?? -1);
+    if (isSuccess) {
+      Navigator.of(context).pop();
+      Navigator.pushNamed(context, '/');
+    } else {
+      print('수령 완료 신청 실패');
+    }
   }
 
   void _onItemCheckCancelled() {

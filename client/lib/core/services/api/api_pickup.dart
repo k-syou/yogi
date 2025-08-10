@@ -4,14 +4,14 @@ import 'package:client/core/services/api_service.dart';
 class ApiPickup {
   final ApiService _apiService = ApiService();
 
-  Future<void> pickupItem(int itemId) async {
+  Future<bool> pickupItem(int itemId) async {
     final response = await _apiService.post(
       ApiEndpoints.itemPickup.replaceAll('{itemId}', itemId.toString()),
     );
     if (response.statusCode == 200) {
-      return;
+      return true;
     } else {
-      throw Exception('Failed to pickup item');
+      return false;
     }
   }
 
@@ -26,14 +26,14 @@ class ApiPickup {
     }
   }
 
-  Future<void> pickupComplete(int itemId) async {
+  Future<bool> pickupComplete(int itemId) async {
     final response = await _apiService.post(
       ApiEndpoints.itemPickupComplete.replaceAll('{itemId}', itemId.toString()),
     );
     if (response.statusCode == 200) {
-      return;
+      return true;
     } else {
-      throw Exception('Failed to complete pickup');
+      return false;
     }
   }
 }

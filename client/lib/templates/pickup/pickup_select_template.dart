@@ -14,6 +14,7 @@ class PickupSelectTemplate extends StatelessWidget {
   final Function(int) onSpotSelected;
   final VoidCallback? onConfirmPressed;
   final String confirmButtonText;
+  final Offset robotPosition;
 
   const PickupSelectTemplate({
     super.key,
@@ -24,6 +25,7 @@ class PickupSelectTemplate extends StatelessWidget {
     required this.onSpotSelected,
     this.onConfirmPressed,
     this.confirmButtonText = "요기와 만나기",
+    this.robotPosition = const Offset(0.5, 0.2),
   });
 
   @override
@@ -51,6 +53,7 @@ class PickupSelectTemplate extends StatelessWidget {
                       spots: spots,
                       selectedSpotIndex: selectedSpotIndex,
                       onSpotSelected: onSpotSelected,
+                      robotPosition: robotPosition,
                     ),
                   ),
 

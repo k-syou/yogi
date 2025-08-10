@@ -29,10 +29,10 @@ class ApiEndpoints {
   static const String reportItemUpdate = '/item/report/update/{itemId}';
   static const String reportItemDelete = '/item/report/delete/{itemId}';
 
-  static const String itemPickup = '/item/my/pickup/claim/{itemId}';
-  static const String itemPickupCancel = '/item/my/pickup/cancel/{itemId}';
-  static const String itemPickupFailure = '/item/my/pickup/failure';
-  static const String itemPickupComplete = '/item/my/pickup/complete/{itemId}';
+  static const String itemPickup = '/my/pickup/claim/{itemId}';
+  static const String itemPickupCancel = '/my/pickup/cancel/{itemId}';
+  static const String itemPickupFailure = '/my/pickup/failure';
+  static const String itemPickupComplete = '/my/pickup/complete/{itemId}';
 
   // robot
   static const String robotLocation = '/robot/location';

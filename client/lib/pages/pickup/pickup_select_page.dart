@@ -10,34 +10,49 @@ class PickupSelectPage extends StatefulWidget {
 
 class _PickupSelectPageState extends State<PickupSelectPage> {
   int? selectedSpotIndex;
+  Map<String, dynamic>? _args;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      setState(() {
+        _args =
+            ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+        print('🔍 ItemDetailPage - _args: $_args');
+      });
+    });
+  }
 
   // 임시 스팟 데이터
   final List<Map<String, dynamic>> spots = [
     {
       'name': '스팟 A',
-      'address': '서울시 강남구 테헤란로 123',
+      'address': '서울 멀티캠퍼스',
       'time': 5,
       'position': const Offset(0.2, 0.3),
     },
     {
       'name': '스팟 B',
-      'address': '서울시 강남구 역삼동 456',
+      'address': '서울 멀티캠퍼스',
       'time': 8,
       'position': const Offset(0.7, 0.4),
     },
     {
       'name': '스팟 C',
-      'address': '서울시 강남구 삼성동 789',
+      'address': '서울 멀티캠퍼스',
       'time': 12,
       'position': const Offset(0.3, 0.7),
     },
     {
       'name': '스팟 D',
-      'address': '서울시 강남구 청담동 321',
+      'address': '서울 멀티캠퍼스',
       'time': 15,
       'position': const Offset(0.8, 0.8),
     },
   ];
+
+  final Offset robotPosition = const Offset(0.5, 0.2);
 
   void _onSpotSelected(int index) {
     setState(() {
@@ -47,15 +62,21 @@ class _PickupSelectPageState extends State<PickupSelectPage> {
 
   void _onConfirmPressed() {
     // 다음 페이지로 이동하는 로직 (현재는 로그만 출력)
-    print('=== 수령하기 페이지 이동 로그 ===');
-    print('선택된 스팟: ${spots[selectedSpotIndex!]['name']}');
-    print('스팟 주소: ${spots[selectedSpotIndex!]['address']}');
-    print('소요 시간: ${spots[selectedSpotIndex!]['time']}분');
-    print('다음 페이지로 이동 예정...');
-    print('================================');
+    // print('=== 수령하기 페이지 이동 로그 ===');
+    // print('선택된 스팟: ${spots[selectedSpotIndex!]['name']}');
+    // print('스팟 주소: ${spots[selectedSpotIndex!]['address']}');
+    // print('소요 시간: ${spots[selectedSpotIndex!]['time']}분');
+    // print('다음 페이지로 이동 예정...');
+    // print('================================');
 
-    // TODO: 다음 페이지로 이동하는 코드 추가 예정
-    // Navigator.pushNamed(context, '/next-page');
+    Navigator.pushNamed(
+      context,
+      '/pickup-tracking',
+      arguments: {
+        'spot': spots[selectedSpotIndex!],
+        'itemId': _args?['itemId'],
+      },
+    );
   }
 
   @override
@@ -67,6 +88,7 @@ class _PickupSelectPageState extends State<PickupSelectPage> {
       selectedSpotIndex: selectedSpotIndex,
       onSpotSelected: _onSpotSelected,
       onConfirmPressed: selectedSpotIndex != null ? _onConfirmPressed : null,
+      robotPosition: robotPosition,
     );
   }
 }
