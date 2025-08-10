@@ -1,54 +1,73 @@
 # app/item/schema.py
 
-from pydantic import BaseModel
-from datetime import datetime
-from typing import Optional
+from pydantic import BaseModel, Field, ConfigDict, field_validator
+from datetime import date
+from typing import Optional, List
+
+
+# 내 분실물 등록
+class UserItemCreate(BaseModel):
+    description: Optional[str] = None
+    categoryId: int  # leaf만 받기
+    colorId: Optional[List[int]] = None
+    lostItemImg: Optional[str] = None
+
+class CategoryNode(BaseModel):
+    id: int
+    title: str
+    children: List["CategoryNode"] = Field(default_factory=list)
+    model_config = ConfigDict(from_attributes=True)
+
+CategoryNode.update_forward_refs()
+
+# 분실물 등록 응답
+class UserItemResponse(BaseModel):
+    id: int
+    description: Optional[str]
+    colorId: Optional[List[int]]
+    lostItemImg: Optional[str]
+    categoryTree: Optional[CategoryNode] = None
+    status: str
+    createdAt: date   # <- date 유지
+    userId: int
+    model_config = ConfigDict(from_attributes=True)
+
+    # datetime -> date 변환
+    @field_validator("createdAt", mode="before")
+    @classmethod
+    def _to_date(cls, v):
+        if isinstance(v, date):
+            return v.date()
+        return v
 
 
 # 내 분실물 수정
 # 'UserItemUpdate'는 사용자가 자신의 분실물을 수정할 때 사용하는 스키마`
 class UserItemUpdate(BaseModel):
   description: Optional[str] = None
-  categoryId: int
-  colorId: int
-  imageUrl: Optional[str] = None
+  categoryId: Optional[int] = None
+  colorId: Optional[List[int]] = None
+  lostItemImg: Optional[str] = None
 
-# 내 분실물 등록
-# 'UserItemCreate'는 사용자가 분실물을 등록할 때 사용하는 스키마`
-class UserItemCreate(BaseModel):
-  description: Optional[str] = None
-  categoryId: int
-  colorId: int
-  imageUrl: Optional[str] = None
-  
-  class Config:
-        orm_mode = True
-        
-# 내 분실물 조회 응답
-# 'UserItemResponse'는 사용자가 자신의 분실물을 조회할 때 사용하는 스키
-class UserItemResponse(BaseModel):
-  id: int
-  description: Optional[str] = None
-  categoryId: int
-  colorId: int
-  imageUrl: Optional[str] = None
-  # status: str
-  # userId: Optional[int] = None
-
-  class Config:
-      from_attributes = True
-  
-
-# 분실물 수정 응답
+# 내 분실물 수정
 class UpdateItemResponse(BaseModel):
-    id: int
     description: Optional[str] = None
-    categoryId: int
-    colorId: int
-    imageUrl: Optional[str] = None
+    colorId: Optional[List[int]] = None
+    lostItemImg: Optional[str] = None
+    categoryTree: Optional[CategoryNode] = None
+    status: str
+    createdAt: date   # <- date 유지
+    userId: int
+    model_config = ConfigDict(from_attributes=True)
 
-    class Config:
-      from_attributes = True
+    # datetime -> date 변환
+    @field_validator("createdAt", mode="before")
+    @classmethod
+    def _to_date(cls, v):
+        if isinstance(v, date):
+            return v.date()
+        return v
+    
 
 # 분실물 삭제 응답
 class DeleteItemResponse(BaseModel):

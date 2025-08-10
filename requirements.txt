@@ -12,6 +12,7 @@ python-jose==3.3.0
 Authlib==1.6.1
 itsdangerous==2.2.0
 httpx==0.28.1
+websockets
 # SQLite
 # PostgreSQL 
 psycopg2-binary==2.9.9

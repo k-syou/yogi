@@ -16,6 +16,9 @@ from app.auth.utils import getCurrentUser
 from fastapi.staticfiles import StaticFiles
 from fastapi.openapi.docs import get_swagger_ui_html
 
+##### 하드웨어를 위한 코드
+from fastapi.middleware.cors import CORSMiddleware
+
 # main.py 파일 위치를 기준으로 프로젝트 루트(static 폴더가 있는 위치)를 찾습니다.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -95,9 +98,7 @@ from app.database.init_db import initDb
 from app.admin import router as adminRouter
 from app.recommend_search.router import router as recommendSearchRouter
 from app.color.router import router as colorRouter
-from app.hardware.router import router as hardwareRouter
 from app.category.router import router as categoryRouter
-from scripts.hardware_test import router as hardWareRouter
 from uuid import uuid4
 from app.search.router import router as searchRouter
 
@@ -109,7 +110,13 @@ def health_check():
 # DB 초기화.
 initDb()
 
-app.add_middleware(SessionMiddleware, secret_key=os.getenv("SESSION_SECRET_KEY", "secret"))
+# 세션 미들웨어
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=os.getenv("SESSION_SECRET_KEY", "secret")
+)
+
+
 
 # 라우터 등록
 app.include_router(authRouter)
@@ -120,6 +127,4 @@ app.include_router(adminRouter.router)
 app.include_router(recommendSearchRouter)
 app.include_router(colorRouter)
 app.include_router(categoryRouter)
-app.include_router(hardWareRouter)
 app.include_router(searchRouter)
-app.include_router(hardwareRouter)
