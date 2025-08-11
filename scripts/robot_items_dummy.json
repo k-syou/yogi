@@ -5,7 +5,7 @@
     "colorId": 7,
     "imageUrl": "https://i.namu.wiki/i/TvS5wJ5F1ATi2odk-4neMOVkBpLgzraa6_eAeNek_tUrF1L2YZtT-zmTxurHXEkujWAqXylG7GD-yul92AZYBg.webp",
     "slotId": 4,
-    "status": "보관중",
+    "status": "수령완료",
     "foundLocation": "지하철 역사",
     "registeredDate": "2025-07-19",
     "robotNumber": 101
@@ -60,7 +60,7 @@
     "colorId": 2,
     "imageUrl": "https://www.ekn.kr/mnt/file/202106/2021060801000357700014581.jpg",
     "slotId": 3,
-    "status": "보관중",
+    "status": "수령완료",
     "foundLocation": "카페",
     "registeredDate": "2025-07-14",
     "robotNumber": 106
@@ -71,8 +71,8 @@
     "colorId": 10,
     "imageUrl": "https://newsimg.hankookilbo.com/2016/11/21/201611211018093777_1.jpg",
     "slotId": 2,
-    "status": "보관중",
-    "foundLocation": "버스 정류장",
+    "status": "수령중",
+    "foundLocation": "싸피앞",
     "registeredDate": "2025-07-13",
     "robotNumber": 107
   },
@@ -83,7 +83,7 @@
     "imageUrl": "https://wimg.heraldcorp.com/content/default/2022/03/08/20220308000682_0.jpg",
     "slotId": 5,
     "status": "보관중",
-    "foundLocation": "지하철 역사",
+    "foundLocation": "우리집앞",
     "registeredDate": "2025-07-12",
     "robotNumber": 108
   },
@@ -93,7 +93,7 @@
     "colorId": 11,
     "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReyshcK9hRDXY7Ldt0wTnjUzewCqR8JDDRHw&s",
     "slotId": 7,
-    "status": "보관중",
+    "status": "수령중",
     "foundLocation": "버스 정류장",
     "registeredDate": "2025-07-11",
     "robotNumber": 109
