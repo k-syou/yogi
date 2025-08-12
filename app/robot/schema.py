@@ -27,6 +27,7 @@ class RobotItemResponse(BaseModel):
 class LatestRobotItemResponse(BaseModel):
     id: int
     title: str
+    # status: str
     imageUrl: str
     foundLocation: str
     registeredDate: date

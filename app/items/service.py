@@ -1,22 +1,36 @@
 # app/item/service.py
-
-from sqlalchemy.orm import Session
+from sqlalchemy import case
+from sqlalchemy.orm import Session, joinedload
 from fastapi import HTTPException
 from app.robot.model import Items
 from datetime import datetime,timedelta
 from sqlalchemy.exc import SQLAlchemyError
 from app.robot.schema import CategoryResponse
 
-# 최근 분실물 리스트 (최근 3일 이내)
-  #  현재(UTC) 날짜를 구해 최신순으로 나오도록
+# 최근 분실물 리스트
 def getLatestRobotItems(db: Session, limit: int = 5):
+    # 상태 정렬: 보관중(0) → 수령중(1) → 수령완료(2) → 기타(3)
+    status_order = case(
+        (Items.status == "보관중", 0),
+        (Items.status == "수령중", 1),
+        (Items.status == "수령완료", 2),
+        else_=3
+    )
+
     return (
         db.query(Items)
-          .order_by(Items.registeredDate.desc())
+          .options(
+              joinedload(Items.category),  # 필요없으면 제거
+              joinedload(Items.color)
+          )
+          .order_by(
+              status_order,                 # 1순위: 상태
+              Items.registeredDate.desc(), # 2순위: 최신 등록일
+              Items.id.desc()              # 3순위: 동률 시 최신 id
+          )
           .limit(limit)
           .all()
     )
-
 
 # 전체 리스트
 def getAllRobotItems(db: Session):

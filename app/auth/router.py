@@ -11,7 +11,7 @@ import os
 router = APIRouter(prefix="/api/v1/auth", tags=["Auth"])
 
 def getClient(provider: str):
-    client = getattr(oauth, provider, None)  # ✅ 등록된 인스턴스 직접 사용
+    client = getattr(oauth, provider, None)  #  등록된 인스턴스 직접 사용
     if client is None:
         raise HTTPException(400, "지원하지 않는 소셜 로그인입니다.")
     return client
@@ -30,14 +30,13 @@ async def login(provider: str, request: Request):
 @router.get("/{provider}/callback", name="callback")
 async def callback(provider: str, request: Request, db: Session = Depends(getDb)):
     client = getClient(provider)
-
-    # ✅ 여기서 설정이 유실되지 않도록 등록된 client 인스턴스를 그대로 사용
+    #  여기서 설정이 유실되지 않도록 등록된 client 인스턴스를 그대로 사용
     token = await client.authorize_access_token(request)
 
     if provider == "kakao":
         resp = await client.get("/v2/user/me", token=token)
         raw = resp.json()
-        user_data = getUserInfo("kakao", raw)  # ✅ raw를 넘김
+        user_data = getUserInfo("kakao", raw)  #  raw를 넘김
     else:
         raise HTTPException(400, "지원하지 않는 소셜 로그인입니다.")
 

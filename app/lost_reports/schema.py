@@ -30,6 +30,7 @@ class UserItemResponse(BaseModel):
     status: str
     createdAt: date   # <- date 유지
     userId: int
+    username: Optional[str] = None
     model_config = ConfigDict(from_attributes=True)
 
     # datetime -> date 변환
@@ -58,6 +59,7 @@ class UpdateItemResponse(BaseModel):
     status: str
     createdAt: date   # <- date 유지
     userId: int
+    username: str
     model_config = ConfigDict(from_attributes=True)
 
     # datetime -> date 변환

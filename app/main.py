@@ -15,9 +15,12 @@ from app.all_response import ErrorEnvelope,ErrorDetail,ErrorItem
 from app.auth.utils import getCurrentUser
 from fastapi.staticfiles import StaticFiles
 from fastapi.openapi.docs import get_swagger_ui_html
-
+from collections import namedtuple
 ##### 하드웨어를 위한 코드
 from fastapi.middleware.cors import CORSMiddleware
+from app.database.session import SessionLocal
+from app.user.model import User
+
 
 # main.py 파일 위치를 기준으로 프로젝트 루트(static 폴더가 있는 위치)를 찾습니다.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -55,8 +58,17 @@ async def custom_swagger_ui():
         # swagger_js_url="/static/custom-swagger.js"     # (선택) JS override
     
     )
-# 테스트용으로 getCurrentUser가 항상 1을 리턴하도록 오버라이드
-app.dependency_overrides[getCurrentUser] = lambda: 1
+
+
+# 테스트용 User 객체
+FakeUser = namedtuple("User", ["id", "username"])
+
+def override_get_current_user():
+    return FakeUser(id=1, username="testuser")
+
+app.dependency_overrides[getCurrentUser] = override_get_current_user
+
+
 
 @app.exception_handler(HTTPException)
 async def http_exc_handler(request, exc):

@@ -66,16 +66,17 @@ def _chain_to_path(chain_dict: dict | None) -> str | None:
 def report_lost_item(
     body: UserItemCreate,
     db: Session = Depends(getDb),
-    userId: int = Depends(getCurrentUser),
+    current_user = Depends(getCurrentUser),
 ):
-    report = createItem(body, user_id=userId, db=db)
+    report = createItem(body, user_id=current_user.id, db=db)
 
     base = UserItemResponse.model_validate(report)  # from_attributes 이미 켜져 있음
     chain_dict = _get_category_chain_dict(db, report.categoryId)
-    category_path = _chain_to_path(chain_dict)
 
     payload = base.model_copy(update={
         "categoryTree": chain_dict,
+        "username": current_user.username, 
+        "userId": current_user.id       
     })
     return ResponseEnvelope(status="success", data=payload, message="분실물 등록이 완료되었습니다.")
 
@@ -86,17 +87,18 @@ def report_lost_item(
 )
 def readMyItems(
     db: Session = Depends(getDb),
-    userId: int = Depends(getCurrentUser)
+    current_user = Depends(getCurrentUser)
 ):
-    items = getItemsByUserId(userId, db)
+    items = getItemsByUserId(current_user.id, db)
 
     result = []
     for it in items:
         base = UserItemResponse.model_validate(it)  # from_attributes 켜짐
         chain = _get_category_chain_dict(db, it.categoryId)
-        path = _chain_to_path(chain)
         result.append(base.model_copy(update={
-            "categoryTree": chain
+            "categoryTree": chain,
+            "username": current_user.username,
+            "userId": current_user.id
         }))
     return ResponseEnvelope(
         status="success",
@@ -116,17 +118,21 @@ def readMyItems(
 def readItemById(
     item_id: int,
     db: Session = Depends(getDb),
-    userId: int = Depends(getCurrentUser)
+    current_user = Depends(getCurrentUser)
 ):
     # 1) 서비스에서 권한검사 포함 조회
-    item = getItemById(item_id, userId, db)
+    item = getItemById(item_id, current_user.id, db)
 
     # 2) ORM -> 응답모델 직렬화
     base = UserItemResponse.model_validate(item, from_attributes=True)
 
     # 3) 부모 카테고리 체인 계산 후 주입
     chain = _get_category_chain_dict(db, item.categoryId)  # categoryId는 모델에 존재
-    payload = base.model_copy(update={"categoryTree": chain})
+    payload = base.model_copy(update={
+        "categoryTree": chain,
+        "username": current_user.username,
+        "userId": current_user.id
+    })
 
     return ResponseEnvelope(
         status="success",
@@ -148,13 +154,13 @@ def updateItemById(
     item_id: int,
     itemData: UserItemUpdate,
     db: Session = Depends(getDb),
-    userId: int = Depends(getCurrentUser),
+    current_user = Depends(getCurrentUser)
 ):
     # 1) 수정 실행
-    _ = updateItem(item_id, userId, itemData, db)  # 반환값 안 써도 됨
+    _ = updateItem(item_id, current_user.id, current_user.username, itemData, db)  # 반환값 안 써도 됨
 
     # 2) 갱신된 ORM 다시 조회해서 확실한 categoryId 확보
-    updated = getItemById(item_id, userId, db)
+    updated = getItemById(item_id, current_user.id, current_user.username, db)
 
     # 3) 응답 모델로 직렬화
     base = UpdateItemResponse.model_validate(updated, from_attributes=True)
@@ -163,7 +169,9 @@ def updateItemById(
     chain = _get_category_chain_dict(db, updated.categoryId)
 
     enriched = base.model_copy(update={
-        "categoryTree": chain
+        "categoryTree": chain,
+        "username": current_user.username,
+        "userId": current_user.id
     })
     return {
         "status": "success",
@@ -182,9 +190,9 @@ def updateItemById(
 def deleteItemById(
     item_id: int,
     db: Session = Depends(getDb),
-    userId: int = Depends(getCurrentUser),
+    current_user = Depends(getCurrentUser)
 ):
-    payload = deleteItem(item_id, userId, db)
+    payload = deleteItem(item_id, current_user.id, db)
     return {
         "status": "success",
         "data": payload,
@@ -193,60 +201,41 @@ def deleteItemById(
 
 
 
-
-
 # 분실물 수령 요청
-@router.post(
-    "/pickup/claim/{item_id}",
+@router.post("/pickup/claim/{item_id}",
     response_model=ResponseEnvelope[ClaimRequestResponse],
-    summary="분실물 수령 요청",
-)
+    summary="분실물 수령 요청")
 def claimItem(
     item_id: int,
     db: Session = Depends(getDb),
-    # userId: int = Depends(getCurrentUser),
+    current_user = Depends(getCurrentUser)  # 토큰 필수
 ):
-    # payload = requestClaim(item_id, userId, db)
-    payload = requestClaim(item_id, db)
-    return {
-        "status": "success",
-        "data": payload,
-        "message": f"{item_id}번 분실물에 수령 요청을 보냈습니다."
-    }
+    payload = requestClaim(item_id, db)     # 서비스는 그대로
+    return {"status": "success", "data": payload,
+            "message": f"{item_id}번 분실물에 수령 요청을 보냈습니다."}
 
-# 분실물 수령 요청 취소
-@router.post(
-    "/pickup/cancel/{item_id}",
+# 취소
+@router.post("/pickup/cancel/{item_id}",
     response_model=ResponseEnvelope[CancelClaimResponse],
-    summary="분실물 수령 요청 취소",
-)
+    summary="분실물 수령 요청 취소")
 def cancelItem(
     item_id: int,
     db: Session = Depends(getDb),
-    # userId: int = Depends(getCurrentUser),
+    current_user = Depends(getCurrentUser)  # 토큰 필수
 ):
-    # payload = cancelClaim(item_id, userId, db)
-    payload = cancelClaim(item_id, db)
-    return {
-        "status": "success",
-        "data": payload,
-        "message": f"{item_id}번 분실물 수령 요청이 취소되었습니다."
-    }
+    payload = cancelClaim(item_id, db)      # 한 번만 호출!
+    return {"status": "success", "data": payload,
+            "message": f"{item_id}번 분실물 수령 요청이 취소되었습니다."}
 
-@router.post(
-    "/pickup/complete/{item_id}",
+# 완료
+@router.post("/pickup/complete/{item_id}",
     response_model=ResponseEnvelope[CompleteClaimResponse],
-    summary="분실물 수령 완료",
-)
+    summary="분실물 수령 완료")
 def completeItem(
     item_id: int,
     db: Session = Depends(getDb),
-    # userId: int = Depends(getCurrentUser),
+    current_user = Depends(getCurrentUser)  # 토큰 필수
 ):
-    # payload = completeClaim(item_id, userId, db)
-    payload = completeClaim(item_id, db)
-    return {
-        "status": "success",
-        "data": payload,
-        "message": f"{item_id}번 분실물이 성공적으로 수령 완료되었습니다."
-    }
+    payload = completeClaim(item_id, db)    # 한 번만 호출!
+    return {"status": "success", "data": payload,
+            "message": f"{item_id}번 분실물이 성공적으로 수령 완료되었습니다."}
