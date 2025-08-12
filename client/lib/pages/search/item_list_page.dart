@@ -1,7 +1,3 @@
-import 'package:client/atoms/buttons/main_button.dart';
-import 'package:client/core/constants/app_colors.dart';
-import 'package:client/core/constants/app_text_style.dart';
-import 'package:client/core/constants/image_paths.dart';
 import 'package:client/core/providers/search_provider.dart';
 import 'package:client/core/services/api/api_items.dart';
 import 'package:client/models/item_model.dart';

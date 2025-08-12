@@ -1,6 +1,7 @@
 import 'package:client/atoms/buttons/main_button.dart';
 import 'package:client/core/constants/app_colors.dart';
 import 'package:client/core/constants/app_text_style.dart';
+import 'package:client/core/utils/color_utils.dart';
 import 'package:flutter/material.dart';
 
 class ItemCard extends StatelessWidget {
@@ -83,12 +84,50 @@ class ItemCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: 12),
-          if (imageUrl.contains("http"))
-            Image.network(imageUrl, width: 120)
-          else
-            Image.asset(imageUrl, width: 120),
+          ImageBox(imageUrl: imageUrl, status: status),
         ],
       ),
     );
+  }
+}
+
+class ImageBox extends StatelessWidget {
+  const ImageBox({super.key, required this.imageUrl, required this.status});
+
+  final String imageUrl;
+  final String status;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool shouldShowOverlay = status == "수령중" || status == "수령완료";
+
+    Widget imageWidget = imageUrl.contains("http")
+        ? Image.network(imageUrl, width: 120)
+        : Image.asset(imageUrl, width: 120);
+
+    if (shouldShowOverlay) {
+      return Stack(
+        alignment: Alignment.center,
+        children: [
+          imageWidget,
+          Container(
+            width: 120,
+            height: 120,
+            decoration: BoxDecoration(
+              color: withOpacityValue(AppColors.black, 0.3),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Center(
+              child: Text(
+                status,
+                style: AppTextStyle.bold_14(color: AppColors.white),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return imageWidget;
   }
 }

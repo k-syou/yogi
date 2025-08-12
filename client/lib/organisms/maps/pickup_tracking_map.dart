@@ -29,53 +29,16 @@ class PickupTrackingMap extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.gray_3,
           image: DecorationImage(
-            image: AssetImage('assets/images/map_background.png'), // 임의의 지도 이미지
+            image: AssetImage('assets/images/large_map.png'), // 임의의 지도 이미지
             fit: BoxFit.cover,
           ),
         ),
         child: Stack(
           children: [
-            // 연결선 (로봇과 스팟 사이)
-            CustomPaint(
-              size: Size.infinite,
-              painter: ConnectionLinePainter(
-                robotPosition: robotPosition,
-                spotPosition: spotPosition,
-                progress: progress,
-              ),
-            ),
-
-            // 스팟 위치 (목적지)
-            MapSpot(label: "스팟", isSelected: true, position: spotPosition),
-
             // 로봇 위치 (현재 위치)
-            RobotPosition(position: robotPosition),
-
-            // 진행률에 따른 로봇 위치 (게이지와 연동)
-            Positioned(
-              left:
-                  robotPosition.dx +
-                  (spotPosition.dx - robotPosition.dx) * progress,
-              top:
-                  robotPosition.dy +
-                  (spotPosition.dy - robotPosition.dy) * progress,
-              child: Transform.scale(
-                scale: scale,
-                child: Container(
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary_1,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.white, width: 2),
-                  ),
-                  child: Icon(
-                    Icons.smart_toy,
-                    size: 16,
-                    color: AppColors.white,
-                  ),
-                ),
-              ),
+            RobotPosition(
+              position: robotPosition,
+              imagePath: "assets/images/map_yogi.png",
             ),
           ],
         ),

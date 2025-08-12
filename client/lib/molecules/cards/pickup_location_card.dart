@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class PickupLocationCard extends StatelessWidget {
   final String title;
-  final IconData icon;
+  final Widget icon;
   final VoidCallback? onTap;
 
   const PickupLocationCard({
@@ -27,7 +27,7 @@ class PickupLocationCard extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 24, color: AppColors.black),
+            icon,
             const SizedBox(width: 4),
             Text(title, style: AppTextStyle.regular_12(color: AppColors.black)),
           ],

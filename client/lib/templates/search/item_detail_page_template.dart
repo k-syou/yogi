@@ -11,6 +11,7 @@ class ItemDetailPageTemplate extends StatelessWidget {
   final List<Map<String, dynamic>> pickupOptions;
   final VoidCallback? onBackPressed;
   final VoidCallback? onRequestPickup;
+  final List<Map<String, dynamic>> spots;
 
   const ItemDetailPageTemplate({
     super.key,
@@ -22,6 +23,7 @@ class ItemDetailPageTemplate extends StatelessWidget {
     required this.pickupOptions,
     this.onBackPressed,
     this.onRequestPickup,
+    required this.spots,
   });
 
   @override
@@ -48,6 +50,7 @@ class ItemDetailPageTemplate extends StatelessWidget {
         pickupLocation: pickupLocation,
         pickupOptions: pickupOptions,
         onRequestPickup: onRequestPickup,
+        spots: spots,
       ),
     );
   }

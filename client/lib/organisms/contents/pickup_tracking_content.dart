@@ -44,7 +44,7 @@ class PickupTrackingContent extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text("소요시간", style: AppTextStyle.bodySmall()),
-                  Text("$estimatedTime분", style: AppTextStyle.title()),
+                  Text(estimatedTime, style: AppTextStyle.title()),
                 ],
               ),
             ],

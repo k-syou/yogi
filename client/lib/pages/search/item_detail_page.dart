@@ -18,6 +18,45 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
   String? _errorMessage;
   Map<String, dynamic>? _args;
 
+  List<Map<String, dynamic>> spots = [
+    {
+      'x': 255,
+      'y': 200,
+      'name': '스팟 1',
+      'image': 'assets/images/default_spot.png',
+    },
+    {
+      'x': 100,
+      'y': 240,
+      'name': '스팟 2',
+      'image': 'assets/images/default_spot.png',
+    },
+    {
+      'x': 110,
+      'y': 70,
+      'name': '스팟 3',
+      'image': 'assets/images/default_spot.png',
+    },
+    {
+      'x': 20,
+      'y': 150,
+      'name': '스팟 4',
+      'image': 'assets/images/default_spot.png',
+    },
+    {
+      'x': 275,
+      'y': 120,
+      'name': '스팟 5',
+      'image': 'assets/images/default_spot.png',
+    },
+    {
+      'x': 230,
+      'y': 230,
+      'name': '요기',
+      'image': 'assets/images/sitting_yogi.png',
+    },
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -131,8 +170,14 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
     final String pickupLocation = _itemData!.foundLocation;
 
     final List<Map<String, dynamic>> pickupOptions = [
-      {'title': '요기와 만나는 수령 스팟', 'icon': Icons.location_on},
-      {'title': '전달 로봇 요기', 'icon': Icons.smart_toy},
+      {
+        'title': '요기와 만나는 수령 스팟',
+        'icon': Image.asset("assets/images/default_spot.png", height: 24),
+      },
+      {
+        'title': '전달 로봇 요기',
+        'icon': Image.asset("assets/images/sitting_yogi.png", width: 24),
+      },
     ];
 
     return ItemDetailPageTemplate(
@@ -144,6 +189,7 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
       pickupOptions: pickupOptions,
       onBackPressed: () => _onBackPressed(context),
       onRequestPickup: _onRequestPickup,
+      spots: spots,
     );
   }
 }

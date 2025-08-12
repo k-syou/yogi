@@ -10,14 +10,14 @@ class MapContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: width ?? double.infinity,
       height: height,
-      decoration: BoxDecoration(
-        color: AppColors.gray_3,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.black, width: 1),
-      ),
+      // decoration: BoxDecoration(
+      //   color: AppColors.gray_3,
+      //   borderRadius: BorderRadius.circular(12),
+      //   border: Border.all(color: AppColors.black, width: 1),
+      // ),
       child: child,
     );
   }

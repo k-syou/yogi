@@ -27,7 +27,7 @@ class _DraggableBottomSheetTemplateState
   late Animation<double> _slideAnimation;
   late Animation<double> _imageScaleAnimation;
 
-  bool _isExpanded = false;
+  bool _isExpanded = true; // 기본적으로 확장된 상태
 
   // 드래그 관련 변수
   double _dragStartY = 0;
@@ -50,8 +50,8 @@ class _DraggableBottomSheetTemplateState
 
     _slideAnimation =
         Tween<double>(
-          begin: 0.2, // 초기 상태에서 20% 표시
-          end: 0.95, // 최대 95%까지 확장
+          begin: 0.1, // 초기 상태에서 20% 표시 (기본적으로 축소된 상태)
+          end: 1.0, // 최대 100%까지 확장
         ).animate(
           CurvedAnimation(
             parent: _animationController,
@@ -62,7 +62,8 @@ class _DraggableBottomSheetTemplateState
     _imageScaleAnimation =
         Tween<double>(
           begin: 1.0,
-          end: 0.4, // 이미지가 거의 보이지 않을 정도로 축소
+          // end: 0.4, // 이미지가 거의 보이지 않을 정도로 축소
+          end: 1,
         ).animate(
           CurvedAnimation(
             parent: _imageAnimationController,
@@ -70,9 +71,9 @@ class _DraggableBottomSheetTemplateState
           ),
         );
 
-    // 초기 상태 설정 (20% 표시)
-    _animationController.value = 0.0;
-    _imageAnimationController.value = 0.0;
+    // 초기 상태 설정 (100% 표시 - 기본적으로 확장된 상태)
+    _animationController.value = 1.0;
+    _imageAnimationController.value = 1.0;
   }
 
   @override
@@ -88,9 +89,11 @@ class _DraggableBottomSheetTemplateState
     });
 
     if (_isExpanded) {
+      // 확장된 상태 (100%)
       _animationController.forward();
       _imageAnimationController.forward();
     } else {
+      // 축소된 상태 (20%)
       _animationController.reverse();
       _imageAnimationController.reverse();
     }
@@ -115,14 +118,17 @@ class _DraggableBottomSheetTemplateState
     double dragDistance = _currentDragY - _dragStartY;
     double screenHeight = MediaQuery.of(context).size.height;
 
-    if (dragDistance < 0) {
-      // 위로 드래그 (확장)
-      double progress = (-dragDistance / (screenHeight * 0.3)).clamp(0.0, 1.0);
+    if (dragDistance > 0) {
+      // 아래로 드래그 (축소)
+      double progress = (1.0 - (dragDistance / (screenHeight * 0.3))).clamp(
+        0.0,
+        1.0,
+      );
       _animationController.value = progress;
       _imageAnimationController.value = progress;
     } else {
-      // 아래로 드래그 (축소)
-      double progress = (1.0 - (dragDistance / (screenHeight * 0.2))).clamp(
+      // 위로 드래그 (확장)
+      double progress = (1.0 + (-dragDistance / (screenHeight * 0.3))).clamp(
         0.0,
         1.0,
       );
@@ -146,10 +152,10 @@ class _DraggableBottomSheetTemplateState
 
     if (velocity.abs() > 500) {
       // 빠른 드래그의 경우 속도로 판단
-      shouldExpand = velocity < 0;
+      shouldExpand = velocity < 0; // 위로 빠르게 드래그하면 확장
     } else {
       // 느린 드래그의 경우 거리로 판단
-      shouldExpand = dragDistance < -50;
+      shouldExpand = dragDistance < -50; // 위로 50px 이상 드래그하면 확장
     }
 
     if (shouldExpand && !_isExpanded) {
@@ -159,10 +165,10 @@ class _DraggableBottomSheetTemplateState
     } else {
       // 현재 상태 유지, 애니메이션 복원
       if (_isExpanded) {
-        _animationController.forward();
+        _animationController.forward(); // 확장된 상태 (100%)
         _imageAnimationController.forward();
       } else {
-        _animationController.reverse();
+        _animationController.reverse(); // 축소된 상태 (20%)
         _imageAnimationController.reverse();
       }
     }

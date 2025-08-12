@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:client/atoms/containers/map_container.dart';
-import 'package:client/atoms/markers/map_spot.dart';
 import 'package:client/atoms/markers/robot_position.dart';
-import 'package:client/core/constants/app_colors.dart';
 
 class MapSection extends StatelessWidget {
   final List<Map<String, dynamic>> spots;
@@ -24,34 +22,30 @@ class MapSection extends StatelessWidget {
       child: Stack(
         children: [
           // Map Background (임시)
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: BoxDecoration(
-              color: AppColors.gray_3,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Center(
-              child: Icon(Icons.map, size: 48, color: AppColors.gray_1),
-            ),
-          ),
-
-          // Robot Position
-          RobotPosition(position: robotPosition),
+          Image.asset("assets/images/small_map.png"),
 
           // Spots
           ...spots.asMap().entries.map((entry) {
-            final index = entry.key;
-            final spot = entry.value;
-            final isSelected = selectedSpotIndex == index;
-
-            return MapSpot(
-              label: spot['name'].split(' ').last,
-              isSelected: isSelected,
-              position: spot['position'],
-              onTap: () => onSpotSelected(index),
+            final isSelected = entry.key == selectedSpotIndex;
+            double opacity = 0.5;
+            String imagePath = entry.value['image'];
+            if (isSelected) {
+              opacity = 1;
+            }
+            return Positioned(
+              left: entry.value['x'].toDouble(),
+              top: entry.value['y'].toDouble(),
+              child: GestureDetector(
+                onTap: () => onSpotSelected(entry.key),
+                child: Opacity(
+                  opacity: opacity,
+                  child: Image.asset(imagePath, height: 48),
+                ),
+              ),
             );
           }),
+          // Robot Position
+          RobotPosition(position: robotPosition),
         ],
       ),
     );

@@ -14,7 +14,7 @@ class PickupTrackingPage extends StatefulWidget {
 }
 
 class _PickupTrackingPageState extends State<PickupTrackingPage> {
-  double _progress = 0.3; // 진행률 (0.0 ~ 1.0)
+  double _progress = 1.6; // 진행률 (0.0 ~ 1.0)
   final double _scale = 1.0; // 드래그에 따른 크기 변화
   ItemModel? _itemData;
   bool _isLoading = true;
@@ -24,14 +24,14 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
   final ApiPickup _apiPickup = ApiPickup();
 
   // 로봇과 스팟 위치 (실제로는 API에서 받아올 데이터)
-  final Offset _robotPosition = Offset(0.3, 0.6); // 화면의 30%, 60% 위치
-  final Offset _spotPosition = Offset(0.7, 0.4); // 화면의 70%, 40% 위치
+  final Offset _robotPosition = Offset(270, 240);
+  final Offset _spotPosition = Offset(270, 270);
 
   @override
   Widget build(BuildContext context) {
     return PickupTrackingPageTemplate(
-      estimatedTime: "15",
-      robotLocation: "서울특별시 강남구 테헤란로 123",
+      estimatedTime: "잠시후 도착",
+      robotLocation: _args?['spot']['name'] ?? '',
       itemName: _itemData?.title ?? '',
 
       // 이벤트 핸들러들

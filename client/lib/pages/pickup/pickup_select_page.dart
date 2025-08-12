@@ -25,34 +25,46 @@ class _PickupSelectPageState extends State<PickupSelectPage> {
   }
 
   // 임시 스팟 데이터
-  final List<Map<String, dynamic>> spots = [
+  List<Map<String, dynamic>> spots = [
     {
-      'name': '스팟 A',
-      'address': '서울 멀티캠퍼스',
-      'time': 5,
-      'position': const Offset(0.2, 0.3),
+      'x': 255,
+      'y': 200,
+      'name': '스팟 1',
+      'image': 'assets/images/default_spot.png',
     },
     {
-      'name': '스팟 B',
-      'address': '서울 멀티캠퍼스',
-      'time': 8,
-      'position': const Offset(0.7, 0.4),
+      'x': 100,
+      'y': 240,
+      'name': '스팟 2',
+      'image': 'assets/images/default_spot.png',
     },
     {
-      'name': '스팟 C',
-      'address': '서울 멀티캠퍼스',
-      'time': 12,
-      'position': const Offset(0.3, 0.7),
+      'x': 110,
+      'y': 70,
+      'name': '스팟 3',
+      'image': 'assets/images/default_spot.png',
     },
     {
-      'name': '스팟 D',
-      'address': '서울 멀티캠퍼스',
-      'time': 15,
-      'position': const Offset(0.8, 0.8),
+      'x': 20,
+      'y': 150,
+      'name': '스팟 4',
+      'image': 'assets/images/default_spot.png',
     },
+    {
+      'x': 275,
+      'y': 120,
+      'name': '스팟 5',
+      'image': 'assets/images/default_spot.png',
+    },
+    // {
+    //   'x': 230,
+    //   'y': 230,
+    //   'name': '요기',
+    //   'image': 'assets/images/sitting_yogi.png',
+    // },
   ];
 
-  final Offset robotPosition = const Offset(0.5, 0.2);
+  final Offset robotPosition = const Offset(210, 220);
 
   void _onSpotSelected(int index) {
     setState(() {

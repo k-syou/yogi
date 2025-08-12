@@ -14,6 +14,7 @@ class ItemDetailContent extends StatelessWidget {
   final String pickupLocation;
   final List<Map<String, dynamic>> pickupOptions;
   final VoidCallback? onRequestPickup;
+  final List<Map<String, dynamic>> spots;
 
   const ItemDetailContent({
     super.key,
@@ -23,6 +24,7 @@ class ItemDetailContent extends StatelessWidget {
     required this.pickupLocation,
     required this.pickupOptions,
     this.onRequestPickup,
+    required this.spots,
   });
 
   @override
@@ -67,27 +69,20 @@ class ItemDetailContent extends StatelessWidget {
           const SizedBox(height: 20),
 
           // 지도 (임시로 컨테이너로 표시)
-          Container(
-            width: double.infinity,
-            height: 200,
-            decoration: BoxDecoration(
-              color: AppColors.gray_2,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.gray_1),
-            ),
-            child: const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.location_on, size: 48, color: AppColors.gray_1),
-                  SizedBox(height: 8),
-                  Text(
-                    '지도 영역',
-                    style: TextStyle(color: AppColors.gray_1, fontSize: 16),
-                  ),
-                ],
+          Stack(
+            children: [
+              SizedBox(
+                width: double.infinity,
+                child: Image.asset("assets/images/small_map.png"),
               ),
-            ),
+              ...spots.map(
+                (spot) => Positioned(
+                  left: spot['x'].toDouble(),
+                  top: spot['y'].toDouble(),
+                  child: Image.asset(spot['image'], width: 40),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 32),
           // 수령 신청 버튼
