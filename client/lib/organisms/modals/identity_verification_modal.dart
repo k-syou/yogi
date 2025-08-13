@@ -20,13 +20,11 @@ class IdentityVerificationModal extends StatelessWidget {
       title: "본인 확인",
       guideSection: Container(
         width: double.infinity,
-        height: 148,
-        decoration: BoxDecoration(
-          color: Color(0xFFDBDBDB),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Center(
-          child: Text("본인 확인 가이드 그림 추가 예정", style: AppTextStyle.bodyMedium()),
+        // height: 148,
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
+        child: Image.asset(
+          "assets/images/check_certification.png",
+          fit: BoxFit.cover,
         ),
       ),
       infoMessage: isError

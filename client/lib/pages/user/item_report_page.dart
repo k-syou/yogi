@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:client/core/providers/category_provider.dart';
+import 'package:client/core/services/api/api_reports.dart';
 import 'package:client/organisms/modals/detail_item_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:client/core/constants/category_icons.dart';
@@ -18,6 +19,7 @@ class ItemReportPage extends StatefulWidget {
 }
 
 class _ItemReportPageState extends State<ItemReportPage> {
+  final ApiReports _apiReports = ApiReports();
   int selectedCategoryIndex = -1;
   int selectedSubCategoryIndex = -1;
   int selectedSubSubCategoryIndex = -1;
@@ -37,11 +39,22 @@ class _ItemReportPageState extends State<ItemReportPage> {
   @override
   void initState() {
     super.initState();
-    categories = Provider.of<CategoryProvider>(context).categories;
-    for (var category in CategoryIcons().categoryIcons) {
-      categoryIcons[category.koName ?? category.enName] = category.icon;
-    }
     descriptionController = TextEditingController();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Provider에 안전하게 접근
+    if (mounted) {
+      categories = Provider.of<CategoryProvider>(
+        context,
+        listen: false,
+      ).categories;
+      for (var category in CategoryIcons().categoryIcons) {
+        categoryIcons[category.koName ?? category.enName] = category.icon;
+      }
+    }
   }
 
   @override
@@ -142,16 +155,27 @@ class _ItemReportPageState extends State<ItemReportPage> {
       tags.add(selectedSubSubCategory);
     }
 
+    Widget imageWidget;
+    if (selectedImages.isEmpty) {
+      imageWidget = Image.asset("assets/images/yogi.png");
+    } else if (selectedImages.length == 1) {
+      imageWidget = Image.file(selectedImages[0]);
+    } else {
+      imageWidget = Image.asset("assets/images/yogi.png");
+    }
+
     showDialog(
       context: context,
       builder: (context) => DetailItemModal(
         tags: tags,
-        image: Image.asset("assets/images/yogi.png"),
+        image: imageWidget,
         infoMessage: description,
         leftButtonText: "수정하기",
         rightButtonText: "완료하기",
-        onLeftButtonPressed: () {},
-        onRightButtonPressed: () {},
+        onLeftButtonPressed: () {
+          Navigator.pop(context);
+        },
+        onRightButtonPressed: () async => onSuccessReportButtonPressed(),
       ),
     );
 
@@ -164,6 +188,70 @@ class _ItemReportPageState extends State<ItemReportPage> {
     print('선택된 이미지 개수: ${selectedImages.length}');
     for (int i = 0; i < selectedImages.length; i++) {
       print('이미지 ${i + 1}: ${selectedImages[i].path}');
+    }
+  }
+
+  void onSuccessReportButtonPressed() async {
+    try {
+      // 로딩 표시
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => const Center(child: CircularProgressIndicator()),
+      );
+
+      // 최하위 카테고리 ID 찾기
+      int categoryId;
+      if (selectedSubSubCategoryIndex >= 0) {
+        categoryId = categories[selectedCategoryIndex]
+            .children[selectedSubCategoryIndex]
+            .children[selectedSubSubCategoryIndex]
+            .id;
+      } else if (selectedSubCategoryIndex >= 0) {
+        categoryId = categories[selectedCategoryIndex]
+            .children[selectedSubCategoryIndex]
+            .id;
+      } else if (selectedCategoryIndex >= 0) {
+        categoryId = categories[selectedCategoryIndex].id;
+      } else {
+        throw Exception('카테고리를 선택해주세요.');
+      }
+
+      // 색상 ID 리스트 (현재는 빈 리스트)
+      List<int> colorIds = [];
+
+      // API 호출
+      final result = await _apiReports.saveItemReport(
+        categoryId: categoryId,
+        description: description,
+        colorIds: colorIds,
+        images: selectedImages,
+      );
+
+      // 로딩 다이얼로그 닫기
+      Navigator.pop(context);
+
+      // 성공 메시지 표시
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('분실물 신고가 완료되었습니다.'),
+          backgroundColor: Colors.green,
+        ),
+      );
+
+      // 모달 닫기
+      Navigator.pop(context);
+
+      // 페이지 닫기 (선택사항)
+      Navigator.pop(context);
+    } catch (e) {
+      // 로딩 다이얼로그 닫기
+      Navigator.pop(context);
+
+      // 에러 메시지 표시
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('분실물 신고 실패: $e'), backgroundColor: Colors.red),
+      );
     }
   }
 

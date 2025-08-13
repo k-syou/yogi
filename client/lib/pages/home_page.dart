@@ -125,7 +125,7 @@ class _HomePageState extends State<HomePage> {
   void _onReportPressed() {
     // 신고 버튼 액션
     print('신고 버튼 클릭');
-    // TODO: 신고 페이지로 이동 로직 구현
+    Navigator.pushNamed(context, "/item-report");
   }
 
   // 데이터 새로고침 (필요시)
@@ -133,6 +133,10 @@ class _HomePageState extends State<HomePage> {
     setState(() {
       _initializeData();
     });
+  }
+
+  void _onMenuPressed() {
+    Navigator.pushNamed(context, "/my-page");
   }
 
   @override
@@ -162,6 +166,7 @@ class _HomePageState extends State<HomePage> {
       logoText: "여기 있잖아",
       heroText: '요기와 함께\n잃어버린 물건을 찾으세요!',
       onSearchTap: _onSearchTap,
+      onMenuPressed: _onMenuPressed,
 
       // Content 데이터
       categories: categories,
