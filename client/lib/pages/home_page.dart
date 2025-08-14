@@ -91,6 +91,7 @@ class _HomePageState extends State<HomePage> {
               imageUrl: item.imageUrl,
               date: item.registeredDate,
               category: item.title,
+              id: item.id,
             ),
           )
           .toList();
@@ -139,6 +140,11 @@ class _HomePageState extends State<HomePage> {
     Navigator.pushNamed(context, "/my-page");
   }
 
+  void _onCardButtomPressed(int id) {
+    print('🔍 홈페이지 카드 버튼 클릭: $id');
+    Navigator.pushNamed(context, "/item-detail", arguments: {"itemId": id});
+  }
+
   @override
   Widget build(BuildContext context) {
     // CategoryProvider의 로딩 상태 확인
@@ -175,6 +181,7 @@ class _HomePageState extends State<HomePage> {
       selectedCategoryIndex: -1,
       onCategoryTap: _onCategoryTap,
       onReportPressed: _onReportPressed,
+      onCardButtomPressed: _onCardButtomPressed,
 
       // Background 데이터 - ReportButton 뒤쪽에 위치하도록 오프셋 설정
       backgroundImagePath: ImagePaths.loadingYogi,

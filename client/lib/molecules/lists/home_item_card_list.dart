@@ -5,7 +5,12 @@ import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 
 class HomeItemCardList extends StatefulWidget {
   final List<HomeItemCardModel> cardData;
-  const HomeItemCardList({super.key, required this.cardData});
+  final Function(int) onCardButtomPressed;
+  const HomeItemCardList({
+    super.key,
+    required this.cardData,
+    required this.onCardButtomPressed,
+  });
 
   @override
   State<HomeItemCardList> createState() => _HomeItemCardListState();
@@ -18,6 +23,7 @@ class _HomeItemCardListState extends State<HomeItemCardList> {
     return widget.cardData
         .map(
           (card) => HomeItemCard(
+            onTap: () => widget.onCardButtomPressed(card.id),
             imageProvider: card.imageProvider,
             date: card.date,
             category: card.category,

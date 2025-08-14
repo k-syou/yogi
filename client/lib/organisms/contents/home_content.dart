@@ -16,6 +16,7 @@ class HomeContent extends StatelessWidget {
   final String? backgroundImagePath;
   final Offset? backgroundImageOffset;
   final EdgeInsetsGeometry? padding;
+  final Function(int) onCardButtomPressed;
 
   const HomeContent({
     super.key,
@@ -28,6 +29,7 @@ class HomeContent extends StatelessWidget {
     this.backgroundImagePath,
     this.backgroundImageOffset,
     this.padding,
+    required this.onCardButtomPressed,
   });
 
   @override
@@ -59,7 +61,10 @@ class HomeContent extends StatelessWidget {
               SizedBox(height: 20),
               LocationHeader(locationText: locationText),
               SizedBox(height: 6),
-              HomeItemCardList(cardData: cardData),
+              HomeItemCardList(
+                cardData: cardData,
+                onCardButtomPressed: onCardButtomPressed,
+              ),
               SizedBox(height: 50),
               // 하단 신고 버튼
               ReportButton(

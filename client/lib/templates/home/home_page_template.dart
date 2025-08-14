@@ -19,7 +19,7 @@ class HomePageTemplate extends StatelessWidget {
   final int selectedCategoryIndex;
   final Function(int)? onCategoryTap;
   final VoidCallback? onReportPressed;
-
+  final Function(int) onCardButtomPressed;
   // Background
   final String? backgroundImagePath;
   final Offset? backgroundImageOffset;
@@ -40,6 +40,7 @@ class HomePageTemplate extends StatelessWidget {
     required this.selectedCategoryIndex,
     this.onCategoryTap,
     this.onReportPressed,
+    required this.onCardButtomPressed,
     // Background
     this.backgroundImagePath,
     this.backgroundImageOffset,
@@ -69,6 +70,7 @@ class HomePageTemplate extends StatelessWidget {
         onReportPressed: onReportPressed,
         backgroundImagePath: backgroundImagePath,
         backgroundImageOffset: backgroundImageOffset,
+        onCardButtomPressed: onCardButtomPressed,
       ),
     );
   }

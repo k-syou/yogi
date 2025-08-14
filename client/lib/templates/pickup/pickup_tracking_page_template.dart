@@ -36,12 +36,15 @@ class PickupTrackingPageTemplate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DraggableBottomSheetTemplate(
-      backGroundWidget: PickupTrackingMap(
-        robotPosition: robotPosition,
-        spotPosition: spotPosition,
-        progress: progress,
-        scale: scale,
-        onMapTap: onMapTap,
+      backGroundWidget: Transform.translate(
+        offset: Offset(0, -120),
+        child: PickupTrackingMap(
+          robotPosition: robotPosition,
+          spotPosition: spotPosition,
+          progress: progress,
+          scale: scale,
+          onMapTap: onMapTap,
+        ),
       ),
       body: PickupTrackingContent(
         estimatedTime: estimatedTime, // 예상 소요시간 (분)

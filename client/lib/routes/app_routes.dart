@@ -13,7 +13,6 @@ import 'package:client/pages/search/search_page.dart';
 import 'package:client/pages/pickup/pickup_select_page.dart';
 import 'package:client/pages/user/item_report_page.dart';
 import 'package:client/pages/user/my_page.dart';
-// import 'package:client/templates/home_templates.dart';
 import 'package:flutter/material.dart';
 
 class AppRoute {

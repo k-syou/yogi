@@ -110,12 +110,18 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
       },
     );
 
-    // final isSuccess = await _apiPickup.pickupItem(_args?['itemId'] ?? -1);
-    final isSuccess = true;
-    if (isSuccess) {
-      Navigator.of(context).pop();
-      showItemCheckModal();
-    } else {
+    try {
+      final isSuccess = await _apiPickup.pickupItem(_args?['itemId'] ?? -1);
+      // final isSuccess = true;
+      if (isSuccess) {
+        Navigator.of(context).pop();
+        showItemCheckModal();
+      } else {
+        Navigator.of(context).pop();
+        showVerificationFailedModal();
+      }
+    } catch (e) {
+      print('pickupItem 실패: $e');
       Navigator.of(context).pop();
       showVerificationFailedModal();
     }
@@ -134,12 +140,12 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
           ),
           onLeftButtonPressed: () {
             Navigator.of(context).pop();
-            // _apiPickup.cancelPickup(_args?['itemId'] ?? -1);
+            _apiPickup.cancelPickup(_args?['itemId'] ?? -1);
           },
           leftButtonText: '취소',
           onRightButtonPressed: () {
             Navigator.of(context).pop();
-            // _apiPickup.cancelPickup(_args?['itemId'] ?? -1);
+            _apiPickup.cancelPickup(_args?['itemId'] ?? -1);
             _onPickupCompleted();
           },
           rightButtonText: '확인',
@@ -191,9 +197,7 @@ class _PickupTrackingPageState extends State<PickupTrackingPage> {
           buttonSection: SubButton(
             width: double.infinity,
             isPrimary: true,
-            onPressed: () {
-              Navigator.pushNamed(context, '/');
-            },
+            onPressed: _onItemCheckComplete,
             text: '확인',
           ),
         );
