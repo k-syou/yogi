@@ -4,12 +4,12 @@
 - [ ] Back-end
 - [ ] Data
 - [ ] AI
-- [ ] Hardware
+- [O] Hardware
 - [ ] CI/CD
-- [X] Other
+- [ ] Other
 
 ### PR 타입(하나 이상의 PR 타입을 선택해주세요)
-- [X] Feat : 새로운 기능 추가
+- [O] Feat : 새로운 기능 추가
 - [ ] Bug : 버그 발견
 - [ ] Fix : 버그 수정
 - [ ] Docs : 문서 수정
@@ -17,16 +17,15 @@
 - [ ] Refactor : 코드 리펙토링
 
 ### 반영 브랜치
-ex) feature-login -> develop
+ex) feature-linetrace-chatbot -> embed
 
 ### 작업 내용
-- 어떤 기능에서 어떤 부분이 구현되었는지
-- 말해주세요.
-- 작업 내용은 '-' 로 구분하여 작성해주세요.
+- 카메라에서 라인을 detect하고, 라인이 치우친 정도에 따라 조향각 조절하는 라인 트레이싱
+- 트리거 단어에 따라 요기 서비스를 소개하는 음성 출력하는 코드 작성
 
 ### 테스트 결과
 ex) 베이스 브렌치에 포함되기 전에 모든 코드는 정상적으로 동작해야 합니다.
-결과물에 대한 스크린샷, 사진, GIF, 샘플 API등을 첨부해주세요.
 
 ### 지라 링크
-- [지라번호-숫자](지라주소)
+- [S13P11A105-39](https://ssafy.atlassian.net/browse/S13P11A105-39)
+- [S13P11A105-199](https://ssafy.atlassian.net/browse/S13P11A105-199)
