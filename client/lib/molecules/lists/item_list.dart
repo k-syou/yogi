@@ -27,7 +27,9 @@ class ItemList extends StatelessWidget {
       // 아이템 추가
       allItems.add(
         ItemCard(
-          name: items[i].title,
+          name: items[i].title.length > 10
+              ? '${items[i].title.substring(0, 10)}...'
+              : items[i].title,
           location: items[i].foundLocation,
           updatedAt: items[i].registeredDate,
           status: items[i].status ?? '',

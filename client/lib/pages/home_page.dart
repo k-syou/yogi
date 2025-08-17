@@ -90,7 +90,9 @@ class _HomePageState extends State<HomePage> {
             (item) => HomeItemCardModel(
               imageUrl: item.imageUrl,
               date: item.registeredDate,
-              category: item.title,
+              category: item.title.length > 10
+                  ? '${item.title.substring(0, 10)}...'
+                  : item.title,
               id: item.id,
             ),
           )
