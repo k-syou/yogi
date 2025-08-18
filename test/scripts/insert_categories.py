@@ -1,0 +1,40 @@
+# scripts/insert_categories.py
+
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from sqlalchemy.orm import Session
+from app.database.session import SessionLocal
+from app.category.model import Category
+
+db: Session = SessionLocal()
+
+# 1차 카테고리 추가
+firstDepth = ["스마트폰", "지갑", "이어폰", "시계", "악세사리", "기타"]
+firstDepthIds = {}
+
+for title in firstDepth:
+  category = Category(title=title, depth=0)
+  db.add(category)
+  db.flush()  # ID 확보용 (commit 전)
+  firstDepthIds[title] = category.id
+
+# 2차 카테고리 (스마트폰 하위)
+samsung = Category(title="삼성", depth=1, parentId=firstDepthIds["스마트폰"])
+apple = Category(title="애플", depth=1, parentId=firstDepthIds["스마트폰"])
+db.add_all([samsung, apple])
+db.flush()
+
+# 3차 카테고리 - 삼성 하위
+samsungSub = ["S23 이상", "S22 이하", "Z폴드", "Z플립", "기타"]
+for title in samsungSub:
+  db.add(Category(title=title, depth=2, parentId=samsung.id))
+
+# 3차 카테고리 - 애플 하위
+appleSub = ["12 이하", "13~15", "16", "pro"]
+for title in appleSub:
+  db.add(Category(title=title, depth=2, parentId=apple.id))
+
+# 최종 반영
+db.commit()
+print("✅ 카테고리 계층 삽입 완료")
