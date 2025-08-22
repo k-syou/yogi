@@ -19,6 +19,7 @@ psycopg2-binary==2.9.9
 # MySQL
 # pymysql==1.1.0
 
+
 #pillow==11.2.0
 #opencv-python==4.12.0.88
 # transformers, torch
